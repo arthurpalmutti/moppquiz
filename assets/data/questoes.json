@@ -1,0 +1,212 @@
+[
+  {
+    "id": "leg-001",
+    "materia": "legislacao",
+    "enunciado": "Para transportar produtos perigosos, o condutor deve possuir, além da CNH, qual documento obrigatório?",
+    "alternativas": [
+      "Certificado do curso MOPP (Movimentação Operacional de Produtos Perigosos)",
+      "Carteira de trabalho assinada",
+      "Apenas a CNH na categoria B",
+      "Comprovante de residência atualizado"
+    ],
+    "respostaCorreta": 0,
+    "explicacao": "A legislação exige que o condutor de produtos perigosos seja aprovado no curso específico MOPP, cujo certificado deve ser apresentado em fiscalizações.",
+    "isFree": true
+  },
+  {
+    "id": "leg-002",
+    "materia": "legislacao",
+    "enunciado": "Durante o transporte de produtos perigosos, quais documentos de porte obrigatório devem acompanhar a carga?",
+    "alternativas": [
+      "Somente a nota fiscal da mercadoria",
+      "Ficha de emergência e envelope para transporte",
+      "Apenas o certificado de registro do veículo",
+      "Carteira de vacinação do condutor"
+    ],
+    "respostaCorreta": 1,
+    "explicacao": "A ficha de emergência e o envelope para transporte são obrigatórios e trazem as informações de segurança e procedimentos em caso de acidente.",
+    "isFree": true
+  },
+  {
+    "id": "leg-003",
+    "materia": "legislacao",
+    "enunciado": "Qual órgão regulamenta o transporte rodoviário de produtos perigosos no Brasil?",
+    "alternativas": [
+      "ANVISA",
+      "INMETRO exclusivamente",
+      "ANTT (Agência Nacional de Transportes Terrestres)",
+      "Receita Federal"
+    ],
+    "respostaCorreta": 2,
+    "explicacao": "A ANTT é responsável por regulamentar o transporte rodoviário de produtos perigosos, publicando as resoluções aplicáveis ao setor.",
+    "isFree": false
+  },
+  {
+    "id": "dir-001",
+    "materia": "direcao_defensiva",
+    "enunciado": "O que caracteriza a direção defensiva no transporte de cargas perigosas?",
+    "alternativas": [
+      "Dirigir sempre na velocidade máxima permitida",
+      "Antecipar situações de risco e manter distância de seguimento segura",
+      "Ultrapassar sempre que houver oportunidade",
+      "Reduzir o número de paradas para descanso"
+    ],
+    "respostaCorreta": 1,
+    "explicacao": "A direção defensiva consiste em prever riscos e agir com antecedência, mantendo distância segura para evitar acidentes.",
+    "isFree": true
+  },
+  {
+    "id": "dir-002",
+    "materia": "direcao_defensiva",
+    "enunciado": "Em dias de chuva, qual é a conduta correta do condutor de produtos perigosos?",
+    "alternativas": [
+      "Aumentar a velocidade para sair logo da pista molhada",
+      "Reduzir a velocidade e aumentar a distância do veículo à frente",
+      "Frear bruscamente a cada curva",
+      "Desligar os faróis para economizar bateria"
+    ],
+    "respostaCorreta": 1,
+    "explicacao": "Com piso molhado a aderência diminui; reduzir a velocidade e aumentar a distância de seguimento previne a aquaplanagem e colisões.",
+    "isFree": true
+  },
+  {
+    "id": "dir-003",
+    "materia": "direcao_defensiva",
+    "enunciado": "Qual é a distância mínima recomendada que o veículo de produtos perigosos deve manter de outro veículo transportando a mesma categoria de carga em comboio?",
+    "alternativas": [
+      "Não há necessidade de manter distância",
+      "Cerca de 5 metros",
+      "No mínimo 50 metros",
+      "Exatamente 10 metros"
+    ],
+    "respostaCorreta": 2,
+    "explicacao": "A recomendação é manter no mínimo 50 metros entre veículos que transportam produtos perigosos, reduzindo o risco em caso de acidente em cadeia.",
+    "isFree": false
+  },
+  {
+    "id": "pri-001",
+    "materia": "primeiros_socorros",
+    "enunciado": "Em um acidente com vítima consciente, qual é a primeira atitude correta?",
+    "alternativas": [
+      "Oferecer água e comida imediatamente",
+      "Sinalizar o local e acionar o socorro especializado",
+      "Remover a vítima do veículo o mais rápido possível",
+      "Aplicar medicamentos por conta própria"
+    ],
+    "respostaCorreta": 1,
+    "explicacao": "A prioridade é garantir a segurança do local sinalizando a área e acionar o socorro (SAMU 192 / bombeiros), evitando agravar a situação.",
+    "isFree": true
+  },
+  {
+    "id": "pri-002",
+    "materia": "primeiros_socorros",
+    "enunciado": "O que o condutor NÃO deve fazer diante de uma vítima inconsciente com suspeita de lesão na coluna?",
+    "alternativas": [
+      "Manter a vítima imóvel até a chegada do socorro",
+      "Movimentar ou virar a vítima sem necessidade",
+      "Verificar se ela está respirando",
+      "Sinalizar o local do acidente"
+    ],
+    "respostaCorreta": 1,
+    "explicacao": "Movimentar a vítima com suspeita de lesão na coluna pode agravar o quadro; ela só deve ser movida por equipe treinada ou em risco iminente.",
+    "isFree": true
+  },
+  {
+    "id": "pri-003",
+    "materia": "primeiros_socorros",
+    "enunciado": "Em caso de contato da pele com produto químico corrosivo, qual é o procedimento imediato?",
+    "alternativas": [
+      "Passar pomada cicatrizante na região",
+      "Lavar a área com água em abundância por vários minutos",
+      "Cobrir com pano seco e aguardar",
+      "Esfregar a pele com força para remover o produto"
+    ],
+    "respostaCorreta": 1,
+    "explicacao": "A lavagem abundante com água dilui e remove o agente corrosivo, reduzindo a gravidade da queimadura química.",
+    "isFree": false
+  },
+  {
+    "id": "amb-001",
+    "materia": "meio_ambiente",
+    "enunciado": "Em caso de vazamento de produto perigoso em uma rodovia próxima a um rio, qual é a conduta ambientalmente correta?",
+    "alternativas": [
+      "Empurrar o produto para o rio para dispersá-lo",
+      "Conter o vazamento e impedir que atinja o corpo d'água",
+      "Ignorar, pois a chuva dilui o produto",
+      "Cobrir o produto com terra e seguir viagem"
+    ],
+    "respostaCorreta": 1,
+    "explicacao": "Deve-se conter o vazamento e evitar que o produto atinja rios e solo, acionando os órgãos ambientais e de emergência.",
+    "isFree": true
+  },
+  {
+    "id": "amb-002",
+    "materia": "meio_ambiente",
+    "enunciado": "Qual o impacto principal do descarte incorreto de produtos perigosos no solo?",
+    "alternativas": [
+      "Melhora a fertilidade do solo",
+      "Contaminação do solo e dos lençóis freáticos",
+      "Não há impacto algum",
+      "Apenas mau cheiro temporário"
+    ],
+    "respostaCorreta": 1,
+    "explicacao": "O descarte incorreto contamina o solo e pode atingir os lençóis freáticos, comprometendo a água e a saúde da população.",
+    "isFree": false
+  },
+  {
+    "id": "amb-003",
+    "materia": "meio_ambiente",
+    "enunciado": "Após um acidente com vazamento, quem deve ser comunicado além dos bombeiros e da polícia?",
+    "alternativas": [
+      "Somente a empresa transportadora",
+      "O órgão ambiental competente",
+      "Apenas familiares do condutor",
+      "Nenhum outro órgão precisa ser avisado"
+    ],
+    "respostaCorreta": 1,
+    "explicacao": "O órgão ambiental competente deve ser comunicado para avaliar e minimizar os danos ao meio ambiente.",
+    "isFree": false
+  },
+  {
+    "id": "pro-001",
+    "materia": "produtos_perigosos",
+    "enunciado": "O que identifica a classe de risco de um produto perigoso transportado?",
+    "alternativas": [
+      "A cor da cabine do caminhão",
+      "O rótulo de risco e o número ONU afixados no veículo",
+      "O nome do motorista na porta",
+      "A marca do veículo"
+    ],
+    "respostaCorreta": 1,
+    "explicacao": "O rótulo de risco (losango) e o número ONU identificam a classe e o produto transportado, orientando a resposta a emergências.",
+    "isFree": true
+  },
+  {
+    "id": "pro-002",
+    "materia": "produtos_perigosos",
+    "enunciado": "A que classe de risco pertencem os produtos inflamáveis líquidos, como a gasolina?",
+    "alternativas": [
+      "Classe 1 - Explosivos",
+      "Classe 3 - Líquidos inflamáveis",
+      "Classe 8 - Corrosivos",
+      "Classe 6 - Substâncias tóxicas"
+    ],
+    "respostaCorreta": 1,
+    "explicacao": "Líquidos inflamáveis, como a gasolina e o álcool, pertencem à Classe 3 segundo a classificação de produtos perigosos.",
+    "isFree": false
+  },
+  {
+    "id": "pro-003",
+    "materia": "produtos_perigosos",
+    "enunciado": "O que significa o número ONU exibido no painel de segurança do veículo?",
+    "alternativas": [
+      "A placa do veículo",
+      "Um código de quatro dígitos que identifica a substância transportada",
+      "O ano de fabricação do caminhão",
+      "A quantidade de carga em toneladas"
+    ],
+    "respostaCorreta": 1,
+    "explicacao": "O número ONU é um código internacional de quatro dígitos que identifica a substância ou artigo perigoso transportado.",
+    "isFree": false
+  }
+]

@@ -1,0 +1,69 @@
+[
+  {
+    "id": "placa-001",
+    "classe": "Classe 1",
+    "nome": "Explosivos",
+    "risco": "Risco de explosão em massa, projeção de fragmentos e incêndio.",
+    "isFree": true,
+    "cor": "laranja"
+  },
+  {
+    "id": "placa-002",
+    "classe": "Classe 2",
+    "nome": "Gases",
+    "risco": "Gases inflamáveis, não inflamáveis ou tóxicos sob pressão.",
+    "isFree": true,
+    "cor": "verde"
+  },
+  {
+    "id": "placa-003",
+    "classe": "Classe 3",
+    "nome": "Líquidos inflamáveis",
+    "risco": "Risco de incêndio; vapores podem formar misturas explosivas com o ar.",
+    "isFree": true,
+    "cor": "vermelho"
+  },
+  {
+    "id": "placa-004",
+    "classe": "Classe 6",
+    "nome": "Substâncias tóxicas",
+    "risco": "Risco de intoxicação por ingestão, inalação ou contato com a pele.",
+    "isFree": false,
+    "cor": "branco"
+  },
+  {
+    "id": "placa-005",
+    "classe": "Classe 8",
+    "nome": "Corrosivos",
+    "risco": "Causa queimaduras graves na pele e danos a materiais por corrosão.",
+    "isFree": false,
+    "cor": "preto e branco"
+  },
+  {
+    "id": "placa-006",
+    "classe": "Painel ONU",
+    "nome": "Gasolina",
+    "risco": "Painel de segurança laranja indicando líquido inflamável (Classe 3).",
+    "isFree": true,
+    "cor": "laranja",
+    "numeroOnu": "1203"
+  },
+  {
+    "id": "placa-007",
+    "classe": "Painel ONU",
+    "nome": "Óleo diesel",
+    "risco": "Painel de segurança laranja indicando combustível para motores diesel (Classe 3).",
+    "isFree": false,
+    "cor": "laranja",
+    "numeroOnu": "1202"
+  },
+  {
+    "id": "placa-008",
+    "classe": "Painel ONU",
+    "nome": "Ácido sulfúrico",
+    "risco": "Painel de segurança laranja indicando substância corrosiva (Classe 8).",
+    "isFree": false,
+    "cor": "laranja",
+    "numeroOnu": "1830"
+  }
+]
