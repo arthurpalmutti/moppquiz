@@ -4,6 +4,7 @@ import type { ComponentProps } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
 import { usePaywall } from '@/components/PaywallProvider';
+import { contarQuestoesRapido, loadQuestoes } from '@/lib/quiz';
 import type { Materia } from '@/types';
 
 type CartaoModo = {
@@ -24,22 +25,27 @@ const MATERIAS: { valor: Materia; rotulo: string; pro: boolean }[] = [
   { valor: 'produtos_perigosos', rotulo: 'Produtos Perigosos', pro: true },
 ];
 
-const MODOS: CartaoModo[] = [
-  {
-    titulo: 'Simulado Rápido',
-    descricao: '10 questões para treinar em poucos minutos.',
-    icone: 'flash',
-    rota: '/quiz/rapido',
-    pro: false,
-  },
-  {
-    titulo: 'Prova Completa',
-    descricao: 'Simule a prova oficial com todas as questões.',
-    icone: 'document-text',
-    rota: '/quiz/completo',
-    pro: true,
-  },
-];
+// Monta os modos; a descrição do Rápido mostra a quantidade real de questões
+// que o usuário vai receber (depende do acesso Pro) para não prometer mais do
+// que a sessão terá.
+function montarModos(qtdRapido: number): CartaoModo[] {
+  return [
+    {
+      titulo: 'Simulado Rápido',
+      descricao: `${qtdRapido} questões para treinar em poucos minutos.`,
+      icone: 'flash',
+      rota: '/quiz/rapido',
+      pro: false,
+    },
+    {
+      titulo: 'Prova Completa',
+      descricao: 'Simule a prova oficial com todas as questões.',
+      icone: 'document-text',
+      rota: '/quiz/completo',
+      pro: true,
+    },
+  ];
+}
 
 function SeloPro() {
   return (
@@ -51,6 +57,10 @@ function SeloPro() {
 
 export default function SimuladosScreen() {
   const { abrirPaywall, isPro } = usePaywall();
+
+  // Quantidade real do Rápido para este usuário (acervo gratuito quando !isPro).
+  const qtdRapido = contarQuestoesRapido(loadQuestoes(), isPro);
+  const modos = montarModos(qtdRapido);
 
   // Gating real: itens Pro só navegam quando o usuário é Pro; caso contrário,
   // abrem o paywall.
@@ -85,7 +95,7 @@ export default function SimuladosScreen() {
       ) : null}
 
       <View className="gap-4">
-        {MODOS.map((modo) => (
+        {modos.map((modo) => (
           <Pressable
             key={modo.rota}
             accessibilityRole="button"

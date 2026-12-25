@@ -69,6 +69,18 @@ export function selecionarQuestoes(
   return embaralhadas.slice(0, Math.min(alvo, embaralhadas.length));
 }
 
+/**
+ * Quantidade real de questões que o Simulado Rápido vai apresentar, dado o
+ * acesso do usuário. Reaproveita a mesma regra de `selecionarQuestoes`
+ * (restringe ao acervo gratuito quando `!isPro` e limita ao alvo do modo
+ * rápido), para que o rótulo exibido na UI nunca prometa mais questões do que
+ * a sessão realmente terá. Evita números fixos frágeis.
+ */
+export function contarQuestoesRapido(todas: Questao[], isPro: boolean): number {
+  const acervo = isPro ? todas : todas.filter((q) => q.isFree);
+  return Math.min(QTD_RAPIDO, acervo.length);
+}
+
 // Calcula acertos e total a partir das respostas do usuário.
 export function calcularResultado(respostas: RespostaUsuario[]): {
   acertos: number;
