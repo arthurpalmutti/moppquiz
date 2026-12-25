@@ -74,6 +74,16 @@ export default function SimuladosScreen() {
         </Text>
       </View>
 
+      {!isPro ? (
+        <View className="flex-row items-center gap-3 rounded-2xl bg-surface-muted p-4">
+          <Ionicons name="star-outline" color="#1D4ED8" size={22} />
+          <Text className="flex-1 text-sm text-ink-muted">
+            Na versão gratuita você treina com as questões livres. Assine o Pro
+            para liberar todas as questões e matérias.
+          </Text>
+        </View>
+      ) : null}
+
       <View className="gap-4">
         {MODOS.map((modo) => (
           <Pressable

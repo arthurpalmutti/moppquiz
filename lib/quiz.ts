@@ -36,23 +36,34 @@ function embaralhar<T>(itens: T[]): T[] {
  * questões do que o alvo (ex.: 'completo' pede 30 mas só há 15 cadastradas),
  * o resultado é LIMITADO à quantidade disponível, SEM duplicar questões.
  * O caller recebe no máximo `todas.length` itens.
+ *
+ * Gating freemium: quando `opts.somenteGratis` é verdadeiro (usuário sem Pro),
+ * a seleção é restrita às questões gratuitas (`isFree === true`) ANTES do
+ * embaralhamento/corte. Assim um usuário gratuito nunca recebe uma questão Pro
+ * no meio da sessão. Usuários Pro passam `somenteGratis: false` e enxergam o
+ * acervo completo.
  */
 export function selecionarQuestoes(
   todas: Questao[],
   modo: ModoSimulado,
-  opts?: { materia?: Materia; quantidade?: number }
+  opts?: { materia?: Materia; quantidade?: number; somenteGratis?: boolean }
 ): Questao[] {
+  // Restringe ao acervo gratuito quando o usuário não tem acesso Pro.
+  const acervo = opts?.somenteGratis
+    ? todas.filter((q) => q.isFree)
+    : todas;
+
   if (modo === 'materia') {
     const materia = opts?.materia;
     const filtradas = materia
-      ? todas.filter((q) => q.materia === materia)
-      : todas;
+      ? acervo.filter((q) => q.materia === materia)
+      : acervo;
     return embaralhar(filtradas);
   }
 
   const alvoPadrao = modo === 'rapido' ? QTD_RAPIDO : QTD_COMPLETO;
   const alvo = opts?.quantidade ?? alvoPadrao;
-  const embaralhadas = embaralhar(todas);
+  const embaralhadas = embaralhar(acervo);
   // Cap em `embaralhadas.length`: slice além do tamanho apenas retorna todos
   // os itens, garantindo que nunca haja duplicação.
   return embaralhadas.slice(0, Math.min(alvo, embaralhadas.length));

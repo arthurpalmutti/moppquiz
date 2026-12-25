@@ -64,10 +64,12 @@ export async function registrarErros(ids: string[]): Promise<void> {
   }
 }
 
-// Remove todo o histórico persistido.
+// Remove todo o histórico persistido E os erros a revisar. Os erros são
+// derivados dos simulados realizados; limpá-los junto mantém o painel inicial
+// coerente (sem contador de "Erros a revisar" sobrando após limpar o histórico).
 export async function limparHistorico(): Promise<void> {
   try {
-    await AsyncStorage.removeItem(CHAVE_HISTORICO);
+    await AsyncStorage.multiRemove([CHAVE_HISTORICO, CHAVE_ERROS]);
   } catch {
     // Falha de escrita é silenciosa.
   }

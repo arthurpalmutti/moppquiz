@@ -1,5 +1,6 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 
 import { PrimaryButton } from '@/components/PrimaryButton';
@@ -31,28 +32,51 @@ export default function QuizScreen() {
   const materia = params.materia as Materia | undefined;
 
   // Seleciona as questões uma única vez por sessão (seleção embaralhada).
+  // Gating freemium: sem Pro, a sessão é montada apenas com questões gratuitas
+  // (somenteGratis), de modo que o usuário nunca é interrompido no meio por uma
+  // questão Pro. Usuários Pro recebem o acervo completo.
   const questoes = useMemo(
-    () => selecionarQuestoes(loadQuestoes(), modo, { materia }),
-    [modo, materia],
+    () =>
+      selecionarQuestoes(loadQuestoes(), modo, {
+        materia,
+        somenteGratis: !isPro,
+      }),
+    [modo, materia, isPro],
   );
 
   const [indice, setIndice] = useState(0);
   const [escolhaIndex, setEscolhaIndex] = useState<number | null>(null);
   const respostasRef = useRef<RespostaUsuario[]>([]);
-  const paywallAbertoRef = useRef(false);
 
   const questao = questoes[indice];
   const total = questoes.length;
   const ultima = indice === total - 1;
 
-  // Gating real: ao chegar numa questão Pro (isFree:false) sem acesso Pro,
-  // abre o paywall uma única vez (guardado por paywallAbertoRef).
-  useEffect(() => {
-    if (questao && !questao.isFree && !isPro && !paywallAbertoRef.current) {
-      paywallAbertoRef.current = true;
-      abrirPaywall();
-    }
-  }, [questao, isPro, abrirPaywall]);
+  // Defesa em profundidade: a seleção acima já garante que um usuário sem Pro
+  // não recebe questões Pro. Ainda assim, caso uma questão Pro chegue à tela
+  // sem acesso, o conteúdo (enunciado/alternativas) NÃO é renderizado: mostra
+  // um bloqueio com cadeado e o botão para assinar, espelhando as Placas.
+  if (questao && !questao.isFree && !isPro) {
+    return (
+      <View className="flex-1 items-center justify-center gap-4 bg-surface px-6">
+        <Ionicons name="lock-closed" color="#475569" size={40} />
+        <Text className="text-center text-xl font-bold text-ink">
+          Questão exclusiva do Pro
+        </Text>
+        <Text className="text-center text-base text-ink-muted">
+          Assine o Pro para liberar todas as questões dos simulados.
+        </Text>
+        <View className="w-full max-w-xs gap-3">
+          <PrimaryButton rotulo="Assinar o Pro" onPress={abrirPaywall} />
+          <PrimaryButton
+            rotulo="Voltar"
+            variante="secundario"
+            onPress={() => router.back()}
+          />
+        </View>
+      </View>
+    );
+  }
 
   if (total === 0 || !questao) {
     return (

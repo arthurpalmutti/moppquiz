@@ -47,7 +47,7 @@ export default function AjustesScreen() {
   const confirmarLimpeza = useCallback(() => {
     Alert.alert(
       'Limpar histórico',
-      'Tem certeza que deseja apagar todo o histórico de simulados? Esta ação não pode ser desfeita.',
+      'Tem certeza que deseja apagar todo o histórico de simulados e os erros a revisar? Esta ação não pode ser desfeita.',
       [
         { text: 'Cancelar', style: 'cancel' },
         {
@@ -143,7 +143,7 @@ export default function AjustesScreen() {
         <LinhaAjuste
           icone="trash"
           titulo="Limpar histórico"
-          descricao="Apaga todos os simulados realizados."
+          descricao="Apaga os simulados realizados e os erros a revisar."
           onPress={confirmarLimpeza}
           perigo
         />
