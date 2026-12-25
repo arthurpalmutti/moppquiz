@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { QuestionCard } from '@/components/QuestionCard';
@@ -58,7 +59,10 @@ export default function QuizScreen() {
   // um bloqueio com cadeado e o botão para assinar, espelhando as Placas.
   if (questao && !questao.isFree && !isPro) {
     return (
-      <View className="flex-1 items-center justify-center gap-4 bg-surface px-6">
+      <SafeAreaView
+        edges={['top', 'bottom']}
+        className="flex-1 items-center justify-center gap-4 bg-surface px-6"
+      >
         <Ionicons name="lock-closed" color="#475569" size={40} />
         <Text className="text-center text-xl font-bold text-ink">
           Questão exclusiva do Pro
@@ -74,17 +78,20 @@ export default function QuizScreen() {
             onPress={() => router.back()}
           />
         </View>
-      </View>
+      </SafeAreaView>
     );
   }
 
   if (total === 0 || !questao) {
     return (
-      <View className="flex-1 items-center justify-center bg-surface px-6">
+      <SafeAreaView
+        edges={['top', 'bottom']}
+        className="flex-1 items-center justify-center bg-surface px-6"
+      >
         <Text className="text-center text-lg text-ink-muted">
           Nenhuma questão disponível para este modo.
         </Text>
-      </View>
+      </SafeAreaView>
     );
   }
 
@@ -135,8 +142,11 @@ export default function QuizScreen() {
   const respondida = escolhaIndex !== null;
 
   return (
-    <View className="flex-1 bg-surface">
-      <ScrollView contentContainerClassName="gap-5 px-5 py-6">
+    <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-surface">
+      <ScrollView
+        contentContainerClassName="gap-5 px-5 py-6"
+        contentContainerStyle={{ paddingBottom: 24 }}
+      >
         <Text className="text-sm font-semibold text-ink-muted">
           Questão {indice + 1} de {total}
         </Text>
@@ -155,6 +165,6 @@ export default function QuizScreen() {
           desabilitado={!respondida}
         />
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
