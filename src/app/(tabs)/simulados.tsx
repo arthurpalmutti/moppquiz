@@ -50,12 +50,12 @@ function SeloPro() {
 }
 
 export default function SimuladosScreen() {
-  const { abrirPaywall } = usePaywall();
+  const { abrirPaywall, isPro } = usePaywall();
 
-  // Placeholder de gating: na FEAT-004 o acesso Pro real é verificado aqui.
-  // Por ora, itens Pro abrem o paywall em vez de navegar.
+  // Gating real: itens Pro só navegam quando o usuário é Pro; caso contrário,
+  // abrem o paywall.
   const abrir = (rota: string, pro: boolean) => {
-    if (pro) {
+    if (pro && !isPro) {
       abrirPaywall();
       return;
     }

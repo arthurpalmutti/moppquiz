@@ -6,9 +6,6 @@ import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { usePaywall } from '@/components/PaywallProvider';
 import { limparHistorico } from '@/lib/storage';
 
-// Status Pro é um placeholder; a FEAT-004 substitui por useProStatus real.
-const EH_PRO_PLACEHOLDER = false;
-
 function LinhaAjuste({
   icone,
   titulo,
@@ -44,8 +41,8 @@ function LinhaAjuste({
 }
 
 export default function AjustesScreen() {
-  const { abrirPaywall } = usePaywall();
-  const [ehPro] = useState(EH_PRO_PLACEHOLDER);
+  const { abrirPaywall, isPro: ehPro, restaurar } = usePaywall();
+  const [restaurando, setRestaurando] = useState(false);
 
   const confirmarLimpeza = useCallback(() => {
     Alert.alert(
@@ -64,10 +61,33 @@ export default function AjustesScreen() {
     );
   }, []);
 
-  // Placeholder: a FEAT-004 liga isto à restauração real de compras.
-  const restaurarCompra = useCallback(() => {
-    abrirPaywall();
-  }, [abrirPaywall]);
+  // Restauração real: tenta recuperar a assinatura. Se não houver compra,
+  // oferece o paywall para assinar.
+  const restaurarCompra = useCallback(async () => {
+    if (restaurando) {
+      return;
+    }
+    setRestaurando(true);
+    try {
+      const ok = await restaurar();
+      if (ok) {
+        Alert.alert('Compra restaurada', 'Seu acesso Pro foi recuperado.');
+      } else {
+        Alert.alert(
+          'Nenhuma compra encontrada',
+          'Não encontramos uma assinatura para restaurar.',
+          [
+            { text: 'Fechar', style: 'cancel' },
+            { text: 'Assinar', onPress: abrirPaywall },
+          ],
+        );
+      }
+    } catch {
+      Alert.alert('Erro', 'Não foi possível restaurar a compra.');
+    } finally {
+      setRestaurando(false);
+    }
+  }, [restaurando, restaurar, abrirPaywall]);
 
   const versao = Constants.expoConfig?.version ?? '1.0.0';
 
@@ -111,8 +131,14 @@ export default function AjustesScreen() {
         <LinhaAjuste
           icone="refresh"
           titulo="Restaurar compra"
-          descricao="Recupere uma assinatura já adquirida."
-          onPress={restaurarCompra}
+          descricao={
+            restaurando
+              ? 'Restaurando...'
+              : 'Recupere uma assinatura já adquirida.'
+          }
+          onPress={() => {
+            void restaurarCompra();
+          }}
         />
         <LinhaAjuste
           icone="trash"

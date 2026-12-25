@@ -2,12 +2,13 @@
 
 Aplicativo mobile (React Native + Expo) para estudo da prova do MOPP
 (Movimentação Operacional de Produtos Perigosos). Funciona totalmente
-offline, sem backend.
+offline, sem backend: questões e placas são empacotadas no app e o histórico
+fica no dispositivo.
 
 ## Stack
 
 - Expo (managed workflow, SDK 58) + TypeScript
-- Expo Router (roteamento por arquivos)
+- Expo Router (roteamento por arquivos, rotas em `src/app/`)
 - NativeWind v4 (Tailwind CSS v3)
 - AsyncStorage (histórico e erros locais)
 - react-native-purchases (RevenueCat) para o modelo freemium
@@ -16,6 +17,8 @@ offline, sem backend.
 
 - Node.js 20+
 - npm
+- Fluxo `@expo/agent-cli` para instalar pacotes e validar o projeto
+- Conta Expo (apenas para builds na nuvem com EAS)
 
 ## Instalação
 
@@ -26,29 +29,97 @@ npm install
 > O projeto usa `legacy-peer-deps=true` (via `.npmrc`) por causa do skew de
 > peer dependencies entre `react` e `react-dom` na SDK 58.
 
+> Pacotes adicionais devem ser instalados com
+> `npx @expo/agent-cli install <pacote>`, que resolve a versão compatível com
+> a SDK. Não use `npm/yarn/pnpm/bun add` diretamente.
+
 ## Rodando em desenvolvimento
 
 ```bash
-npm start          # inicia o Metro / Expo Dev Server
-npm run android    # abre no Android
+npx expo start                      # inicia o Metro / Expo Dev Server
+npx @expo/agent-cli dev --android   # coloca o app num dispositivo/emulador
 ```
+
+## NativeWind / Tailwind
+
+NativeWind 4.x exige **Tailwind CSS v3** (fixado em `tailwindcss@3.4.x`). Não
+atualize para o Tailwind v4: ele não é compatível com a versão atual do
+NativeWind.
+
+## Estrutura (Expo Router)
+
+Toda rota vive em `src/app/`; cada arquivo ali é uma tela e os `_layout.tsx`
+definem os navegadores. Código que não é rota (componentes, hooks, libs,
+tipos) fica **fora** de `src/app/`.
+
+```
+src/app/
+  _layout.tsx        # Stack raiz + SafeAreaProvider + PaywallProvider (+ PaywallModal)
+  (tabs)/            # abas: Início, Simulados, Placas, Ajustes
+  quiz/[id].tsx      # tela do simulado (rota dinâmica: rapido | completo | materia)
+  resultado.tsx      # tela de resultado
+components/           # UI reutilizável (Flashcard, PaywallModal, PrimaryButton, ...)
+hooks/                # useProStatus (RevenueCat + fallback de dev)
+lib/                  # storage, quiz (seleção/pontuação), purchases (ids)
+types/                # interfaces
+assets/data/          # questoes.json, placas.json
+```
+
+## Freemium e fallback de desenvolvimento
+
+O acesso Pro é controlado por `hooks/useProStatus.ts` sobre o RevenueCat.
+Conteúdo com `isFree: false` (parte dos simulados, matérias e placas) abre o
+`PaywallModal` quando o usuário não é Pro.
+
+**Fallback de desenvolvimento.** Quando **não há chave de API** configurada ou
+quando o app roda em `__DEV__`, o hook ignora o SDK e guarda o status Pro numa
+flag do AsyncStorage (`@mopp/pro_dev`). Assim os fluxos de compra e restauração
+funcionam sem credenciais reais: "Assinar" grava a flag e libera o Pro,
+"Restaurar compra" lê a flag.
+
+**Configurando a chave real do RevenueCat.** Preencha o bloco `extra` do
+`app.json`:
+
+```json
+"extra": {
+  "revenuecat": {
+    "apiKey": "<sua_chave_android_do_revenuecat>",
+    "entitlement": "pro",
+    "offering": "default",
+    "package": "passe_90_dias"
+  }
+}
+```
+
+Em produção, prefira injetar a chave via EAS (variável/secret) em vez de
+versioná-la. O produto comercializado é o **Passe 90 dias**, por R$ 29,90, que
+ativa o entitlement `pro`.
 
 ## Verificação
 
 ```bash
-npm run typecheck              # tsc --noEmit
-npx expo config --type public  # resolve o app.json
+npx @expo/agent-cli typecheck       # tsc --noEmit
+npx @expo/agent-cli lint
+npx expo config --type public       # resolve o app.json
 ```
 
-## Estrutura
+## Build de produção (Android)
 
-```
-app/                 # rotas (Expo Router)
-  _layout.tsx        # Stack raiz + SafeAreaProvider + PaywallProvider
-  (tabs)/            # abas: Início, Simulados, Placas, Ajustes
-  quiz/[id].tsx      # tela do simulado (rota dinâmica)
-  resultado.tsx      # tela de resultado
-components/           # componentes reutilizáveis
+Builds nativos rodam na nuvem via EAS (precisam de conta Expo). O perfil
+`production` do `eas.json` gera um **Android App Bundle (.aab)** para a Play
+Store, com `appVersionSource: "remote"` e `autoIncrement`.
+
+```bash
+npx eas-cli@latest build -p android --profile production   # gera o .aab
+npx eas-cli@latest submit -p android --profile production   # envia à Play Store
 ```
 
-> Este README será expandido na FEAT-004.
+Para o submit, aponte `submit.production.android.serviceAccountKeyPath` no
+`eas.json` para o JSON da sua service account do Google Play.
+
+## Modos de simulado
+
+- **Simulado Rápido**: 10 questões.
+- **Prova Completa**: pede 30 questões, mas é **limitada ao total disponível**
+  no app (não há duplicação de questões).
+- **Por Matéria**: todas as questões da matéria escolhida.

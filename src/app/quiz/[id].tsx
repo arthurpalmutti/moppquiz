@@ -25,7 +25,7 @@ function normalizarModo(id: string | undefined): ModoSimulado {
 
 export default function QuizScreen() {
   const params = useLocalSearchParams<{ id: string; materia?: string }>();
-  const { abrirPaywall } = usePaywall();
+  const { abrirPaywall, isPro } = usePaywall();
 
   const modo = normalizarModo(params.id);
   const materia = params.materia as Materia | undefined;
@@ -45,14 +45,14 @@ export default function QuizScreen() {
   const total = questoes.length;
   const ultima = indice === total - 1;
 
-  // Placeholder de gating: ao chegar numa questão Pro (isFree:false) sem
-  // acesso, abre o paywall. A FEAT-004 troca isto pela verificação real de Pro.
+  // Gating real: ao chegar numa questão Pro (isFree:false) sem acesso Pro,
+  // abre o paywall uma única vez (guardado por paywallAbertoRef).
   useEffect(() => {
-    if (questao && !questao.isFree && !paywallAbertoRef.current) {
+    if (questao && !questao.isFree && !isPro && !paywallAbertoRef.current) {
       paywallAbertoRef.current = true;
       abrirPaywall();
     }
-  }, [questao, abrirPaywall]);
+  }, [questao, isPro, abrirPaywall]);
 
   if (total === 0 || !questao) {
     return (
