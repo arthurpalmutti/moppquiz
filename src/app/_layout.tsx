@@ -1,10 +1,10 @@
-import '../global.css';
+import '../../global.css';
 
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { PaywallProvider } from '../components/PaywallProvider';
+import { PaywallProvider } from '@/components/PaywallProvider';
 
 export default function RootLayout() {
   return (
