@@ -1,12 +1,128 @@
-import { Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import type { ComponentProps } from 'react';
+import { Pressable, ScrollView, Text, View } from 'react-native';
+
+import { usePaywall } from '@/components/PaywallProvider';
+import type { Materia } from '@/types';
+
+type CartaoModo = {
+  titulo: string;
+  descricao: string;
+  icone: ComponentProps<typeof Ionicons>['name'];
+  rota: string;
+  // Conteúdo exclusivo da versão Pro (gating de freemium).
+  pro: boolean;
+};
+
+// Rótulos em pt-BR das cinco matérias do MOPP.
+const MATERIAS: { valor: Materia; rotulo: string; pro: boolean }[] = [
+  { valor: 'legislacao', rotulo: 'Legislação', pro: false },
+  { valor: 'direcao_defensiva', rotulo: 'Direção Defensiva', pro: false },
+  { valor: 'primeiros_socorros', rotulo: 'Primeiros Socorros', pro: true },
+  { valor: 'meio_ambiente', rotulo: 'Meio Ambiente', pro: true },
+  { valor: 'produtos_perigosos', rotulo: 'Produtos Perigosos', pro: true },
+];
+
+const MODOS: CartaoModo[] = [
+  {
+    titulo: 'Simulado Rápido',
+    descricao: '10 questões para treinar em poucos minutos.',
+    icone: 'flash',
+    rota: '/quiz/rapido',
+    pro: false,
+  },
+  {
+    titulo: 'Prova Completa',
+    descricao: 'Simule a prova oficial com todas as questões.',
+    icone: 'document-text',
+    rota: '/quiz/completo',
+    pro: true,
+  },
+];
+
+function SeloPro() {
+  return (
+    <View className="rounded-full bg-brand-light px-3 py-1">
+      <Text className="text-xs font-bold text-white">PRO</Text>
+    </View>
+  );
+}
 
 export default function SimuladosScreen() {
+  const { abrirPaywall } = usePaywall();
+
+  // Placeholder de gating: na FEAT-004 o acesso Pro real é verificado aqui.
+  // Por ora, itens Pro abrem o paywall em vez de navegar.
+  const abrir = (rota: string, pro: boolean) => {
+    if (pro) {
+      abrirPaywall();
+      return;
+    }
+    router.push(rota as never);
+  };
+
   return (
-    <View className="flex-1 items-center justify-center bg-surface px-6">
-      <Text className="text-2xl font-bold text-ink">Simulados</Text>
-      <Text className="mt-3 text-center text-lg text-ink-muted">
-        Escolha um modo de simulado para começar.
-      </Text>
-    </View>
+    <ScrollView
+      className="flex-1 bg-surface"
+      contentContainerClassName="gap-6 px-5 py-6"
+    >
+      <View className="gap-1">
+        <Text className="text-2xl font-bold text-ink">Simulados</Text>
+        <Text className="text-base text-ink-muted">
+          Escolha um modo para começar a treinar.
+        </Text>
+      </View>
+
+      <View className="gap-4">
+        {MODOS.map((modo) => (
+          <Pressable
+            key={modo.rota}
+            accessibilityRole="button"
+            accessibilityLabel={modo.titulo}
+            onPress={() => abrir(modo.rota, modo.pro)}
+            className="min-h-[56px] flex-row items-center gap-4 rounded-2xl border-2 border-surface-border bg-surface p-5 active:bg-surface-muted"
+          >
+            <View className="h-12 w-12 items-center justify-center rounded-full bg-brand">
+              <Ionicons name={modo.icone} color="#FFFFFF" size={24} />
+            </View>
+            <View className="flex-1 gap-1">
+              <View className="flex-row items-center gap-2">
+                <Text className="text-lg font-bold text-ink">{modo.titulo}</Text>
+                {modo.pro ? <SeloPro /> : null}
+              </View>
+              <Text className="text-sm text-ink-muted">{modo.descricao}</Text>
+            </View>
+            <Ionicons name="chevron-forward" color="#475569" size={22} />
+          </Pressable>
+        ))}
+      </View>
+
+      <View className="gap-3">
+        <Text className="text-xl font-bold text-ink">Por Matéria</Text>
+        {MATERIAS.map((materia) => (
+          <Pressable
+            key={materia.valor}
+            accessibilityRole="button"
+            accessibilityLabel={materia.rotulo}
+            onPress={() =>
+              abrir(
+                `/quiz/materia?materia=${materia.valor}`,
+                materia.pro,
+              )
+            }
+            className="min-h-[56px] flex-row items-center justify-between rounded-2xl border-2 border-surface-border bg-surface px-5 py-4 active:bg-surface-muted"
+          >
+            <Text className="text-base font-semibold text-ink">
+              {materia.rotulo}
+            </Text>
+            <View className="flex-row items-center gap-2">
+              {materia.pro ? <SeloPro /> : null}
+              <Ionicons name="chevron-forward" color="#475569" size={22} />
+            </View>
+          </Pressable>
+        ))}
+      </View>
+    </ScrollView>
   );
 }
