@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Animated, Pressable, Text, View } from 'react-native';
 
 import { PainelSeguranca } from '@/components/placas/PainelSeguranca';
 import { RotuloRisco } from '@/components/placas/RotuloRisco';
@@ -28,8 +28,13 @@ type FlashcardProps = {
  * AsyncStorage via togglePlacaMemorizada.
  *
  * Placas bloqueadas (Pro) exibem a placa esmaecida com um cadeado discreto + selo
- * PRO e, ao toque, chamam `onBloqueada` em vez de virar. Sem animação de flip:
- * um toggle simples mantém o layout de alto contraste e previsível.
+ * PRO e, ao toque, chamam `onBloqueada` em vez de virar.
+ *
+ * Renderiza exatamente uma face (frente, verso ou bloqueada) no fluxo normal, com
+ * altura mínima de 260 que cresce com o conteúdo (sem altura fixa, sem recorte e
+ * sem sobreposição absoluta entre faces), de modo que o conteúdo mais alto do
+ * verso — incluindo o botão "Já decorei" — nunca é cortado. A troca de face usa um
+ * fade suave de opacidade (Animated, useNativeDriver) em vez de uma troca abrupta.
  */
 export function Flashcard({
   placa,
@@ -39,6 +44,21 @@ export function Flashcard({
 }: FlashcardProps) {
   const [virada, setVirada] = useState(false);
   const [memorizada, setMemorizada] = useState(false);
+  const [opacidade] = useState(() => new Animated.Value(1));
+
+  // Fade suave sempre que a face trocar (frente <-> verso), sem desmontar o layout.
+  useEffect(() => {
+    opacidade.setValue(0);
+    const anim = Animated.timing(opacidade, {
+      toValue: 1,
+      duration: 150,
+      useNativeDriver: true,
+    });
+    anim.start();
+    return () => {
+      anim.stop();
+    };
+  }, [virada, opacidade]);
 
   // Carrega o estado persistido de "memorizada" ao montar / trocar de placa.
   useEffect(() => {
@@ -93,95 +113,98 @@ export function Flashcard({
             : `${placa.nome}. Toque para ver o significado.`
       }
       onPress={aoTocar}
-      className="min-h-[220px] overflow-hidden rounded-2xl border-2 border-surface-border bg-surface active:bg-surface-muted"
+      style={{ minHeight: 260 }}
+      className="rounded-2xl border-2 border-surface-border bg-surface active:bg-surface-muted"
     >
-      {bloqueada ? (
-        <View className="flex-1 items-center justify-center gap-3 px-4 py-6">
-          <View className="items-center justify-center">
-            {svg}
-            {/* Cadeado discreto sobreposto à placa esmaecida. */}
-            <View className="absolute">
-              <Ionicons name="lock-closed" color="#475569" size={34} />
+      <Animated.View style={{ flex: 1, opacity: opacidade }}>
+        {bloqueada ? (
+          <View className="flex-1 items-center justify-center gap-3 px-4 py-6">
+            <View className="items-center justify-center">
+              {svg}
+              {/* Cadeado discreto sobreposto à placa esmaecida. */}
+              <View className="absolute">
+                <Ionicons name="lock-closed" color="#475569" size={34} />
+              </View>
             </View>
+            <View className="rounded-full bg-brand-light px-3 py-1">
+              <Text className="text-xs font-bold text-white">PRO</Text>
+            </View>
+            <Text className="text-center text-sm text-ink-muted">
+              Libere o acesso completo para ver esta placa
+            </Text>
           </View>
-          <View className="rounded-full bg-brand-light px-3 py-1">
-            <Text className="text-xs font-bold text-white">PRO</Text>
-          </View>
-          <Text className="text-center text-sm text-ink-muted">
-            Libere o acesso completo para ver esta placa
-          </Text>
-        </View>
-      ) : virada ? (
-        <View className="flex-1 gap-2 px-4 py-5">
-          <Text className="text-lg font-bold text-ink">{placa.nome}</Text>
+        ) : virada ? (
+          <View className="gap-2 px-4 py-5">
+            <Text className="text-lg font-bold text-ink">{placa.nome}</Text>
 
-          {placa.tipo === 'rotulo' ? (
-            <>
-              <Text className="text-sm font-semibold text-ink-muted">
-                Classe {placa.classe}
-              </Text>
-              <Text className="text-sm text-ink">{placa.risco}</Text>
-              <View className="mt-1 gap-1">
-                <Text className="text-xs font-bold uppercase text-ink-muted">
-                  Exemplos de carga
+            {placa.tipo === 'rotulo' ? (
+              <>
+                <Text className="text-sm font-semibold text-ink-muted">
+                  Classe {placa.classe}
                 </Text>
-                <Text className="text-sm text-ink">{placa.exemplos}</Text>
-              </View>
-              <View className="mt-1 gap-1">
-                <Text className="text-xs font-bold uppercase text-ink-muted">
-                  O que fazer
+                <Text className="text-sm text-ink">{placa.risco}</Text>
+                <View className="mt-1 gap-1">
+                  <Text className="text-xs font-bold uppercase text-ink-muted">
+                    Exemplos de carga
+                  </Text>
+                  <Text className="text-sm text-ink">{placa.exemplos}</Text>
+                </View>
+                <View className="mt-1 gap-1">
+                  <Text className="text-xs font-bold uppercase text-ink-muted">
+                    O que fazer
+                  </Text>
+                  <Text className="text-sm text-ink">{placa.emergencia}</Text>
+                </View>
+              </>
+            ) : (
+              <>
+                <Text className="text-sm font-semibold text-ink-muted">
+                  Risco {placa.numeroRisco} · ONU {placa.numeroOnu}
                 </Text>
-                <Text className="text-sm text-ink">{placa.emergencia}</Text>
-              </View>
-            </>
-          ) : (
-            <>
-              <Text className="text-sm font-semibold text-ink-muted">
-                Risco {placa.numeroRisco} · ONU {placa.numeroOnu}
-              </Text>
-              <Text className="text-sm text-ink">{placa.risco}</Text>
-            </>
-          )}
+                <Text className="text-sm text-ink">{placa.risco}</Text>
+              </>
+            )}
 
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={
-              memorizada ? 'Placa já decorada. Toque para desmarcar.' : 'Marcar placa como decorada.'
-            }
-            onPress={aoDecorar}
-            className={`mt-2 min-h-[48px] flex-row items-center justify-center gap-2 rounded-xl px-4 py-3 ${
-              memorizada ? 'bg-success' : 'bg-surface-muted border-2 border-success'
-            }`}
-          >
-            <Ionicons
-              name={memorizada ? 'checkmark-circle' : 'ellipse-outline'}
-              color={memorizada ? '#FFFFFF' : '#16A34A'}
-              size={20}
-            />
-            <Text
-              className={`text-base font-bold ${memorizada ? 'text-white' : 'text-success'}`}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={
+                memorizada ? 'Placa já decorada. Toque para desmarcar.' : 'Marcar placa como decorada.'
+              }
+              onPress={aoDecorar}
+              className={`mt-2 min-h-[48px] flex-row items-center justify-center gap-2 rounded-xl px-4 py-3 ${
+                memorizada ? 'bg-success' : 'bg-surface-muted border-2 border-success'
+              }`}
             >
-              {memorizada ? 'Decorada ✓' : 'Já decorei'}
-            </Text>
-          </Pressable>
-        </View>
-      ) : (
-        <View className="flex-1 items-center justify-center gap-3 px-4 py-6">
-          {svg}
-          <View className="mt-1 flex-row items-center gap-1">
-            <Ionicons name="sync" color="#475569" size={14} />
-            <Text className="text-xs text-ink-muted">
-              Toque para ver significado
-            </Text>
+              <Ionicons
+                name={memorizada ? 'checkmark-circle' : 'ellipse-outline'}
+                color={memorizada ? '#FFFFFF' : '#16A34A'}
+                size={20}
+              />
+              <Text
+                className={`text-base font-bold ${memorizada ? 'text-white' : 'text-success'}`}
+              >
+                {memorizada ? 'Decorada ✓' : 'Já decorei'}
+              </Text>
+            </Pressable>
           </View>
-          {memorizada ? (
-            <View className="flex-row items-center gap-1">
-              <Ionicons name="checkmark-circle" color="#16A34A" size={14} />
-              <Text className="text-xs font-semibold text-success">Decorada</Text>
+        ) : (
+          <View className="flex-1 items-center justify-center gap-3 px-4 py-6">
+            {svg}
+            <View className="mt-1 flex-row items-center gap-1">
+              <Ionicons name="sync" color="#475569" size={14} />
+              <Text className="text-xs text-ink-muted">
+                Toque para ver significado
+              </Text>
             </View>
-          ) : null}
-        </View>
-      )}
+            {memorizada ? (
+              <View className="flex-row items-center gap-1">
+                <Ionicons name="checkmark-circle" color="#16A34A" size={14} />
+                <Text className="text-xs font-semibold text-success">Decorada</Text>
+              </View>
+            ) : null}
+          </View>
+        )}
+      </Animated.View>
     </Pressable>
   );
 }
