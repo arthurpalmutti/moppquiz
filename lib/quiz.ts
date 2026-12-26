@@ -30,7 +30,9 @@ const TERCEIRA_AMOSTRA_POR_MATERIA: Partial<Record<Materia, string>> = {
   legislacao: 'leg-003',
   primeiros_socorros: 'pri-003',
   meio_ambiente: 'amb-005',
-  produtos_perigosos: 'pro-004',
+  // v3: a amostra de produtos_perigosos agora termina em uma questão visual
+  // (painel X88/1831, óleum) — a questão visual isFree desta matéria.
+  produtos_perigosos: 'vis-028',
 };
 
 // Matérias que, para o usuário gratuito, abrem apenas a amostra de 3 questões.

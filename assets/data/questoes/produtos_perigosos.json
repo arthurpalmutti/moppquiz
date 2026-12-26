@@ -25,7 +25,7 @@
     ],
     "corretaIndex": 2,
     "explicacao": "A classe 3 reúne os líquidos inflamáveis, como gasolina, etanol e solventes.",
-    "isFree": true
+    "isFree": false
   },
   {
     "id": "pro-003",
