@@ -3,8 +3,7 @@ import { Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const COR_ATIVA = '#1D4ED8'; // brand
-const COR_INATIVA = '#475569'; // ink.muted
+import { coresTema, useTheme } from '@/lib/theme';
 
 type IconeAba = {
   nome: ComponentProps<typeof Ionicons>['name'];
@@ -18,6 +17,8 @@ function IconeTab({ nome, cor, tamanho }: IconeAba) {
 
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
+  const { tema } = useTheme();
+  const cores = coresTema(tema);
   // Respeita a área segura inferior (barra de gestos no iOS, barra de navegação
   // no Android) para que ícones e textos das abas não fiquem cortados.
   const paddingBottom = Math.max(insets.bottom, 8);
@@ -26,8 +27,9 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: COR_ATIVA,
-        tabBarInactiveTintColor: COR_INATIVA,
+        // Tinta ativa = Laranja MOPP (#EA580C claro / #F97316 escuro).
+        tabBarActiveTintColor: cores.tabActive,
+        tabBarInactiveTintColor: cores.tabInactive,
         // fontSize 11 mantém os rótulos de 1 palavra em uma única linha mesmo
         // com 5 abas em telas estreitas (labels não quebram).
         tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
@@ -35,6 +37,8 @@ export default function TabsLayout() {
           height: 64 + paddingBottom,
           paddingBottom,
           paddingTop: 6,
+          backgroundColor: cores.tabBarBackground,
+          borderTopColor: cores.border,
         },
         tabBarIconStyle: { marginTop: 2 },
       }}
