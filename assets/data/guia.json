@@ -20,7 +20,16 @@
         "bullets": [
           "Primeiro algarismo: perigo principal.",
           "Algarismo repetido intensifica o risco (33 = muito inflamável).",
-          "Letra X na frente: não use água."
+          "Zero no fim não acrescenta perigo."
+        ],
+        "macete": "Número dobrado é perigo em dobro."
+      },
+      {
+        "titulo": "A letra X no painel",
+        "bullets": [
+          "X antes do número de risco é um alerta forte.",
+          "Significa que o produto reage perigosamente com água.",
+          "Jamais aplique água nesse produto."
         ],
         "macete": "Viu X, esqueça a água."
       },
@@ -34,6 +43,15 @@
         "macete": "Losango = classe do produto."
       },
       {
+        "titulo": "As cores dos losangos",
+        "bullets": [
+          "Vermelho: inflamável. Verde: gás não inflamável.",
+          "Amarelo: oxidante. Branco e preto: corrosivo ou tóxico.",
+          "A cor já adianta o tipo de risco antes de ler o número."
+        ],
+        "macete": "A cor fala antes do número."
+      },
+      {
         "titulo": "Juntando as informações",
         "bullets": [
           "Painel diz o produto e o perigo.",
@@ -41,51 +59,6 @@
           "A ficha de emergência completa os detalhes."
         ],
         "macete": "Painel + rótulo + ficha = produto identificado."
-      }
-    ]
-  },
-  {
-    "slug": "produtos-perigosos",
-    "titulo": "Produtos perigosos",
-    "descricao": "As nove classes de risco e os cuidados básicos no transporte.",
-    "isFree": false,
-    "materiaRelacionada": "produtos_perigosos",
-    "cards": [
-      {
-        "titulo": "As nove classes",
-        "bullets": [
-          "Classe 1: explosivos. Classe 2: gases.",
-          "Classe 3: líquidos inflamáveis. 4: sólidos inflamáveis.",
-          "5: oxidantes. 6: tóxicos. 7: radioativos. 8: corrosivos. 9: diversos."
-        ],
-        "macete": "Decore a ordem: explode, gaseia, queima, oxida, intoxica, irradia, corrói."
-      },
-      {
-        "titulo": "Número ONU e número de risco",
-        "bullets": [
-          "Número ONU identifica a substância.",
-          "Número de risco resume o perigo.",
-          "Os dois juntos agilizam a resposta em acidente."
-        ],
-        "macete": "ONU é o RG do produto."
-      },
-      {
-        "titulo": "Segregação de cargas",
-        "bullets": [
-          "Produtos incompatíveis não viajam juntos.",
-          "Misturas podem causar fogo ou gases tóxicos.",
-          "Siga sempre a tabela de incompatibilidade."
-        ],
-        "macete": "Na dúvida, separe."
-      },
-      {
-        "titulo": "Equipamentos obrigatórios",
-        "bullets": [
-          "EPI compatível com o produto.",
-          "Kit de emergência e extintores.",
-          "Sinalização (rótulo e painel) em dia."
-        ],
-        "macete": "Sem EPI e sinalização, não sai da garagem."
       }
     ]
   },
@@ -106,6 +79,15 @@
         "macete": "Sem validade legal de 5 anos; a empresa pode exigir curso recente."
       },
       {
+        "titulo": "Requisitos para cursar o MOPP",
+        "bullets": [
+          "Idade mínima de 21 anos.",
+          "CNH compatível e situação regular, sem suspensão.",
+          "O curso segue a grade de 50h em 4 módulos oficiais."
+        ],
+        "macete": "21 anos e CNH em dia são a porta de entrada."
+      },
+      {
         "titulo": "Documentos da carga",
         "bullets": [
           "Ficha de emergência do produto.",
@@ -122,6 +104,15 @@
           "CONTRAN e CTB tratam do trânsito."
         ],
         "macete": "Produto perigoso na estrada é assunto da ANTT."
+      },
+      {
+        "titulo": "Expedidor, transportador e condutor",
+        "bullets": [
+          "Expedidor classifica e entrega o produto sinalizado.",
+          "Transportador cuida do veículo e da documentação.",
+          "Condutor conduz com segurança e conhece a ficha de emergência."
+        ],
+        "macete": "Cada um responde pela sua parte da carga."
       },
       {
         "titulo": "Proibições comuns",
@@ -176,24 +167,69 @@
           "Cheque o ponto cego antes de mudar de faixa."
         ],
         "macete": "Cansado não se dirige, se descansa."
+      },
+      {
+        "titulo": "Estabilidade da carga",
+        "bullets": [
+          "Carga líquida se desloca e empurra nas curvas.",
+          "Faça curvas e mudanças de faixa com suavidade.",
+          "Freie antes da curva, nunca em cima dela."
+        ],
+        "macete": "Com tanque cheio, tudo em câmera lenta."
+      },
+      {
+        "titulo": "Condições adversas",
+        "bullets": [
+          "Chuva, neblina e pista escorregadia pedem mais atenção.",
+          "Reduza a velocidade e ligue os faróis baixos.",
+          "Na dúvida, pare em local seguro e espere melhorar."
+        ],
+        "macete": "Tempo ruim, pé leve e olho vivo."
       }
     ]
   },
   {
-    "slug": "emergencias-meio-ambiente",
-    "titulo": "Emergências e meio ambiente",
-    "descricao": "O que fazer em vazamentos e acidentes para proteger pessoas e natureza.",
+    "slug": "produtos-perigosos",
+    "titulo": "Produtos perigosos",
+    "descricao": "As nove classes de risco, a contenção de vazamentos e o cuidado com o meio ambiente.",
     "isFree": false,
     "materiaRelacionada": "produtos_perigosos",
     "cards": [
       {
-        "titulo": "Primeiros passos no acidente",
+        "titulo": "As nove classes",
         "bullets": [
-          "Sinalize e isole a área.",
-          "Garanta a própria segurança primeiro.",
-          "Acione a emergência com informações claras."
+          "Classe 1: explosivos. Classe 2: gases.",
+          "Classe 3: líquidos inflamáveis. 4: sólidos inflamáveis.",
+          "5: oxidantes. 6: tóxicos. 7: radioativos. 8: corrosivos. 9: diversos."
         ],
-        "macete": "Segurança primeiro: socorrista ferido não ajuda."
+        "macete": "Decore a ordem: explode, gaseia, queima, oxida, intoxica, irradia, corrói."
+      },
+      {
+        "titulo": "Número ONU e número de risco",
+        "bullets": [
+          "Número ONU identifica a substância.",
+          "Número de risco resume o perigo.",
+          "Os dois juntos agilizam a resposta em acidente."
+        ],
+        "macete": "ONU é o RG do produto."
+      },
+      {
+        "titulo": "Segregação de cargas",
+        "bullets": [
+          "Produtos incompatíveis não viajam juntos.",
+          "Misturas podem causar fogo ou gases tóxicos.",
+          "Siga sempre a tabela de incompatibilidade."
+        ],
+        "macete": "Na dúvida, separe."
+      },
+      {
+        "titulo": "Equipamentos obrigatórios",
+        "bullets": [
+          "EPI compatível com o produto.",
+          "Kit de emergência e extintores.",
+          "Sinalização (rótulo e painel) em dia."
+        ],
+        "macete": "Sem EPI e sinalização, não sai da garagem."
       },
       {
         "titulo": "Contenção de vazamento",
@@ -205,22 +241,85 @@
         "macete": "Vazou, parou e conteve."
       },
       {
-        "titulo": "Proteção ambiental",
+        "titulo": "Proteção do meio ambiente",
         "bullets": [
           "Produto no solo contamina o lençol freático.",
           "Descarte resíduos só em locais licenciados.",
-          "Acione o órgão ambiental no acidente."
+          "Acione o órgão ambiental no acidente com dano à natureza."
         ],
         "macete": "O rio não tem botão de desfazer."
+      }
+    ]
+  },
+  {
+    "slug": "prevencao-incendio",
+    "titulo": "Prevenção e combate a incêndios",
+    "descricao": "O triângulo do fogo, as classes de incêndio, os extintores e o que fazer na emergência.",
+    "isFree": false,
+    "materiaRelacionada": "prevencao_incendio",
+    "cards": [
+      {
+        "titulo": "O triângulo e o tetraedro do fogo",
+        "bullets": [
+          "Fogo precisa de combustível, oxigênio e calor.",
+          "A reação em cadeia fecha o tetraedro do fogo.",
+          "Tirar qualquer um dos lados apaga o fogo."
+        ],
+        "macete": "Sem um dos lados, o fogo não se sustenta."
       },
       {
-        "titulo": "Quem chamar",
+        "titulo": "Métodos de extinção",
         "bullets": [
-          "192 SAMU, 193 Bombeiros, 190 Polícia.",
-          "Órgão ambiental para o dano à natureza.",
-          "Use a ficha de emergência para orientar."
+          "Resfriamento tira o calor (água).",
+          "Abafamento corta o oxigênio (espuma, CO2).",
+          "Isolamento retira o combustível da área."
         ],
-        "macete": "192 salva vida, 193 controla o fogo."
+        "macete": "Apagar fogo é tirar um lado do triângulo."
+      },
+      {
+        "titulo": "As classes de incêndio",
+        "bullets": [
+          "A: sólidos comuns (madeira, pneu, estofamento).",
+          "B: líquidos e gases inflamáveis (diesel, gasolina, GLP).",
+          "C: equipamento energizado. D: metais (magnésio, sódio)."
+        ],
+        "macete": "A some com cinza, B queima e C dá choque."
+      },
+      {
+        "titulo": "O extintor certo",
+        "bullets": [
+          "Água só em classe A; nunca em B ou C.",
+          "Pó químico (PQS) cobre BC, e o ABC cobre também a classe A.",
+          "CO2 não deixa resíduo, bom em equipamento energizado."
+        ],
+        "macete": "Água só no sólido; energizado pede pó ou CO2."
+      },
+      {
+        "titulo": "Usando o extintor",
+        "bullets": [
+          "Aproxime-se a favor do vento.",
+          "Mire a base do fogo e aplique em varredura.",
+          "Confira o manômetro na faixa verde e o lacre antes de sair."
+        ],
+        "macete": "Mira na base, nunca na chama."
+      },
+      {
+        "titulo": "Quando NÃO combater",
+        "bullets": [
+          "Fogo chegando ao tanque ou à carga: risco de explosão (BLEVE).",
+          "Carga explosiva (classe 1) ou painel com X: afaste-se.",
+          "Isole a área, saia contra a fumaça e chame os Bombeiros (193)."
+        ],
+        "macete": "Vida antes da carga: na dúvida, isole e chame o 193."
+      },
+      {
+        "titulo": "Autoproteção e emergência",
+        "bullets": [
+          "Garanta a própria segurança antes de agir.",
+          "Proteja as vias aéreas e afaste-se da fumaça.",
+          "Acione a emergência: 193 Bombeiros, 192 SAMU, 190 Polícia."
+        ],
+        "macete": "Socorrista ferido não ajuda ninguém."
       }
     ]
   }

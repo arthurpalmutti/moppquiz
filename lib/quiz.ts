@@ -47,12 +47,13 @@ export function aprovadoNoSimulado(acertos: number, total: number): boolean {
  */
 const TERCEIRA_AMOSTRA_POR_MATERIA: Partial<Record<Materia, string>> = {
   legislacao: 'leg-003',
-  // v3: a amostra de produtos_perigosos agora termina em uma questão visual
-  // (painel X88/1831, óleum) — a questão visual isFree desta matéria.
-  produtos_perigosos: 'vis-028',
-  // v4: placeholder da amostra de prevencao_incendio usando ids migrados
-  // (pri-*) que já são isFree. Os ids definitivos (com uma questão inc-*
-  // prática de classe de fogo/extintor) são fixados em FEAT-004.
+  // produtos_perigosos: a amostra inclui a questão visual isFree (painel
+  // X88/1831, óleum, vis-028) para cumprir o requisito de >=1 visual, mas a
+  // 3ª posição (forçada ao fim) é a questão de conteúdo rico pro-004
+  // (número ONU / ANTT 5.998/2022), a explicação mais completa do conjunto.
+  produtos_perigosos: 'pro-004',
+  // prevencao_incendio: a 3ª questão de conteúdo rico é pri-003 (vítima
+  // inconsciente / autoproteção), a explicação mais completa da amostra.
   prevencao_incendio: 'pri-003',
 };
 
@@ -68,11 +69,13 @@ const TERCEIRA_AMOSTRA_POR_MATERIA: Partial<Record<Materia, string>> = {
  */
 const AMOSTRA_IDS_POR_MATERIA: Partial<Record<Materia, readonly string[]>> = {
   legislacao: ['leg-001', 'leg-002', 'leg-003'],
-  produtos_perigosos: ['pro-001', 'pro-004', 'vis-028'],
-  // v4: placeholder usando ids migrados (pri-*) que já são isFree, para que o
-  // mapa compile e referencie questões existentes. Os ids definitivos da
-  // amostra de prevencao_incendio são fixados em FEAT-004.
-  prevencao_incendio: ['pri-001', 'pri-002', 'pri-003'],
+  // Inclui a questão visual isFree vis-028 (requisito de >=1 visual) + a
+  // questão de conteúdo rico pro-004 (forçada ao fim) + pro-001.
+  produtos_perigosos: ['pro-001', 'vis-028', 'pro-004'],
+  // v4: amostra definitiva — inc-023 é a questão prática de classe de
+  // fogo/extintor (iniciante, marcada isFree neste feature), pri-001 e a
+  // questão de conteúdo rico pri-003 (forçada ao fim).
+  prevencao_incendio: ['inc-023', 'pri-001', 'pri-003'],
 };
 
 // Matérias que, para o usuário gratuito, abrem apenas a amostra de 3 questões.
