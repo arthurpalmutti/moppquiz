@@ -7,8 +7,12 @@ import { useProStatus } from '@/hooks/useProStatus';
 type PaywallContextValue = {
   /** Indica se o modal de assinatura está visível. */
   visivel: boolean;
-  /** Abre o paywall (bloqueio premium). */
-  abrirPaywall: () => void;
+  /**
+   * Abre o paywall (bloqueio premium). O `contexto` opcional identifica de onde
+   * o paywall foi acionado (ex.: 'placas'); FEAT-005 vai estreitar o tipo para
+   * uma união e usar o valor para personalizar o modal.
+   */
+  abrirPaywall: (contexto?: string) => void;
   /** Fecha o paywall. */
   fecharPaywall: () => void;
   /** Usuário tem acesso Pro. */
@@ -30,9 +34,15 @@ const PaywallContext = createContext<PaywallContextValue | null>(null);
  */
 export function PaywallProvider({ children }: { children: ReactNode }) {
   const [visivel, setVisivel] = useState(false);
+  // Guarda o contexto de origem do paywall. FEAT-005 vai consumi-lo no modal;
+  // por ora é apenas armazenado para manter a assinatura compatível.
+  const [, setContexto] = useState<string | undefined>(undefined);
   const { isPro, loading, comprarPasse90dias, restaurar } = useProStatus();
 
-  const abrirPaywall = useCallback(() => setVisivel(true), []);
+  const abrirPaywall = useCallback((contexto?: string) => {
+    setContexto(contexto);
+    setVisivel(true);
+  }, []);
   const fecharPaywall = useCallback(() => setVisivel(false), []);
 
   const value = useMemo<PaywallContextValue>(

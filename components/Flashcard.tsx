@@ -1,7 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
+import { PainelSeguranca } from '@/components/placas/PainelSeguranca';
+import { RotuloRisco } from '@/components/placas/RotuloRisco';
+import { isPlacaMemorizada, togglePlacaMemorizada } from '@/lib/storage';
 import type { Placa } from '@/types';
 
 type FlashcardProps = {
@@ -11,20 +14,44 @@ type FlashcardProps = {
   bloqueada?: boolean;
   /** Ação ao tocar numa placa bloqueada (abre o paywall). */
   onBloqueada?: () => void;
+  /** Avisa o pai quando o estado de "memorizada" muda (para atualizar a barra). */
+  onMemorizadaChange?: () => void;
 };
 
 /**
- * Cartão de estudo (flashcard) que vira ao toque.
+ * Cartão de estudo (flashcard) com placa em vetor que vira ao toque.
  *
- * Frente: classe + nome + "Toque para virar".
- * Verso: nome, classe, risco e, quando houver, o número ONU.
+ * Frente: SVG da placa (RotuloRisco para tipo 'rotulo', PainelSeguranca para
+ * tipo 'painel') + a dica "Toque para ver significado".
+ * Verso: nome, exemplos de carga (rótulo) ou número de risco/ONU (painel), o que
+ * fazer em emergência (rótulo) e um botão "Já decorei ✓" que persiste em
+ * AsyncStorage via togglePlacaMemorizada.
  *
- * Placas bloqueadas (Pro) exibem um cadeado e, ao toque, chamam `onBloqueada`
- * em vez de virar. Usa um simples estado de toggle para o flip (sem animação)
- * para manter o layout de alto contraste e previsível.
+ * Placas bloqueadas (Pro) exibem a placa esmaecida com um cadeado discreto + selo
+ * PRO e, ao toque, chamam `onBloqueada` em vez de virar. Sem animação de flip:
+ * um toggle simples mantém o layout de alto contraste e previsível.
  */
-export function Flashcard({ placa, bloqueada = false, onBloqueada }: FlashcardProps) {
+export function Flashcard({
+  placa,
+  bloqueada = false,
+  onBloqueada,
+  onMemorizadaChange,
+}: FlashcardProps) {
   const [virada, setVirada] = useState(false);
+  const [memorizada, setMemorizada] = useState(false);
+
+  // Carrega o estado persistido de "memorizada" ao montar / trocar de placa.
+  useEffect(() => {
+    let ativo = true;
+    isPlacaMemorizada(placa.id).then((valor) => {
+      if (ativo) {
+        setMemorizada(valor);
+      }
+    });
+    return () => {
+      ativo = false;
+    };
+  }, [placa.id]);
 
   const aoTocar = () => {
     if (bloqueada) {
@@ -34,13 +61,26 @@ export function Flashcard({ placa, bloqueada = false, onBloqueada }: FlashcardPr
     setVirada((v) => !v);
   };
 
-  const corBarra = placa.cor ?? '#1D4ED8';
+  const aoDecorar = async () => {
+    const novo = await togglePlacaMemorizada(placa.id);
+    setMemorizada(novo);
+    onMemorizadaChange?.();
+  };
 
-  // Identificador exibido na frente/cadeado: a classe (rótulo) ou o número ONU
-  // (painel). O número ONU só existe no painel; no rótulo fica indefinido.
-  const identificador =
-    placa.tipo === 'rotulo' ? `Classe ${placa.classe}` : `ONU ${placa.numeroOnu}`;
-  const numeroOnu = placa.tipo === 'painel' ? placa.numeroOnu : undefined;
+  // Renderiza o SVG da placa conforme o tipo (opcionalmente esmaecido).
+  const svg = (
+    <View style={bloqueada ? { opacity: 0.25 } : undefined}>
+      {placa.tipo === 'rotulo' ? (
+        <RotuloRisco classe={placa.classe} tamanho={150} />
+      ) : (
+        <PainelSeguranca
+          numeroRisco={placa.numeroRisco}
+          numeroOnu={placa.numeroOnu}
+          tamanho={170}
+        />
+      )}
+    </View>
+  );
 
   return (
     <Pressable
@@ -48,49 +88,98 @@ export function Flashcard({ placa, bloqueada = false, onBloqueada }: FlashcardPr
       accessibilityLabel={
         bloqueada
           ? `Placa bloqueada: ${placa.nome}. Toque para assinar.`
-          : `${placa.nome}. Toque para virar.`
+          : virada
+            ? `${placa.nome}. Toque para voltar.`
+            : `${placa.nome}. Toque para ver o significado.`
       }
       onPress={aoTocar}
-      className="min-h-[160px] overflow-hidden rounded-2xl border-2 border-surface-border bg-surface active:bg-surface-muted"
+      className="min-h-[220px] overflow-hidden rounded-2xl border-2 border-surface-border bg-surface active:bg-surface-muted"
     >
-      <View style={{ height: 8, backgroundColor: corBarra }} />
-
       {bloqueada ? (
-        <View className="flex-1 items-center justify-center gap-2 px-4 py-6">
-          <Ionicons name="lock-closed" color="#475569" size={32} />
-          <Text className="text-center text-base font-bold text-ink">
-            {identificador}
-          </Text>
+        <View className="flex-1 items-center justify-center gap-3 px-4 py-6">
+          <View className="items-center justify-center">
+            {svg}
+            {/* Cadeado discreto sobreposto à placa esmaecida. */}
+            <View className="absolute">
+              <Ionicons name="lock-closed" color="#475569" size={34} />
+            </View>
+          </View>
           <View className="rounded-full bg-brand-light px-3 py-1">
             <Text className="text-xs font-bold text-white">PRO</Text>
           </View>
-          <Text className="text-center text-xs text-ink-muted">
-            Assine para desbloquear
+          <Text className="text-center text-sm text-ink-muted">
+            Assine para desbloquear esta placa
           </Text>
         </View>
       ) : virada ? (
         <View className="flex-1 gap-2 px-4 py-5">
           <Text className="text-lg font-bold text-ink">{placa.nome}</Text>
-          <Text className="text-sm font-semibold text-ink-muted">
-            {identificador}
-          </Text>
-          <Text className="text-sm text-ink">Risco: {placa.risco}</Text>
-          {numeroOnu ? (
-            <Text className="text-sm text-ink">Número ONU: {numeroOnu}</Text>
-          ) : null}
+
+          {placa.tipo === 'rotulo' ? (
+            <>
+              <Text className="text-sm font-semibold text-ink-muted">
+                Classe {placa.classe}
+              </Text>
+              <Text className="text-sm text-ink">{placa.risco}</Text>
+              <View className="mt-1 gap-1">
+                <Text className="text-xs font-bold uppercase text-ink-muted">
+                  Exemplos de carga
+                </Text>
+                <Text className="text-sm text-ink">{placa.exemplos}</Text>
+              </View>
+              <View className="mt-1 gap-1">
+                <Text className="text-xs font-bold uppercase text-ink-muted">
+                  O que fazer
+                </Text>
+                <Text className="text-sm text-ink">{placa.emergencia}</Text>
+              </View>
+            </>
+          ) : (
+            <>
+              <Text className="text-sm font-semibold text-ink-muted">
+                Risco {placa.numeroRisco} · ONU {placa.numeroOnu}
+              </Text>
+              <Text className="text-sm text-ink">{placa.risco}</Text>
+            </>
+          )}
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={
+              memorizada ? 'Placa já decorada. Toque para desmarcar.' : 'Marcar placa como decorada.'
+            }
+            onPress={aoDecorar}
+            className={`mt-2 min-h-[48px] flex-row items-center justify-center gap-2 rounded-xl px-4 py-3 ${
+              memorizada ? 'bg-success' : 'bg-surface-muted border-2 border-success'
+            }`}
+          >
+            <Ionicons
+              name={memorizada ? 'checkmark-circle' : 'ellipse-outline'}
+              color={memorizada ? '#FFFFFF' : '#16A34A'}
+              size={20}
+            />
+            <Text
+              className={`text-base font-bold ${memorizada ? 'text-white' : 'text-success'}`}
+            >
+              {memorizada ? 'Decorada ✓' : 'Já decorei'}
+            </Text>
+          </Pressable>
         </View>
       ) : (
-        <View className="flex-1 items-center justify-center gap-2 px-4 py-6">
-          <Text className="text-center text-sm font-semibold text-ink-muted">
-            {identificador}
-          </Text>
-          <Text className="text-center text-xl font-bold text-ink">
-            {placa.nome}
-          </Text>
+        <View className="flex-1 items-center justify-center gap-3 px-4 py-6">
+          {svg}
           <View className="mt-1 flex-row items-center gap-1">
             <Ionicons name="sync" color="#475569" size={14} />
-            <Text className="text-xs text-ink-muted">Toque para virar</Text>
+            <Text className="text-xs text-ink-muted">
+              Toque para ver significado
+            </Text>
           </View>
+          {memorizada ? (
+            <View className="flex-row items-center gap-1">
+              <Ionicons name="checkmark-circle" color="#16A34A" size={14} />
+              <Text className="text-xs font-semibold text-success">Decorada</Text>
+            </View>
+          ) : null}
         </View>
       )}
     </Pressable>
