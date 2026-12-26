@@ -15,6 +15,7 @@ import { QuestaoVisualCard } from '@/components/QuestaoVisualCard';
 import { QuestionCard } from '@/components/QuestionCard';
 import {
   DesafioShareCard,
+  DESAFIO_SINAIS_PADRAO,
   type DesafioPlaca,
   type ShareCardRef,
 } from '@/components/share/DesafioShareCard';
@@ -334,10 +335,12 @@ export default function QuizScreen() {
           style={{ position: 'absolute', left: -9999, top: 0 }}
           pointerEvents="none"
         >
+          {/* Legenda genérica (nunca o enunciado): alguns enunciados visuais
+              citam o produto/gabarito e vazariam a resposta do desafio. */}
           <DesafioShareCard
             ref={desafioRef}
             placa={questao.visual as DesafioPlaca}
-            desafio={questao.enunciado}
+            desafio={DESAFIO_SINAIS_PADRAO}
           />
         </View>
       ) : null}
