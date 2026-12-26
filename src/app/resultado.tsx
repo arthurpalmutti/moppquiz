@@ -158,12 +158,12 @@ export default function ResultadoScreen() {
         {materiaAmostra ? (
           <View className="gap-3 rounded-2xl border-2 border-mopp bg-card p-5 dark:border-mopp-hi dark:bg-card-dark">
             <Text className="text-base leading-6 text-ink dark:text-ink-darkmode">
-              Você completou a amostra grátis de {ROTULO_MATERIA[materiaAmostra]}{' '}
-              (3 de {totalDaMateria}). Libere as outras questões comentadas
-              para dominar esse tema.
+              Você testou só 3 de {totalDaMateria} perguntas deste módulo. A
+              prova cobra o conteúdo inteiro — libere o Acesso Completo para não
+              arriscar reprovar.
             </Text>
             <PrimaryButton
-              rotulo="Liberar Acesso Completo — R$ 29,90"
+              rotulo="Liberar Acesso Completo — R$ 19,90"
               onPress={() =>
                 abrirPaywall(
                   materiaAmostra === 'produtos_perigosos'
@@ -185,7 +185,7 @@ export default function ResultadoScreen() {
                   }. Libere o modo Revisar Erros, todas as questões comentadas e as placas ONU para passar de primeira.`}
             </Text>
             <PrimaryButton
-              rotulo="Liberar Acesso Completo — R$ 29,90"
+              rotulo="Liberar Acesso Completo — R$ 19,90"
               onPress={() => abrirPaywall('default')}
             />
           </View>

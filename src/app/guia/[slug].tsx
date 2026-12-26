@@ -197,7 +197,7 @@ export default function GuiaLeitorScreen() {
               deste módulo.
             </Text>
             <PrimaryButton
-              rotulo="Liberar Acesso Completo — R$ 29,90"
+              rotulo="Liberar Acesso Completo — R$ 19,90"
               onPress={() => abrirPaywall('guia')}
             />
           </View>
