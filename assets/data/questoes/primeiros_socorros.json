@@ -1,0 +1,170 @@
+[
+  {
+    "id": "pri-001",
+    "materia": "primeiros_socorros",
+    "enunciado": "Qual é a primeira atitude ao chegar ao local de um acidente?",
+    "alternativas": [
+      "Mover todas as vítimas imediatamente",
+      "Sinalizar o local e garantir a segurança da cena",
+      "Tirar fotos para registrar o ocorrido",
+      "Oferecer água a todos os envolvidos"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Antes de socorrer é preciso sinalizar e tornar a cena segura, evitando novos acidentes e protegendo socorristas e vítimas.",
+    "isFree": true
+  },
+  {
+    "id": "pri-002",
+    "materia": "primeiros_socorros",
+    "enunciado": "Qual é o número do serviço de atendimento móvel de urgência (SAMU)?",
+    "alternativas": [
+      "190",
+      "193",
+      "192",
+      "199"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O SAMU atende pelo 192; o 193 é o Corpo de Bombeiros e o 190 é a Polícia Militar.",
+    "isFree": true
+  },
+  {
+    "id": "pri-003",
+    "materia": "primeiros_socorros",
+    "enunciado": "Diante de uma vítima inconsciente, o socorrista leigo deve primeiro:",
+    "alternativas": [
+      "Dar comida e bebida à vítima",
+      "Sacudir a vítima com força",
+      "Levantar a vítima e fazê-la andar",
+      "Verificar a responsividade e a respiração e acionar socorro"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "Diante de uma vítima inconsciente, o socorrista leigo primeiro garante a segurança da cena, verifica se a vítima responde a estímulos e se respira e aciona o SAMU (192). Não se deve sacudir com força, oferecer comida ou bebida nem mover a vítima sem necessidade, pois isso pode agravar lesões, principalmente quando há suspeita de trauma de coluna.",
+    "isFree": true
+  },
+  {
+    "id": "pri-004",
+    "materia": "primeiros_socorros",
+    "enunciado": "Em uma hemorragia externa intensa, a medida inicial mais adequada é:",
+    "alternativas": [
+      "Comprimir diretamente o ferimento com pano limpo",
+      "Lavar o ferimento com produtos químicos",
+      "Esfregar terra sobre o local",
+      "Deixar sangrar para limpar a ferida"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "A compressão direta com pano limpo ajuda a conter o sangramento até a chegada do socorro especializado.",
+    "isFree": false
+  },
+  {
+    "id": "pri-005",
+    "materia": "primeiros_socorros",
+    "enunciado": "Por que não se deve mover uma vítima com suspeita de fratura na coluna?",
+    "alternativas": [
+      "Porque atrapalha a fotografia da cena",
+      "Para evitar agravar a lesão e causar sequelas",
+      "Porque a vítima pode ficar com frio",
+      "Porque não há motivo, pode mover sempre"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Movimentar a vítima com suspeita de lesão na coluna pode agravar a lesão medular; deve-se aguardar o resgate treinado.",
+    "isFree": false
+  },
+  {
+    "id": "pri-006",
+    "materia": "primeiros_socorros",
+    "enunciado": "Em uma queimadura por produto químico na pele, a conduta imediata é:",
+    "alternativas": [
+      "Passar pasta de dente no local",
+      "Furar as bolhas que se formarem",
+      "Lavar a região com água corrente em abundância",
+      "Cobrir com algodão seco bem apertado"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A lavagem com água corrente abundante remove o produto e reduz o dano; não se usa pasta nem se fura bolhas.",
+    "isFree": false
+  },
+  {
+    "id": "pri-007",
+    "materia": "primeiros_socorros",
+    "enunciado": "O kit de primeiros socorros do veículo serve para:",
+    "alternativas": [
+      "Substituir o atendimento médico definitivo",
+      "Decorar a cabine do caminhão",
+      "Guardar alimentos para a viagem",
+      "Prestar os primeiros cuidados até a chegada do socorro"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "O kit permite os primeiros cuidados imediatos, mas não substitui o atendimento médico especializado.",
+    "isFree": false
+  },
+  {
+    "id": "pri-008",
+    "materia": "primeiros_socorros",
+    "enunciado": "Ao encontrar uma vítima com objeto encravado (empalado) no corpo, deve-se:",
+    "alternativas": [
+      "Não retirar o objeto e imobilizá-lo no lugar",
+      "Puxar o objeto o mais rápido possível",
+      "Girar o objeto para ver a profundidade",
+      "Empurrar o objeto para dentro"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Objetos encravados não devem ser retirados por leigos: removê-los pode causar hemorragia grave. Imobiliza-se no local.",
+    "isFree": false
+  },
+  {
+    "id": "pri-009",
+    "materia": "primeiros_socorros",
+    "enunciado": "A sigla RCP, usada em emergências, significa:",
+    "alternativas": [
+      "Registro de Carga Perigosa",
+      "Reanimação Cardiopulmonar",
+      "Rota de Controle de Pressão",
+      "Relatório de Checagem Preventiva"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "RCP é a reanimação cardiopulmonar, conjunto de compressões torácicas (e ventilações) para manter a circulação em parada cardíaca.",
+    "isFree": false
+  },
+  {
+    "id": "pri-010",
+    "materia": "primeiros_socorros",
+    "enunciado": "Diante de uma vítima em choque (pálida, fria e suando), a conduta adequada é:",
+    "alternativas": [
+      "Oferecer comida e bebida imediatamente",
+      "Colocar a vítima de pé rapidamente",
+      "Mantê-la aquecida, deitada, e acionar o socorro",
+      "Jogar água fria no rosto da vítima"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "No estado de choque, mantém-se a vítima deitada e aquecida e aciona-se o socorro; não se oferece comida ou bebida.",
+    "isFree": false
+  },
+  {
+    "id": "pri-011",
+    "materia": "primeiros_socorros",
+    "enunciado": "O principal cuidado do socorrista leigo em relação a si mesmo é:",
+    "alternativas": [
+      "Ignorar riscos para agir mais rápido",
+      "Tocar sangue sem qualquer proteção",
+      "Entrar em áreas com fogo sem equipamento",
+      "Proteger-se e não se tornar uma nova vítima"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A autoproteção vem primeiro: um socorrista ferido deixa de ajudar e ainda aumenta o número de vítimas.",
+    "isFree": false
+  },
+  {
+    "id": "pri-012",
+    "materia": "primeiros_socorros",
+    "enunciado": "Ao prestar socorro, o leigo deve informar ao serviço de emergência, principalmente:",
+    "alternativas": [
+      "Local, número de vítimas e o que aconteceu",
+      "A marca do veículo de passagem",
+      "O nome do fabricante do pneu",
+      "A cor preferida do motorista"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Informações claras sobre local, número e estado das vítimas e o tipo de ocorrência agilizam o atendimento adequado.",
+    "isFree": false
+  }
+]

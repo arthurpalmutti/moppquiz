@@ -2,8 +2,9 @@
 // Também expõe helpers para carregar os datasets JSON empacotados no app.
 
 import guiaData from '../assets/data/guia.json';
-import questoesData from '../assets/data/questoes.json';
 import placasData from '../assets/data/placas.json';
+
+import { QUESTOES } from '@/lib/questoes';
 
 import type {
   ModoSimulado,
@@ -154,7 +155,7 @@ export function calcularResultado(respostas: RespostaUsuario[]): {
 
 // Carrega as questões empacotadas, tipadas como Questao[].
 export function loadQuestoes(): Questao[] {
-  return questoesData as unknown as Questao[];
+  return QUESTOES;
 }
 
 // Carrega as placas empacotadas, tipadas como Placa[].
