@@ -78,9 +78,9 @@ export default function ResultadoScreen() {
     return (
       <SafeAreaView
         edges={['bottom']}
-        className="flex-1 items-center justify-center bg-surface"
+        className="flex-1 items-center justify-center bg-canvas dark:bg-canvas-dark"
       >
-        <ActivityIndicator size="large" color="#1D4ED8" />
+        <ActivityIndicator size="large" color="#EA580C" />
       </SafeAreaView>
     );
   }
@@ -89,9 +89,9 @@ export default function ResultadoScreen() {
     return (
       <SafeAreaView
         edges={['bottom']}
-        className="flex-1 items-center justify-center bg-surface px-6"
+        className="flex-1 items-center justify-center bg-canvas px-6 dark:bg-canvas-dark"
       >
-        <Text className="text-center text-lg text-ink-muted">
+        <Text className="text-center text-lg text-inkMuted dark:text-inkMuted-dark">
           Não foi possível carregar o resultado.
         </Text>
         <View className="mt-6 w-full">
@@ -124,7 +124,7 @@ export default function ResultadoScreen() {
     : 0;
 
   return (
-    <SafeAreaView edges={['bottom']} className="flex-1 bg-surface">
+    <SafeAreaView edges={['bottom']} className="flex-1 bg-canvas dark:bg-canvas-dark">
       <ScrollView
         contentContainerClassName="gap-5 px-5 py-6"
         contentContainerStyle={{ paddingTop: 16, paddingBottom: 24 }}
@@ -132,7 +132,7 @@ export default function ResultadoScreen() {
         {/* Placar + badge do critério oficial (20 de 30 ~67%). */}
         <View
           className={`items-center gap-2 rounded-2xl p-6 ${
-            aprovado ? 'bg-success' : 'bg-danger'
+            aprovado ? 'bg-safe dark:bg-safe-dark' : 'bg-risk dark:bg-risk-dark'
           }`}
         >
           <Text className="text-5xl font-bold text-white">{percentual}%</Text>
@@ -147,8 +147,8 @@ export default function ResultadoScreen() {
         </View>
 
         {/* Dica do critério oficial de aprovação. */}
-        <View className="rounded-2xl border border-surface-border bg-surface-muted px-4 py-3">
-          <Text className="text-sm leading-5 text-ink-muted">
+        <View className="rounded-2xl border border-cardBorder bg-card px-4 py-3 dark:border-cardBorder-dark dark:bg-card-dark">
+          <Text className="text-sm leading-5 text-inkMuted dark:text-inkMuted-dark">
             {DICA_APROVACAO}
           </Text>
         </View>
@@ -156,8 +156,8 @@ export default function ResultadoScreen() {
         {/* Cartão contextual da amostra grátis de matéria: tem prioridade sobre
             o cartão genérico (não empilha dois cartões de conversão). */}
         {materiaAmostra ? (
-          <View className="gap-3 rounded-2xl border-2 border-brand-light bg-surface-muted p-5">
-            <Text className="text-base leading-6 text-ink">
+          <View className="gap-3 rounded-2xl border-2 border-mopp bg-card p-5 dark:border-mopp-hi dark:bg-card-dark">
+            <Text className="text-base leading-6 text-ink dark:text-ink-darkmode">
               Você completou a amostra grátis de {ROTULO_MATERIA[materiaAmostra]}{' '}
               (3 de {totalDaMateria}). Libere as outras questões comentadas
               para dominar esse tema.
@@ -176,8 +176,8 @@ export default function ResultadoScreen() {
         ) : !isPro ? (
           /* Cartão de conversão genérico: só para quem não é Pro, abaixo do
              placar e sem bloquear a visualização do resultado. */
-          <View className="gap-3 rounded-2xl border-2 border-brand-light bg-surface-muted p-5">
-            <Text className="text-base leading-6 text-ink">
+          <View className="gap-3 rounded-2xl border-2 border-mopp bg-card p-5 dark:border-mopp-hi dark:bg-card-dark">
+            <Text className="text-base leading-6 text-ink dark:text-ink-darkmode">
               {aprovado
                 ? 'Ótimo começo! Agora teste no banco completo com todas as 4 matérias e placas ONU para garantir sua aprovação.'
                 : `Você errou ${qtdErros} ${
@@ -198,7 +198,7 @@ export default function ResultadoScreen() {
               qtdErros === 1 ? 'questão que errei' : 'questões que errei'
             }`}
             variante="secundario"
-            icone={<Ionicons name="refresh" color="#1D4ED8" size={22} />}
+            icone={<Ionicons name="refresh" color="#EA580C" size={22} />}
             onPress={() => {
               if (!isPro) {
                 abrirPaywall('revisao_erros');
@@ -216,14 +216,14 @@ export default function ResultadoScreen() {
               accessibilityRole="button"
               accessibilityLabel="Ver questões que errei"
               onPress={() => setListaAberta((v) => !v)}
-              className="min-h-[52px] flex-row items-center justify-between rounded-2xl border-2 border-surface-border bg-surface px-5 py-4 active:bg-surface-muted"
+              className="min-h-[52px] flex-row items-center justify-between rounded-2xl border-2 border-cardBorder bg-card px-5 py-4 active:opacity-90 dark:border-cardBorder-dark dark:bg-card-dark"
             >
-              <Text className="text-base font-bold text-ink">
+              <Text className="text-base font-bold text-ink dark:text-ink-darkmode">
                 Questões que errei ({qtdErros})
               </Text>
               <Ionicons
                 name={listaAberta ? 'chevron-up' : 'chevron-down'}
-                color="#475569"
+                color="#94A3B8"
                 size={22}
               />
             </Pressable>
@@ -241,29 +241,29 @@ export default function ResultadoScreen() {
                   return (
                     <View
                       key={resposta.questaoId}
-                      className="gap-3 rounded-2xl border-2 border-surface-border bg-surface p-4"
+                      className="gap-3 rounded-2xl border-2 border-cardBorder bg-card p-4 dark:border-cardBorder-dark dark:bg-card-dark"
                     >
                       {questao.visual ? (
                         <QuestaoVisualCard visual={questao.visual} compacto />
                       ) : null}
 
                       <View className="flex-row items-start gap-2">
-                        <Text className="text-sm font-bold text-ink-muted">
+                        <Text className="text-sm font-bold text-inkMuted dark:text-inkMuted-dark">
                           {idx + 1}.
                         </Text>
-                        <Text className="flex-1 text-base font-semibold text-ink">
+                        <Text className="flex-1 text-base font-semibold text-ink dark:text-ink-darkmode">
                           {questao.enunciado}
                         </Text>
                       </View>
 
-                      <View className="rounded-xl bg-danger px-3 py-2">
+                      <View className="rounded-xl bg-risk px-3 py-2 dark:bg-risk-dark">
                         <Text className="text-sm font-semibold text-white">
                           Sua resposta: {LETRAS[resposta.escolhaIndex] ?? '?'}
                           {escolhaTexto ? ` — ${escolhaTexto}` : ''}
                         </Text>
                       </View>
 
-                      <View className="rounded-xl bg-success px-3 py-2">
+                      <View className="rounded-xl bg-safe px-3 py-2 dark:bg-safe-dark">
                         <Text className="text-sm font-semibold text-white">
                           Gabarito: {LETRAS[questao.corretaIndex] ?? '?'}
                           {gabaritoTexto ? ` — ${gabaritoTexto}` : ''}
@@ -271,10 +271,10 @@ export default function ResultadoScreen() {
                       </View>
 
                       <View className="gap-1">
-                        <Text className="text-sm font-bold text-ink">
+                        <Text className="text-sm font-bold text-ink dark:text-ink-darkmode">
                           Explicação
                         </Text>
-                        <Text className="text-sm leading-5 text-ink-muted">
+                        <Text className="text-sm leading-5 text-inkMuted dark:text-inkMuted-dark">
                           {questao.explicacao}
                         </Text>
                       </View>

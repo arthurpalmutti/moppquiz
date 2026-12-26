@@ -29,7 +29,7 @@ export function QuestionCard({
 
   return (
     <View className="gap-4">
-      <Text className="text-xl font-bold leading-7 text-ink">
+      <Text className="text-xl font-bold leading-7 text-ink dark:text-ink-darkmode">
         {questao.enunciado}
       </Text>
 
@@ -48,9 +48,11 @@ export function QuestionCard({
       </View>
 
       {respondida ? (
-        <View className="gap-1 rounded-2xl bg-surface-muted p-4">
-          <Text className="text-base font-bold text-ink">Explicação</Text>
-          <Text className="text-base leading-6 text-ink-muted">
+        <View className="gap-1 rounded-2xl bg-card p-4 dark:bg-card-dark">
+          <Text className="text-base font-bold text-ink dark:text-ink-darkmode">
+            Explicação
+          </Text>
+          <Text className="text-base leading-6 text-inkMuted dark:text-inkMuted-dark">
             {questao.explicacao}
           </Text>
         </View>

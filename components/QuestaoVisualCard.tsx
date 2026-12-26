@@ -14,6 +14,12 @@ type QuestaoVisualCardProps = {
 // Cor da borda do cartão (slate-200), conforme a especificação.
 const COR_BORDA = '#E2E8F0';
 
+// Fundo claro forçado (neutro) do contêiner da placa. Aplicado via estilo
+// inline (não className) de propósito: as placas de fundo branco (classes 2.3,
+// 6.1, 6.2, 8, 9) e o painel laranja precisam manter contraste mesmo no Modo
+// Noite, então este contêiner permanece claro independentemente do tema.
+const COR_FUNDO_PLACA = '#F8FAFC';
+
 /**
  * Cartão que exibe APENAS a placa da questão (rótulo de risco ou painel ONU),
  * centralizada em um cartão limpo e discreto.
@@ -31,8 +37,12 @@ export function QuestaoVisualCard({
 }: QuestaoVisualCardProps) {
   return (
     <View
-      className="items-center rounded-2xl bg-surface p-5"
-      style={{ borderWidth: 1, borderColor: COR_BORDA }}
+      className="items-center rounded-2xl p-5"
+      style={{
+        backgroundColor: COR_FUNDO_PLACA,
+        borderWidth: 1,
+        borderColor: COR_BORDA,
+      }}
     >
       {visual.tipo === 'rotulo' ? (
         <RotuloRisco classe={visual.classe} tamanho={compacto ? 72 : 128} />

@@ -99,9 +99,9 @@ export default function QuizScreen() {
     return (
       <SafeAreaView
         edges={['bottom']}
-        className="flex-1 items-center justify-center bg-surface"
+        className="flex-1 items-center justify-center bg-canvas dark:bg-canvas-dark"
       >
-        <ActivityIndicator size="large" color="#1D4ED8" />
+        <ActivityIndicator size="large" color="#EA580C" />
       </SafeAreaView>
     );
   }
@@ -111,13 +111,13 @@ export default function QuizScreen() {
     return (
       <SafeAreaView
         edges={['bottom']}
-        className="flex-1 items-center justify-center gap-4 bg-surface px-6"
+        className="flex-1 items-center justify-center gap-4 bg-canvas px-6 dark:bg-canvas-dark"
       >
         <Ionicons name="checkmark-done-circle" color="#16A34A" size={48} />
-        <Text className="text-center text-xl font-bold text-ink">
+        <Text className="text-center text-xl font-bold text-ink dark:text-ink-darkmode">
           Nenhum erro para revisar
         </Text>
-        <Text className="text-center text-base text-ink-muted">
+        <Text className="text-center text-base text-inkMuted dark:text-inkMuted-dark">
           Você não tem questões erradas pendentes. Faça um simulado para treinar
           e revisar seus erros aqui.
         </Text>
@@ -145,13 +145,13 @@ export default function QuizScreen() {
     return (
       <SafeAreaView
         edges={['bottom']}
-        className="flex-1 items-center justify-center gap-4 bg-surface px-6"
+        className="flex-1 items-center justify-center gap-4 bg-canvas px-6 dark:bg-canvas-dark"
       >
         <Ionicons name="lock-closed" color="#475569" size={40} />
-        <Text className="text-center text-xl font-bold text-ink">
-          Questão exclusiva do Pro
+        <Text className="text-center text-xl font-bold text-ink dark:text-ink-darkmode">
+          Questão do Acesso Completo
         </Text>
-        <Text className="text-center text-base text-ink-muted">
+        <Text className="text-center text-base text-inkMuted dark:text-inkMuted-dark">
           Libere o acesso completo para ver todas as questões dos simulados.
         </Text>
         <View className="w-full max-w-xs gap-3">
@@ -173,9 +173,9 @@ export default function QuizScreen() {
     return (
       <SafeAreaView
         edges={['bottom']}
-        className="flex-1 items-center justify-center bg-surface px-6"
+        className="flex-1 items-center justify-center bg-canvas px-6 dark:bg-canvas-dark"
       >
-        <Text className="text-center text-lg text-ink-muted">
+        <Text className="text-center text-lg text-inkMuted dark:text-inkMuted-dark">
           Nenhuma questão disponível para este modo.
         </Text>
         <View className="mt-6 w-full max-w-xs">
@@ -260,17 +260,17 @@ export default function QuizScreen() {
   const respondida = escolhaIndex !== null;
 
   return (
-    <SafeAreaView edges={['bottom']} className="flex-1 bg-surface">
+    <SafeAreaView edges={['bottom']} className="flex-1 bg-canvas dark:bg-canvas-dark">
       <ScrollView
         contentContainerClassName="gap-5 px-5 py-6"
         contentContainerStyle={{ paddingTop: 16, paddingBottom: 24 }}
       >
         <View className="flex-row items-center justify-between gap-3">
-          <Text className="text-sm font-semibold text-ink-muted">
+          <Text className="text-sm font-semibold text-inkMuted dark:text-inkMuted-dark">
             Questão {indice + 1} de {total}
           </Text>
-          <View className="rounded-full bg-surface-muted px-3 py-1">
-            <Text className="text-xs font-bold text-ink-muted">
+          <View className="rounded-full bg-card px-3 py-1 dark:bg-card-dark">
+            <Text className="text-xs font-bold text-inkMuted dark:text-inkMuted-dark">
               {ROTULO_MATERIA[questao.materia]}
             </Text>
           </View>
@@ -285,7 +285,7 @@ export default function QuizScreen() {
         />
       </ScrollView>
 
-      <View className="border-t border-surface-border bg-surface px-5 py-4">
+      <View className="border-t border-cardBorder bg-card px-5 py-4 dark:border-cardBorder-dark dark:bg-card-dark">
         <PrimaryButton
           rotulo={ultima ? 'Ver resultado' : 'Próxima'}
           onPress={avancar}

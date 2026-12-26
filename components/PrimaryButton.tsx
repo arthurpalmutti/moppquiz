@@ -18,14 +18,15 @@ type PrimaryButtonProps = {
 
 // Classes de fundo por variante. Alto contraste para uso ao ar livre.
 const FUNDO: Record<Variante, string> = {
-  primario: 'bg-brand active:bg-brand-dark',
-  secundario: 'bg-surface border-2 border-brand active:bg-surface-muted',
-  perigo: 'bg-danger active:bg-danger-dark',
+  primario: 'bg-mopp active:opacity-90 dark:bg-mopp-hi',
+  secundario:
+    'border-2 border-mopp bg-card active:opacity-90 dark:border-mopp-hi dark:bg-card-dark',
+  perigo: 'bg-risk active:opacity-90 dark:bg-risk-dark',
 };
 
 const TEXTO: Record<Variante, string> = {
   primario: 'text-white',
-  secundario: 'text-brand',
+  secundario: 'text-mopp dark:text-mopp-hi',
   perigo: 'text-white',
 };
 

@@ -64,7 +64,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="placas"
         options={{
-          title: 'Placas',
+          title: 'Sinais',
           tabBarIcon: ({ color, size }) => (
             <IconeTab nome="warning" cor={String(color)} tamanho={size} />
           ),

@@ -47,7 +47,7 @@ const BENEFICIOS: {
   },
   {
     icone: 'grid',
-    texto: 'Todas as 9 classes e painéis ONU em flashcards visuais',
+    texto: 'Todas as 9 classes e placas ONU em cartões visuais',
   },
   {
     icone: 'refresh-circle',

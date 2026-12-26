@@ -29,25 +29,27 @@ export function OptionButton({
   escolhida,
 }: OptionButtonProps) {
   // Define as classes de cor conforme o estado pós-resposta.
-  let containerCor = 'bg-surface border-surface-border';
-  let letraFundo = 'bg-surface-muted';
-  let letraTexto = 'text-ink';
-  let textoCor = 'text-ink';
+  let containerCor =
+    'bg-card border-cardBorder dark:bg-card-dark dark:border-cardBorder-dark';
+  let letraFundo = 'bg-canvas dark:bg-canvas-dark';
+  let letraTexto = 'text-ink dark:text-ink-darkmode';
+  let textoCor = 'text-ink dark:text-ink-darkmode';
 
   if (respondida) {
     if (correta) {
-      containerCor = 'bg-success border-success';
+      containerCor = 'bg-safe border-safe dark:bg-safe-dark dark:border-safe-dark';
       letraFundo = 'bg-white/25';
       letraTexto = 'text-white';
       textoCor = 'text-white';
     } else if (escolhida) {
-      containerCor = 'bg-danger border-danger';
+      containerCor = 'bg-risk border-risk dark:bg-risk-dark dark:border-risk-dark';
       letraFundo = 'bg-white/25';
       letraTexto = 'text-white';
       textoCor = 'text-white';
     } else {
-      containerCor = 'bg-surface-muted border-surface-border';
-      textoCor = 'text-ink-muted';
+      containerCor =
+        'bg-card border-cardBorder dark:bg-card-dark dark:border-cardBorder-dark';
+      textoCor = 'text-inkMuted dark:text-inkMuted-dark';
     }
   }
 

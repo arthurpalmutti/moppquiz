@@ -1,12 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import { useCallback, useState } from 'react';
-import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
+import { Alert, Pressable, ScrollView, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { usePaywall } from '@/components/PaywallProvider';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { limparHistorico, resetFullExamsUsed } from '@/lib/storage';
+import { useTheme } from '@/lib/theme';
 
 function LinhaAjuste({
   icone,
@@ -26,24 +27,29 @@ function LinhaAjuste({
       accessibilityRole="button"
       accessibilityLabel={titulo}
       onPress={onPress}
-      className="min-h-[56px] flex-row items-center gap-4 rounded-2xl border-2 border-surface-border bg-surface px-5 py-4 active:bg-surface-muted"
+      className="min-h-[56px] flex-row items-center gap-4 rounded-2xl border-2 border-cardBorder bg-card px-5 py-4 active:opacity-90 dark:border-cardBorder-dark dark:bg-card-dark"
     >
-      <Ionicons name={icone} color={perigo ? '#DC2626' : '#1D4ED8'} size={24} />
+      <Ionicons name={icone} color={perigo ? '#DC2626' : '#EA580C'} size={24} />
       <View className="flex-1 gap-0.5">
         <Text
-          className={`text-base font-bold ${perigo ? 'text-danger' : 'text-ink'}`}
+          className={`text-base font-bold ${
+            perigo ? 'text-risk dark:text-risk-dark' : 'text-ink dark:text-ink-darkmode'
+          }`}
         >
           {titulo}
         </Text>
-        <Text className="text-sm text-ink-muted">{descricao}</Text>
+        <Text className="text-sm text-inkMuted dark:text-inkMuted-dark">
+          {descricao}
+        </Text>
       </View>
-      <Ionicons name="chevron-forward" color="#475569" size={22} />
+      <Ionicons name="chevron-forward" color="#94A3B8" size={22} />
     </Pressable>
   );
 }
 
 export default function AjustesScreen() {
   const { abrirPaywall, isPro: ehPro, restaurar, definirProDev } = usePaywall();
+  const { tema, alternar } = useTheme();
   const [restaurando, setRestaurando] = useState(false);
 
   const confirmarLimpeza = useCallback(() => {
@@ -109,15 +115,17 @@ export default function AjustesScreen() {
   const versao = Constants.expoConfig?.version ?? '1.0.0';
 
   return (
-    <SafeAreaView edges={['top']} className="flex-1 bg-surface">
+    <SafeAreaView edges={['top']} className="flex-1 bg-canvas dark:bg-canvas-dark">
       <ScrollView
-        className="flex-1 bg-surface"
+        className="flex-1 bg-canvas dark:bg-canvas-dark"
         contentContainerClassName="gap-6 px-5 py-6"
         contentContainerStyle={{ paddingBottom: 28 }}
       >
         <View className="gap-1">
-          <Text className="text-2xl font-bold text-ink">Ajustes</Text>
-          <Text className="text-base text-ink-muted">
+          <Text className="text-2xl font-bold text-ink dark:text-ink-darkmode">
+            Ajustes
+          </Text>
+          <Text className="text-base text-inkMuted dark:text-inkMuted-dark">
             Gerencie seu acesso e preferências.
           </Text>
         </View>
@@ -125,23 +133,29 @@ export default function AjustesScreen() {
         {/* Status da conta. */}
         <View
           className={`gap-4 rounded-2xl p-5 ${
-            ehPro ? 'bg-success' : 'bg-surface-muted'
+            ehPro
+              ? 'bg-safe dark:bg-safe-dark'
+              : 'bg-card dark:bg-card-dark'
           }`}
         >
           <View className="flex-row items-center gap-4">
             <Ionicons
               name={ehPro ? 'checkmark-circle' : 'star-outline'}
-              color={ehPro ? '#FFFFFF' : '#1D4ED8'}
+              color={ehPro ? '#FFFFFF' : '#EA580C'}
               size={28}
             />
             <View className="flex-1 gap-0.5">
               <Text
-                className={`text-lg font-bold ${ehPro ? 'text-white' : 'text-ink'}`}
+                className={`text-lg font-bold ${
+                  ehPro ? 'text-white' : 'text-ink dark:text-ink-darkmode'
+                }`}
               >
                 {ehPro ? 'Acesso Completo Ativo ✓' : 'Plano Gratuito'}
               </Text>
               <Text
-                className={`text-sm ${ehPro ? 'text-white' : 'text-ink-muted'}`}
+                className={`text-sm ${
+                  ehPro ? 'text-white' : 'text-inkMuted dark:text-inkMuted-dark'
+                }`}
               >
                 {ehPro
                   ? 'Você tem acesso a todas as matérias, placas e modos.'
@@ -155,6 +169,34 @@ export default function AjustesScreen() {
               onPress={() => abrirPaywall('default')}
             />
           ) : null}
+        </View>
+
+        {/* Preferências. */}
+        <View className="gap-3">
+          <View className="min-h-[56px] flex-row items-center gap-4 rounded-2xl border-2 border-cardBorder bg-card px-5 py-4 dark:border-cardBorder-dark dark:bg-card-dark">
+            <Ionicons
+              name={tema === 'dark' ? 'moon' : 'moon-outline'}
+              color="#EA580C"
+              size={24}
+            />
+            <View className="flex-1 gap-0.5">
+              <Text className="text-base font-bold text-ink dark:text-ink-darkmode">
+                Modo Noite (Cabine)
+              </Text>
+              <Text className="text-sm text-inkMuted dark:text-inkMuted-dark">
+                Tema escuro para estudar com pouca luz, dentro da cabine.
+              </Text>
+            </View>
+            <Switch
+              accessibilityRole="switch"
+              accessibilityLabel="Modo Noite (Cabine)"
+              value={tema === 'dark'}
+              onValueChange={() => alternar()}
+              thumbColor="#FFFFFF"
+              trackColor={{ false: '#CBD5E1', true: '#EA580C' }}
+              style={{ minWidth: 44, minHeight: 44 }}
+            />
+          </View>
         </View>
 
         <View className="gap-3">
@@ -181,14 +223,16 @@ export default function AjustesScreen() {
 
         {/* Controles de teste, apenas em desenvolvimento. */}
         {__DEV__ ? (
-          <View className="gap-3 rounded-2xl border-2 border-dashed border-surface-border p-4">
-            <Text className="text-sm font-bold text-ink-muted">
+          <View className="gap-3 rounded-2xl border-2 border-dashed border-cardBorder p-4 dark:border-cardBorder-dark">
+            <Text className="text-sm font-bold text-inkMuted dark:text-inkMuted-dark">
               Controles de Teste (DEV)
             </Text>
             <LinhaAjuste
               icone="swap-horizontal"
-              titulo={ehPro ? 'Voltar para Gratuito' : 'Ativar acesso PRO'}
-              descricao={`Status atual: ${ehPro ? 'PRO' : 'Gratuito'}. Toque para alternar.`}
+              titulo="Alternar para Acesso Completo"
+              descricao={`Status atual: ${
+                ehPro ? 'Acesso Completo' : 'Gratuito'
+              }. Toque para alternar.`}
               onPress={() => {
                 void alternarProDev();
               }}
@@ -204,9 +248,20 @@ export default function AjustesScreen() {
           </View>
         ) : null}
 
-        <View className="items-center pt-4">
-          <Text className="text-sm text-ink-muted">Simulado MOPP</Text>
-          <Text className="text-sm text-ink-muted">Versão {versao}</Text>
+        {/* Rodapé: identidade do app + aviso de independência (Google Play). */}
+        <View className="items-center gap-3 pt-4">
+          <View className="items-center">
+            <Text className="text-sm text-inkMuted dark:text-inkMuted-dark">
+              Simulado MOPP
+            </Text>
+            <Text className="text-sm text-inkMuted dark:text-inkMuted-dark">
+              Versão {versao}
+            </Text>
+          </View>
+          <Text className="text-center text-xs leading-5 text-inkMuted dark:text-inkMuted-dark">
+            Aplicativo independente de estudos para o curso MOPP. Não possui
+            vínculo com DETRAN, SENATRAN, CONTRAN ou órgãos governamentais.
+          </Text>
         </View>
       </ScrollView>
     </SafeAreaView>
