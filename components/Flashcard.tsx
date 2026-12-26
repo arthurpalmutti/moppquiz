@@ -108,7 +108,7 @@ export function Flashcard({
             <Text className="text-xs font-bold text-white">PRO</Text>
           </View>
           <Text className="text-center text-sm text-ink-muted">
-            Assine para desbloquear esta placa
+            Libere o acesso completo para ver esta placa
           </Text>
         </View>
       ) : virada ? (

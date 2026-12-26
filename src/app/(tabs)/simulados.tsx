@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import type { ComponentProps } from 'react';
+import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -67,16 +68,38 @@ export default function SimuladosScreen() {
   // Quantidade real do Rápido para este usuário (acervo gratuito quando !isPro).
   const qtdRapido = contarQuestoesRapido(loadQuestoes(), isPro);
 
+  // Se a prova completa gratuita já foi usada (usuário sem Pro). Relido a cada
+  // foco para refletir o estado logo após finalizar uma prova completa.
+  const [completoGratisUsado, setCompletoGratisUsado] = useState(false);
+  useFocusEffect(
+    useCallback(() => {
+      let ativo = true;
+      void getFullExamsUsed().then((usados) => {
+        if (ativo) {
+          setCompletoGratisUsado(usados >= 1);
+        }
+      });
+      return () => {
+        ativo = false;
+      };
+    }, []),
+  );
+
   const rapido: CartaoModo = {
     titulo: 'Simulado Rápido',
     descricao: `${qtdRapido} questões para treinar em poucos minutos.`,
     icone: 'flash',
   };
+  // Descrição da Prova Completa: Pro vê a oferta plena; usuário gratuito vê a
+  // 1ª prova completa grátis enquanto não a usou e, uma vez gasta, uma mensagem
+  // que não convida mais a uma tentativa gratuita (o toque abre o paywall).
   const completo: CartaoModo = {
     titulo: 'Prova Completa',
     descricao: isPro
       ? 'Simule a prova oficial com todas as matérias.'
-      : 'Faça uma prova completa gratuita do banco inteiro. A segunda é Pro.',
+      : completoGratisUsado
+        ? 'Prova completa do banco inteiro. Libere o acesso para refazer.'
+        : '1ª prova completa grátis do banco inteiro.',
     icone: 'document-text',
   };
 
@@ -130,8 +153,8 @@ export default function SimuladosScreen() {
           <View className="flex-row items-center gap-3 rounded-2xl bg-surface-muted p-4">
             <Ionicons name="star-outline" color="#1D4ED8" size={22} />
             <Text className="flex-1 text-sm text-ink-muted">
-              Na versão gratuita você treina com as questões livres. Assine o
-              Pro para liberar todas as questões e matérias.
+              Na versão gratuita você treina com as questões livres. Libere o
+              acesso completo para todas as questões e matérias.
             </Text>
           </View>
         ) : null}

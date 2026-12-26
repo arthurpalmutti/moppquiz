@@ -59,7 +59,7 @@ export default function QuizScreen() {
   const [escolhaIndex, setEscolhaIndex] = useState<number | null>(null);
   const respostasRef = useRef<RespostaUsuario[]>([]);
   // Garante que o contador de provas completas gratuitas seja incrementado
-  // exatamente UMA vez por sessão (no início), nunca a cada render.
+  // exatamente UMA vez por sessão (ao finalizar), nunca a cada render.
   const contadorIncrementado = useRef(false);
 
   // Monta a sessão uma única vez por combinação modo/materia/acesso.
@@ -83,20 +83,6 @@ export default function QuizScreen() {
       ativo = false;
     };
   }, [modo, materia, somenteGratis]);
-
-  // Incrementa o contador da primeira prova completa gratuita no início da
-  // sessão (uma vez só). A segunda tentativa cai no paywall em simulados/home.
-  useEffect(() => {
-    if (
-      !carregando &&
-      completoGratisAmostra &&
-      questoes.length > 0 &&
-      !contadorIncrementado.current
-    ) {
-      contadorIncrementado.current = true;
-      void incrementarFullExamsUsed();
-    }
-  }, [carregando, completoGratisAmostra, questoes.length]);
 
   const questao = questoes[indice];
   const total = questoes.length;
@@ -214,6 +200,15 @@ export default function QuizScreen() {
   };
 
   const finalizar = () => {
+    // A primeira prova completa gratuita só é "gasta" quando o usuário de fato
+    // chega ao fim da sessão (aqui), não ao abrir a tela. Abrir e abandonar sem
+    // finalizar NÃO consome a tentativa gratuita. O latch garante contagem única
+    // por sessão; Pro e demais modos nunca incrementam.
+    if (completoGratisAmostra && !contadorIncrementado.current) {
+      contadorIncrementado.current = true;
+      void incrementarFullExamsUsed();
+    }
+
     const respostas = respostasRef.current;
     const acertos = respostas.filter((r) => r.correta).length;
     const resultado: ResultadoSimulado = {
