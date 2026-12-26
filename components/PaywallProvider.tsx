@@ -4,24 +4,47 @@ import type { ReactNode } from 'react';
 import { PaywallModal } from '@/components/PaywallModal';
 import { useProStatus } from '@/hooks/useProStatus';
 
+/**
+ * Contexto de origem do paywall. Identifica de onde o bloqueio premium foi
+ * acionado para que o PaywallModal mostre um título personalizado e de alta
+ * conversão. 'default' é o fallback genérico.
+ */
+export type PaywallContext =
+  | 'default'
+  | 'produtos_perigosos'
+  | 'revisao_erros'
+  | 'placas'
+  | 'guia'
+  | 'prova_completa'
+  | 'materia';
+
 type PaywallContextValue = {
-  /** Indica se o modal de assinatura está visível. */
+  /** Indica se o modal de acesso premium está visível. */
   visivel: boolean;
-  /** Abre o paywall (bloqueio premium). */
-  abrirPaywall: () => void;
+  /**
+   * Abre o paywall (bloqueio premium). O `contexto` opcional (padrão 'default')
+   * identifica de onde o paywall foi acionado e personaliza o título do modal.
+   */
+  abrirPaywall: (contexto?: PaywallContext) => void;
   /** Fecha o paywall. */
   fecharPaywall: () => void;
-  /** Usuário tem acesso Pro. */
+  /** Usuário tem acesso completo (Pro). */
   isPro: boolean;
   /** Carregando o status Pro inicial. */
   loading: boolean;
   /** Inicia a compra do "Passe 90 dias". */
   comprarPasse90dias: () => Promise<void>;
-  /** Restaura compras anteriores. Retorna true se liberou o Pro. */
+  /** Restaura compras anteriores. Retorna true se liberou o acesso. */
   restaurar: () => Promise<boolean>;
+  /**
+   * Helper APENAS de desenvolvimento: força o status Pro local (grava a flag
+   * @mopp/pro_dev) e atualiza o estado em memória. Fora do fallback de dev é
+   * um no-op. Usado pelos "Controles de Teste (DEV)" em Ajustes.
+   */
+  definirProDev: (valor: boolean) => Promise<void>;
 };
 
-const PaywallContext = createContext<PaywallContextValue | null>(null);
+const PaywallReactContext = createContext<PaywallContextValue | null>(null);
 
 /**
  * Provedor global do paywall. É a fonte única do status Pro (via useProStatus)
@@ -30,9 +53,15 @@ const PaywallContext = createContext<PaywallContextValue | null>(null);
  */
 export function PaywallProvider({ children }: { children: ReactNode }) {
   const [visivel, setVisivel] = useState(false);
-  const { isPro, loading, comprarPasse90dias, restaurar } = useProStatus();
+  // Contexto de origem, consumido pelo PaywallModal para o título.
+  const [contexto, setContexto] = useState<PaywallContext>('default');
+  const { isPro, loading, comprarPasse90dias, restaurar, definirProDev } =
+    useProStatus();
 
-  const abrirPaywall = useCallback(() => setVisivel(true), []);
+  const abrirPaywall = useCallback((proximoContexto: PaywallContext = 'default') => {
+    setContexto(proximoContexto);
+    setVisivel(true);
+  }, []);
   const fecharPaywall = useCallback(() => setVisivel(false), []);
 
   const value = useMemo<PaywallContextValue>(
@@ -44,6 +73,7 @@ export function PaywallProvider({ children }: { children: ReactNode }) {
       loading,
       comprarPasse90dias,
       restaurar,
+      definirProDev,
     }),
     [
       visivel,
@@ -53,25 +83,27 @@ export function PaywallProvider({ children }: { children: ReactNode }) {
       loading,
       comprarPasse90dias,
       restaurar,
+      definirProDev,
     ],
   );
 
   return (
-    <PaywallContext.Provider value={value}>
+    <PaywallReactContext.Provider value={value}>
       {children}
       <PaywallModal
         visivel={visivel}
+        contexto={contexto}
         aoFechar={fecharPaywall}
         comprarPasse90dias={comprarPasse90dias}
         restaurar={restaurar}
       />
-    </PaywallContext.Provider>
+    </PaywallReactContext.Provider>
   );
 }
 
 /** Hook para acessar o paywall a partir de qualquer tela. */
 export function usePaywall(): PaywallContextValue {
-  const ctx = useContext(PaywallContext);
+  const ctx = useContext(PaywallReactContext);
   if (!ctx) {
     throw new Error('usePaywall deve ser usado dentro de um PaywallProvider.');
   }

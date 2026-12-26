@@ -22,10 +22,20 @@ export const OFFERING_PADRAO = 'default';
 export const PACKAGE_PASSE_90_DIAS = 'passe_90_dias';
 
 /** Nome comercial do produto exibido ao usuário (pt-BR). */
-export const PRODUTO_NOME = 'Passe 90 dias';
+export const PRODUTO_NOME = 'MOPP Completo';
 
 /** Preço de referência exibido no paywall (pt-BR). */
 export const PRODUTO_PRECO = 'R$ 29,90';
+
+/**
+ * Descrição da natureza da compra (pt-BR). É um PAGAMENTO ÚNICO que libera o
+ * acesso por 90 dias, SEM renovação automática — não é assinatura/mensalidade.
+ */
+export const PRODUTO_DESCRICAO =
+  'Pagamento único · Acesso completo por 90 dias, sem renovação automática';
+
+/** Selo curto de destaque: deixa claro que não há mensalidade. */
+export const PRODUTO_SELO = 'SEM MENSALIDADE';
 
 type RevenueCatExtra = {
   /** Chave de API do RevenueCat (Android: Google Play). Vazia em dev. */

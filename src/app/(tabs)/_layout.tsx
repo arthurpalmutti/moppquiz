@@ -28,7 +28,9 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: COR_ATIVA,
         tabBarInactiveTintColor: COR_INATIVA,
-        tabBarLabelStyle: { fontSize: 14, fontWeight: '600' },
+        // fontSize 11 mantém os rótulos de 1 palavra em uma única linha mesmo
+        // com 5 abas em telas estreitas (labels não quebram).
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
         tabBarStyle: {
           height: 64 + paddingBottom,
           paddingBottom,
@@ -61,6 +63,15 @@ export default function TabsLayout() {
           title: 'Placas',
           tabBarIcon: ({ color, size }) => (
             <IconeTab nome="warning" cor={String(color)} tamanho={size} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="guia"
+        options={{
+          title: 'Guia',
+          tabBarIcon: ({ color, size }) => (
+            <IconeTab nome="book" cor={String(color)} tamanho={size} />
           ),
         }}
       />

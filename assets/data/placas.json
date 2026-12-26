@@ -1,69 +1,275 @@
 [
   {
-    "id": "placa-001",
-    "classe": "Classe 1",
+    "id": "rot-1",
+    "tipo": "rotulo",
+    "classe": "1",
     "nome": "Explosivos",
     "risco": "Risco de explosão em massa, projeção de fragmentos e incêndio.",
+    "exemplos": "Dinamite, fogos de artifício, munições e cartuchos.",
+    "emergencia": "Isole a área, afaste-se da carga, não combata o fogo diretamente e acione os bombeiros.",
     "isFree": true,
-    "cor": "laranja"
+    "cor": "#F59E0B"
   },
   {
-    "id": "placa-002",
-    "classe": "Classe 2",
-    "nome": "Gases",
-    "risco": "Gases inflamáveis, não inflamáveis ou tóxicos sob pressão.",
+    "id": "rot-2_1",
+    "tipo": "rotulo",
+    "classe": "2.1",
+    "nome": "Gases inflamáveis",
+    "risco": "Gás que pega fogo facilmente e pode explodir sob calor ou faísca.",
+    "exemplos": "GLP (gás de cozinha), acetileno e hidrogênio.",
+    "emergencia": "Elimine fontes de ignição, ventile a área e isole o local; risco de explosão por aquecimento.",
     "isFree": true,
-    "cor": "verde"
+    "cor": "#DC2626"
   },
   {
-    "id": "placa-003",
-    "classe": "Classe 3",
+    "id": "rot-2_2",
+    "tipo": "rotulo",
+    "classe": "2.2",
+    "nome": "Gases não inflamáveis e não tóxicos",
+    "risco": "Gás sob pressão que pode asfixiar em ambiente fechado.",
+    "exemplos": "Oxigênio comprimido, nitrogênio e dióxido de carbono.",
+    "emergencia": "Ventile o ambiente, afaste-se do vazamento e evite espaços confinados pelo risco de asfixia.",
+    "isFree": true,
+    "cor": "#16A34A"
+  },
+  {
+    "id": "rot-2_3",
+    "tipo": "rotulo",
+    "classe": "2.3",
+    "nome": "Gases tóxicos",
+    "risco": "Gás que pode causar intoxicação grave ou morte por inalação.",
+    "exemplos": "Cloro, amônia anidra e gás sulfídrico.",
+    "emergencia": "Afaste-se do vento contrário, isole a área e evite inalar; procure local alto e ventilado.",
+    "isFree": false,
+    "cor": "#FFFFFF"
+  },
+  {
+    "id": "rot-3",
+    "tipo": "rotulo",
+    "classe": "3",
     "nome": "Líquidos inflamáveis",
-    "risco": "Risco de incêndio; vapores podem formar misturas explosivas com o ar.",
+    "risco": "Líquido que libera vapores inflamáveis e pega fogo facilmente.",
+    "exemplos": "Gasolina, etanol, tintas e solventes.",
+    "emergencia": "Elimine chamas e faíscas, contenha o vazamento e use pó químico ou espuma; não use jato de água direto.",
     "isFree": true,
-    "cor": "vermelho"
+    "cor": "#DC2626"
   },
   {
-    "id": "placa-004",
-    "classe": "Classe 6",
+    "id": "rot-4_1",
+    "tipo": "rotulo",
+    "classe": "4.1",
+    "nome": "Sólidos inflamáveis",
+    "risco": "Sólido que entra em combustão por atrito ou calor.",
+    "exemplos": "Fósforo vermelho, enxofre e naftalina.",
+    "emergencia": "Afaste de fontes de calor, contenha o material e use água ou areia conforme a ficha de emergência.",
+    "isFree": false,
+    "cor": "#FFFFFF"
+  },
+  {
+    "id": "rot-4_2",
+    "tipo": "rotulo",
+    "classe": "4.2",
+    "nome": "Substâncias sujeitas a combustão espontânea",
+    "risco": "Material que pode se incendiar sozinho ao contato com o ar.",
+    "exemplos": "Fósforo branco e carvão ativado úmido.",
+    "emergencia": "Evite contato com o ar, mantenha o material coberto e isolado e acione os bombeiros.",
+    "isFree": false,
+    "cor": "#DC2626"
+  },
+  {
+    "id": "rot-4_3",
+    "tipo": "rotulo",
+    "classe": "4.3",
+    "nome": "Substâncias que em contato com água emitem gases inflamáveis",
+    "risco": "Reage com a água liberando gás inflamável e perigoso.",
+    "exemplos": "Sódio metálico, carbureto de cálcio e potássio.",
+    "emergencia": "Nunca use água; isole da umidade e combata o fogo com pó químico seco ou areia.",
+    "isFree": false,
+    "cor": "#1D4ED8"
+  },
+  {
+    "id": "rot-5_1",
+    "tipo": "rotulo",
+    "classe": "5.1",
+    "nome": "Substâncias oxidantes",
+    "risco": "Fornece oxigênio e intensifica incêndios, mesmo sem ser inflamável.",
+    "exemplos": "Peróxido de hidrogênio, nitrato de amônio e cloratos.",
+    "emergencia": "Afaste de materiais combustíveis, resfrie com água à distância e isole a área.",
+    "isFree": false,
+    "cor": "#F59E0B"
+  },
+  {
+    "id": "rot-5_2",
+    "tipo": "rotulo",
+    "classe": "5.2",
+    "nome": "Peróxidos orgânicos",
+    "risco": "Instável ao calor; pode decompor com explosão ou incêndio.",
+    "exemplos": "Peróxido de benzoíla e peróxido de metil-etil-cetona.",
+    "emergencia": "Mantenha refrigerado e longe de calor, isole a área e evite choques e atrito.",
+    "isFree": false,
+    "cor": "#F59E0B"
+  },
+  {
+    "id": "rot-6_1",
+    "tipo": "rotulo",
+    "classe": "6.1",
     "nome": "Substâncias tóxicas",
-    "risco": "Risco de intoxicação por ingestão, inalação ou contato com a pele.",
-    "isFree": false,
-    "cor": "branco"
-  },
-  {
-    "id": "placa-005",
-    "classe": "Classe 8",
-    "nome": "Corrosivos",
-    "risco": "Causa queimaduras graves na pele e danos a materiais por corrosão.",
-    "isFree": false,
-    "cor": "preto e branco"
-  },
-  {
-    "id": "placa-006",
-    "classe": "Painel ONU",
-    "nome": "Gasolina",
-    "risco": "Painel de segurança laranja indicando líquido inflamável (Classe 3).",
+    "risco": "Causa intoxicação ou morte por ingestão, inalação ou contato.",
+    "exemplos": "Pesticidas, arsênico e cianetos.",
+    "emergencia": "Evite contato e inalação, use EPI, isole a área e procure a ficha de emergência.",
     "isFree": true,
-    "cor": "laranja",
-    "numeroOnu": "1203"
+    "cor": "#FFFFFF"
   },
   {
-    "id": "placa-007",
-    "classe": "Painel ONU",
+    "id": "rot-6_2",
+    "tipo": "rotulo",
+    "classe": "6.2",
+    "nome": "Substâncias infectantes",
+    "risco": "Contém agentes que podem provocar doenças em pessoas e animais.",
+    "exemplos": "Resíduos hospitalares e amostras biológicas contaminadas.",
+    "emergencia": "Não toque sem proteção, isole a área e acione a vigilância sanitária e o socorro especializado.",
+    "isFree": false,
+    "cor": "#FFFFFF"
+  },
+  {
+    "id": "rot-7",
+    "tipo": "rotulo",
+    "classe": "7",
+    "nome": "Materiais radioativos",
+    "risco": "Emite radiação que pode causar danos à saúde e ao ambiente.",
+    "exemplos": "Urânio, radiofármacos e fontes radioativas industriais.",
+    "emergencia": "Mantenha grande distância, isole amplamente a área e acione órgãos especializados (CNEN e bombeiros).",
+    "isFree": false,
+    "cor": "#F59E0B"
+  },
+  {
+    "id": "rot-8",
+    "tipo": "rotulo",
+    "classe": "8",
+    "nome": "Substâncias corrosivas",
+    "risco": "Ataca a pele, os olhos e os materiais, causando queimaduras.",
+    "exemplos": "Ácido sulfúrico, soda cáustica e ácido clorídrico.",
+    "emergencia": "Use EPI, lave a pele atingida com muita água, contenha o vazamento e evite mistura com outros produtos.",
+    "isFree": true,
+    "cor": "#0F172A"
+  },
+  {
+    "id": "rot-9",
+    "tipo": "rotulo",
+    "classe": "9",
+    "nome": "Substâncias e artigos perigosos diversos",
+    "risco": "Perigos variados não cobertos pelas demais classes, inclusive ao ambiente.",
+    "exemplos": "Baterias de lítio, gelo seco e amianto.",
+    "emergencia": "Consulte a ficha de emergência, isole a área e siga as orientações específicas do produto.",
+    "isFree": false,
+    "cor": "#475569"
+  },
+  {
+    "id": "pnl-1203",
+    "tipo": "painel",
+    "numeroRisco": "33",
+    "numeroOnu": "1203",
+    "nome": "Gasolina",
+    "risco": "Líquido muito inflamável (número de risco 33); vapores formam mistura explosiva.",
+    "isFree": true
+  },
+  {
+    "id": "pnl-1202",
+    "tipo": "painel",
+    "numeroRisco": "30",
+    "numeroOnu": "1202",
     "nome": "Óleo diesel",
-    "risco": "Painel de segurança laranja indicando combustível para motores diesel (Classe 3).",
-    "isFree": false,
-    "cor": "laranja",
-    "numeroOnu": "1202"
+    "risco": "Líquido inflamável (número de risco 30); risco de incêndio e poluição.",
+    "isFree": true
   },
   {
-    "id": "placa-008",
-    "classe": "Painel ONU",
+    "id": "pnl-1170",
+    "tipo": "painel",
+    "numeroRisco": "33",
+    "numeroOnu": "1170",
+    "nome": "Etanol",
+    "risco": "Líquido muito inflamável (número de risco 33); queima com chama pouco visível.",
+    "isFree": false
+  },
+  {
+    "id": "pnl-1075",
+    "tipo": "painel",
+    "numeroRisco": "23",
+    "numeroOnu": "1075",
+    "nome": "GLP (gás liquefeito de petróleo)",
+    "risco": "Gás inflamável sob pressão (número de risco 23); risco de explosão por aquecimento.",
+    "isFree": true
+  },
+  {
+    "id": "pnl-1005",
+    "tipo": "painel",
+    "numeroRisco": "268",
+    "numeroOnu": "1005",
+    "nome": "Amônia anidra",
+    "risco": "Gás tóxico e corrosivo (número de risco 268); perigoso por inalação.",
+    "isFree": false
+  },
+  {
+    "id": "pnl-1830",
+    "tipo": "painel",
+    "numeroRisco": "80",
+    "numeroOnu": "1830",
     "nome": "Ácido sulfúrico",
-    "risco": "Painel de segurança laranja indicando substância corrosiva (Classe 8).",
-    "isFree": false,
-    "cor": "laranja",
-    "numeroOnu": "1830"
+    "risco": "Substância corrosiva (número de risco 80); causa queimaduras graves.",
+    "isFree": false
+  },
+  {
+    "id": "pnl-1824",
+    "tipo": "painel",
+    "numeroRisco": "80",
+    "numeroOnu": "1824",
+    "nome": "Soda cáustica (hidróxido de sódio em solução)",
+    "risco": "Substância corrosiva (número de risco 80); ataca pele e materiais.",
+    "isFree": false
+  },
+  {
+    "id": "pnl-1831",
+    "tipo": "painel",
+    "numeroRisco": "X88",
+    "numeroOnu": "1831",
+    "nome": "Ácido sulfúrico fumegante",
+    "risco": "Corrosivo muito reativo (X88); reage perigosamente com a água.",
+    "isFree": false
+  },
+  {
+    "id": "pnl-1072",
+    "tipo": "painel",
+    "numeroRisco": "20",
+    "numeroOnu": "1072",
+    "nome": "Oxigênio comprimido",
+    "risco": "Gás comprimido comburente (número de risco 20); intensifica incêndios.",
+    "isFree": false
+  },
+  {
+    "id": "pnl-1230",
+    "tipo": "painel",
+    "numeroRisco": "336",
+    "numeroOnu": "1230",
+    "nome": "Metanol",
+    "risco": "Líquido muito inflamável e tóxico (número de risco 336).",
+    "isFree": false
+  },
+  {
+    "id": "pnl-1593",
+    "tipo": "painel",
+    "numeroRisco": "60",
+    "numeroOnu": "1593",
+    "nome": "Diclorometano",
+    "risco": "Substância tóxica (número de risco 60); perigosa por inalação e contato.",
+    "isFree": false
+  },
+  {
+    "id": "pnl-3082",
+    "tipo": "painel",
+    "numeroRisco": "90",
+    "numeroOnu": "3082",
+    "nome": "Substância perigosa ao meio ambiente",
+    "risco": "Perigo ao meio ambiente, especialmente ao meio aquático (número de risco 90).",
+    "isFree": false
   }
 ]

@@ -2,29 +2,29 @@
   {
     "id": "leg-001",
     "materia": "legislacao",
-    "enunciado": "Para transportar produtos perigosos, o condutor deve possuir, além da CNH, qual documento obrigatório?",
+    "enunciado": "Qual curso o condutor precisa ter concluído para transportar produtos perigosos?",
     "alternativas": [
-      "Certificado do curso MOPP (Movimentação Operacional de Produtos Perigosos)",
-      "Carteira de trabalho assinada",
-      "Apenas a CNH na categoria B",
-      "Comprovante de residência atualizado"
+      "Curso MOPP (Movimentação e Operação de Produtos Perigosos)",
+      "Curso de transporte coletivo de passageiros",
+      "Curso de mecânica de veículos pesados",
+      "Curso de primeiros socorros avançado"
     ],
-    "respostaCorreta": 0,
-    "explicacao": "A legislação exige que o condutor de produtos perigosos seja aprovado no curso específico MOPP, cujo certificado deve ser apresentado em fiscalizações.",
+    "corretaIndex": 0,
+    "explicacao": "O condutor deve ser aprovado no curso específico MOPP, exigido pela legislação para o transporte de produtos perigosos.",
     "isFree": true
   },
   {
     "id": "leg-002",
     "materia": "legislacao",
-    "enunciado": "Durante o transporte de produtos perigosos, quais documentos de porte obrigatório devem acompanhar a carga?",
+    "enunciado": "Qual documento acompanha a carga e descreve os procedimentos em caso de acidente?",
     "alternativas": [
-      "Somente a nota fiscal da mercadoria",
-      "Ficha de emergência e envelope para transporte",
-      "Apenas o certificado de registro do veículo",
-      "Carteira de vacinação do condutor"
+      "A nota fiscal da transportadora",
+      "A ficha de emergência",
+      "O certificado de registro do veículo",
+      "O comprovante de pagamento do frete"
     ],
-    "respostaCorreta": 1,
-    "explicacao": "A ficha de emergência e o envelope para transporte são obrigatórios e trazem as informações de segurança e procedimentos em caso de acidente.",
+    "corretaIndex": 1,
+    "explicacao": "A ficha de emergência traz os riscos do produto e as medidas a adotar em acidente, e deve acompanhar o transporte.",
     "isFree": true
   },
   {
@@ -32,181 +32,815 @@
     "materia": "legislacao",
     "enunciado": "Qual órgão regulamenta o transporte rodoviário de produtos perigosos no Brasil?",
     "alternativas": [
-      "ANVISA",
-      "INMETRO exclusivamente",
-      "ANTT (Agência Nacional de Transportes Terrestres)",
-      "Receita Federal"
+      "O DETRAN estadual",
+      "A Polícia Rodoviária Federal",
+      "A ANTT (Agência Nacional de Transportes Terrestres)",
+      "O Corpo de Bombeiros"
     ],
-    "respostaCorreta": 2,
-    "explicacao": "A ANTT é responsável por regulamentar o transporte rodoviário de produtos perigosos, publicando as resoluções aplicáveis ao setor.",
+    "corretaIndex": 2,
+    "explicacao": "A ANTT (Agência Nacional de Transportes Terrestres) é o órgão federal que regulamenta o transporte rodoviário de produtos perigosos. A norma de referência é a Resolução ANTT nº 5.998/2022, que define classificação, documentação, sinalização e deveres do transportador. O DETRAN e a Polícia Rodoviária Federal fiscalizam o trânsito, mas não editam as regras do transporte de produtos perigosos.",
+    "isFree": true
+  },
+  {
+    "id": "leg-004",
+    "materia": "legislacao",
+    "enunciado": "Qual a validade do curso MOPP para que o condutor continue habilitado a transportar produtos perigosos?",
+    "alternativas": [
+      "Dez anos",
+      "Sem prazo de validade",
+      "Dois anos",
+      "Cinco anos"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "O curso MOPP tem validade de cinco anos; após esse período o condutor precisa fazer o curso de atualização.",
     "isFree": false
   },
   {
+    "id": "leg-005",
+    "materia": "legislacao",
+    "enunciado": "Além da CNH, qual categoria mínima o condutor de produtos perigosos deve possuir?",
+    "alternativas": [
+      "Categoria compatível com o veículo e o curso MOPP válido",
+      "Apenas a categoria A",
+      "Somente autorização verbal da empresa",
+      "Categoria B para qualquer caminhão"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O condutor precisa da CNH na categoria compatível com o veículo (C, D ou E) e do curso MOPP dentro da validade.",
+    "isFree": false
+  },
+  {
+    "id": "leg-006",
+    "materia": "legislacao",
+    "enunciado": "O que o envelope para o transporte deve conter?",
+    "alternativas": [
+      "Somente a carteira de habilitação do motorista",
+      "A ficha de emergência e as instruções em caso de acidente",
+      "O manual do fabricante do caminhão",
+      "A lista de preços dos produtos"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O envelope para transporte reúne a ficha de emergência e as orientações de atendimento a emergências com o produto.",
+    "isFree": false
+  },
+  {
+    "id": "leg-007",
+    "materia": "legislacao",
+    "enunciado": "Quem é o responsável por fornecer a ficha de emergência do produto transportado?",
+    "alternativas": [
+      "O motorista, de memória",
+      "O posto de combustível mais próximo",
+      "O expedidor ou fabricante do produto",
+      "O agente de trânsito na fiscalização"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O expedidor/fabricante fornece a ficha de emergência com os dados técnicos e de segurança do produto.",
+    "isFree": false
+  },
+  {
+    "id": "leg-008",
+    "materia": "legislacao",
+    "enunciado": "Em uma fiscalização de transporte de produto perigoso, o que pode ser exigido do condutor?",
+    "alternativas": [
+      "Apenas a chave do veículo",
+      "Somente o comprovante de residência",
+      "Nenhum documento específico",
+      "CNH, certificado MOPP, ficha de emergência e documentos da carga"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A fiscalização pode exigir CNH compatível, certificado MOPP válido, ficha de emergência e a documentação da carga.",
+    "isFree": false
+  },
+  {
+    "id": "leg-009",
+    "materia": "legislacao",
+    "enunciado": "É permitido transportar pessoas estranhas à operação junto com a carga de produto perigoso?",
+    "alternativas": [
+      "Não, é proibido transportar pessoas estranhas à operação",
+      "Sim, desde que paguem passagem",
+      "Sim, até cinco pessoas",
+      "Sim, se forem familiares do motorista"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "A legislação proíbe o transporte de pessoas estranhas à operação de carga de produtos perigosos.",
+    "isFree": false
+  },
+  {
+    "id": "leg-010",
+    "materia": "legislacao",
+    "enunciado": "O estacionamento de veículo com produto perigoso em via pública deve ser feito como?",
+    "alternativas": [
+      "Em qualquer local, sem restrição",
+      "Preferencialmente em área isolada e sinalizada, longe de aglomerações",
+      "Sempre em frente a escolas e hospitais",
+      "Apenas em garagens residenciais"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O estacionamento deve ocorrer em local afastado de pessoas e sinalizado, reduzindo o risco em caso de vazamento.",
+    "isFree": false
+  },
+  {
+    "id": "leg-011",
+    "materia": "legislacao",
+    "enunciado": "Qual símbolo deve estar afixado no veículo para indicar o transporte de produto perigoso?",
+    "alternativas": [
+      "Apenas o logotipo da transportadora",
+      "Somente a placa do veículo",
+      "O rótulo de risco e o painel de segurança correspondentes",
+      "Um adesivo com o nome do motorista"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O veículo deve exibir o rótulo de risco e o painel de segurança (número de risco e número ONU) do produto transportado.",
+    "isFree": false
+  },
+  {
+    "id": "leg-012",
+    "materia": "legislacao",
+    "enunciado": "O que o condutor deve fazer antes de iniciar a viagem com produto perigoso?",
+    "alternativas": [
+      "Apenas abastecer o veículo",
+      "Ignorar a inspeção se o prazo estiver apertado",
+      "Transportar sem conferir a documentação",
+      "Verificar a documentação, a sinalização e as condições do veículo e da carga"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "Antes de viajar o condutor deve conferir documentos, sinalização, equipamentos e as condições do veículo e da carga.",
+    "isFree": false
+  },
+
+  {
     "id": "dir-001",
     "materia": "direcao_defensiva",
-    "enunciado": "O que caracteriza a direção defensiva no transporte de cargas perigosas?",
+    "enunciado": "Em que consiste a direção defensiva?",
     "alternativas": [
-      "Dirigir sempre na velocidade máxima permitida",
-      "Antecipar situações de risco e manter distância de seguimento segura",
-      "Ultrapassar sempre que houver oportunidade",
-      "Reduzir o número de paradas para descanso"
+      "Dirigir sempre acima do limite para ganhar tempo",
+      "Prever riscos e agir com antecedência para evitar acidentes",
+      "Usar a buzina com frequência em qualquer situação",
+      "Confiar que os outros condutores nunca errarão"
     ],
-    "respostaCorreta": 1,
-    "explicacao": "A direção defensiva consiste em prever riscos e agir com antecedência, mantendo distância segura para evitar acidentes.",
+    "corretaIndex": 1,
+    "explicacao": "Direção defensiva é dirigir prevendo riscos e agindo antes que o acidente aconteça, sem depender do acerto dos outros.",
     "isFree": true
   },
   {
     "id": "dir-002",
     "materia": "direcao_defensiva",
-    "enunciado": "Em dias de chuva, qual é a conduta correta do condutor de produtos perigosos?",
+    "enunciado": "Com a pista molhada, qual é a conduta mais segura?",
     "alternativas": [
-      "Aumentar a velocidade para sair logo da pista molhada",
-      "Reduzir a velocidade e aumentar a distância do veículo à frente",
-      "Frear bruscamente a cada curva",
-      "Desligar os faróis para economizar bateria"
+      "Acelerar para atravessar poças rapidamente",
+      "Desligar os faróis para economizar energia",
+      "Reduzir a velocidade e aumentar a distância de seguimento",
+      "Frear bruscamente a cada curva"
     ],
-    "respostaCorreta": 1,
-    "explicacao": "Com piso molhado a aderência diminui; reduzir a velocidade e aumentar a distância de seguimento previne a aquaplanagem e colisões.",
+    "corretaIndex": 2,
+    "explicacao": "Na pista molhada a aderência cai; reduzir a velocidade e manter mais distância previne aquaplanagem e colisões.",
     "isFree": true
   },
   {
     "id": "dir-003",
     "materia": "direcao_defensiva",
-    "enunciado": "Qual é a distância mínima recomendada que o veículo de produtos perigosos deve manter de outro veículo transportando a mesma categoria de carga em comboio?",
+    "enunciado": "O que é a distância de seguimento?",
     "alternativas": [
-      "Não há necessidade de manter distância",
-      "Cerca de 5 metros",
-      "No mínimo 50 metros",
-      "Exatamente 10 metros"
+      "A distância entre o veículo e o acostamento",
+      "A distância percorrida em uma hora",
+      "A largura total da faixa de rolamento",
+      "O espaço mantido em relação ao veículo da frente para frear com segurança"
     ],
-    "respostaCorreta": 2,
-    "explicacao": "A recomendação é manter no mínimo 50 metros entre veículos que transportam produtos perigosos, reduzindo o risco em caso de acidente em cadeia.",
-    "isFree": false
+    "corretaIndex": 3,
+    "explicacao": "A distância de seguimento é o espaço em relação ao veículo da frente que permite frear a tempo em uma emergência.",
+    "isFree": true
   },
+  {
+    "id": "dir-004",
+    "materia": "direcao_defensiva",
+    "enunciado": "Ao dirigir um veículo pesado carregado, o tempo e a distância de frenagem tendem a:",
+    "alternativas": [
+      "Aumentar em relação a um veículo leve",
+      "Ficar iguais aos de uma motocicleta",
+      "Diminuir por causa do peso",
+      "Não sofrer qualquer influência"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Quanto maior a massa, maior a energia a dissipar na frenagem; por isso o veículo pesado precisa de mais espaço para parar.",
+    "isFree": true
+  },
+  {
+    "id": "dir-005",
+    "materia": "direcao_defensiva",
+    "enunciado": "O que o condutor deve fazer ao sentir sono ou fadiga durante a viagem?",
+    "alternativas": [
+      "Aumentar a velocidade para chegar logo",
+      "Parar em local seguro para descansar",
+      "Tomar vários cafés e seguir sem parar",
+      "Abrir a janela e continuar dirigindo por horas"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Fadiga e sono reduzem a atenção e o tempo de reação; o certo é parar em local seguro e descansar antes de continuar.",
+    "isFree": true
+  },
+  {
+    "id": "dir-006",
+    "materia": "direcao_defensiva",
+    "enunciado": "Em uma descida longa e íngreme com veículo pesado, o condutor deve:",
+    "alternativas": [
+      "Colocar em ponto morto para economizar combustível",
+      "Usar somente o freio de serviço o tempo todo",
+      "Usar o freio motor e uma marcha reduzida compatível",
+      "Acelerar para vencer a descida mais rápido"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "Na descida usa-se o freio motor com marcha reduzida para não superaquecer o freio de serviço e perder a frenagem.",
+    "isFree": true
+  },
+  {
+    "id": "dir-007",
+    "materia": "direcao_defensiva",
+    "enunciado": "Os elementos básicos da direção defensiva incluem conhecimento, atenção, previsão, decisão e:",
+    "alternativas": [
+      "Pressa",
+      "Distração",
+      "Imprudência",
+      "Habilidade"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "Os cinco elementos da direção defensiva são conhecimento, atenção, previsão, decisão e habilidade.",
+    "isFree": true
+  },
+  {
+    "id": "dir-008",
+    "materia": "direcao_defensiva",
+    "enunciado": "O uso do celular enquanto dirige representa qual tipo de fator de acidente?",
+    "alternativas": [
+      "Um fator humano por distração",
+      "Um fator mecânico do veículo",
+      "Um fator ligado às condições da via",
+      "Um fator climático"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O uso do celular é um fator humano: distrai o condutor, reduz a atenção e aumenta muito o risco de acidente.",
+    "isFree": true
+  },
+  {
+    "id": "dir-009",
+    "materia": "direcao_defensiva",
+    "enunciado": "Ao ser ultrapassado por outro veículo, a conduta correta do condutor é:",
+    "alternativas": [
+      "Acelerar para impedir a ultrapassagem",
+      "Manter a velocidade ou reduzir levemente e facilitar a manobra",
+      "Fechar o outro veículo",
+      "Buzinar e acender o pisca-alerta"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Durante a ultrapassagem alheia, o condutor deve manter ou reduzir a velocidade, facilitando a conclusão segura da manobra.",
+    "isFree": true
+  },
+  {
+    "id": "dir-010",
+    "materia": "direcao_defensiva",
+    "enunciado": "Em condições de neblina intensa, o condutor deve:",
+    "alternativas": [
+      "Usar o farol alto para enxergar mais longe",
+      "Aumentar a velocidade para sair logo da neblina",
+      "Reduzir a velocidade e usar o farol baixo",
+      "Dirigir com os faróis apagados"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "Na neblina usa-se o farol baixo (o alto reflete e ofusca) e reduz-se a velocidade, pois a visibilidade é menor.",
+    "isFree": true
+  },
+  {
+    "id": "dir-011",
+    "materia": "direcao_defensiva",
+    "enunciado": "O ângulo morto (ponto cego) de um caminhão é:",
+    "alternativas": [
+      "A área totalmente visível pelos espelhos",
+      "O local onde o motorista guarda os documentos",
+      "Uma luz de advertência do painel",
+      "A região ao redor do veículo que o condutor não enxerga pelos espelhos"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "O ponto cego é a área que os espelhos não alcançam; antes de mudar de faixa é preciso checá-la com cuidado.",
+    "isFree": true
+  },
+  {
+    "id": "dir-012",
+    "materia": "direcao_defensiva",
+    "enunciado": "Qual é a atitude defensiva diante de um cruzamento, mesmo com o sinal verde?",
+    "alternativas": [
+      "Reduzir, observar os outros veículos e só então prosseguir",
+      "Acelerar ao máximo para aproveitar o verde",
+      "Fechar os olhos e confiar na sorte",
+      "Buzinar sem olhar para os lados"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Mesmo com sinal verde, o condutor defensivo reduz e confere o cruzamento, pois outro veículo pode avançar o sinal.",
+    "isFree": true
+  },
+
   {
     "id": "pri-001",
     "materia": "primeiros_socorros",
-    "enunciado": "Em um acidente com vítima consciente, qual é a primeira atitude correta?",
+    "enunciado": "Qual é a primeira atitude ao chegar ao local de um acidente?",
     "alternativas": [
-      "Oferecer água e comida imediatamente",
-      "Sinalizar o local e acionar o socorro especializado",
-      "Remover a vítima do veículo o mais rápido possível",
-      "Aplicar medicamentos por conta própria"
+      "Mover todas as vítimas imediatamente",
+      "Sinalizar o local e garantir a segurança da cena",
+      "Tirar fotos para registrar o ocorrido",
+      "Oferecer água a todos os envolvidos"
     ],
-    "respostaCorreta": 1,
-    "explicacao": "A prioridade é garantir a segurança do local sinalizando a área e acionar o socorro (SAMU 192 / bombeiros), evitando agravar a situação.",
+    "corretaIndex": 1,
+    "explicacao": "Antes de socorrer é preciso sinalizar e tornar a cena segura, evitando novos acidentes e protegendo socorristas e vítimas.",
     "isFree": true
   },
   {
     "id": "pri-002",
     "materia": "primeiros_socorros",
-    "enunciado": "O que o condutor NÃO deve fazer diante de uma vítima inconsciente com suspeita de lesão na coluna?",
+    "enunciado": "Qual é o número do serviço de atendimento móvel de urgência (SAMU)?",
     "alternativas": [
-      "Manter a vítima imóvel até a chegada do socorro",
-      "Movimentar ou virar a vítima sem necessidade",
-      "Verificar se ela está respirando",
-      "Sinalizar o local do acidente"
+      "190",
+      "193",
+      "192",
+      "199"
     ],
-    "respostaCorreta": 1,
-    "explicacao": "Movimentar a vítima com suspeita de lesão na coluna pode agravar o quadro; ela só deve ser movida por equipe treinada ou em risco iminente.",
+    "corretaIndex": 2,
+    "explicacao": "O SAMU atende pelo 192; o 193 é o Corpo de Bombeiros e o 190 é a Polícia Militar.",
     "isFree": true
   },
   {
     "id": "pri-003",
     "materia": "primeiros_socorros",
-    "enunciado": "Em caso de contato da pele com produto químico corrosivo, qual é o procedimento imediato?",
+    "enunciado": "Diante de uma vítima inconsciente, o socorrista leigo deve primeiro:",
     "alternativas": [
-      "Passar pomada cicatrizante na região",
-      "Lavar a área com água em abundância por vários minutos",
-      "Cobrir com pano seco e aguardar",
-      "Esfregar a pele com força para remover o produto"
+      "Dar comida e bebida à vítima",
+      "Sacudir a vítima com força",
+      "Levantar a vítima e fazê-la andar",
+      "Verificar a responsividade e a respiração e acionar socorro"
     ],
-    "respostaCorreta": 1,
-    "explicacao": "A lavagem abundante com água dilui e remove o agente corrosivo, reduzindo a gravidade da queimadura química.",
+    "corretaIndex": 3,
+    "explicacao": "Diante de uma vítima inconsciente, o socorrista leigo primeiro garante a segurança da cena, verifica se a vítima responde a estímulos e se respira e aciona o SAMU (192). Não se deve sacudir com força, oferecer comida ou bebida nem mover a vítima sem necessidade, pois isso pode agravar lesões, principalmente quando há suspeita de trauma de coluna.",
+    "isFree": true
+  },
+  {
+    "id": "pri-004",
+    "materia": "primeiros_socorros",
+    "enunciado": "Em uma hemorragia externa intensa, a medida inicial mais adequada é:",
+    "alternativas": [
+      "Comprimir diretamente o ferimento com pano limpo",
+      "Lavar o ferimento com produtos químicos",
+      "Esfregar terra sobre o local",
+      "Deixar sangrar para limpar a ferida"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "A compressão direta com pano limpo ajuda a conter o sangramento até a chegada do socorro especializado.",
     "isFree": false
   },
   {
+    "id": "pri-005",
+    "materia": "primeiros_socorros",
+    "enunciado": "Por que não se deve mover uma vítima com suspeita de fratura na coluna?",
+    "alternativas": [
+      "Porque atrapalha a fotografia da cena",
+      "Para evitar agravar a lesão e causar sequelas",
+      "Porque a vítima pode ficar com frio",
+      "Porque não há motivo, pode mover sempre"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Movimentar a vítima com suspeita de lesão na coluna pode agravar a lesão medular; deve-se aguardar o resgate treinado.",
+    "isFree": false
+  },
+  {
+    "id": "pri-006",
+    "materia": "primeiros_socorros",
+    "enunciado": "Em uma queimadura por produto químico na pele, a conduta imediata é:",
+    "alternativas": [
+      "Passar pasta de dente no local",
+      "Furar as bolhas que se formarem",
+      "Lavar a região com água corrente em abundância",
+      "Cobrir com algodão seco bem apertado"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A lavagem com água corrente abundante remove o produto e reduz o dano; não se usa pasta nem se fura bolhas.",
+    "isFree": false
+  },
+  {
+    "id": "pri-007",
+    "materia": "primeiros_socorros",
+    "enunciado": "O kit de primeiros socorros do veículo serve para:",
+    "alternativas": [
+      "Substituir o atendimento médico definitivo",
+      "Decorar a cabine do caminhão",
+      "Guardar alimentos para a viagem",
+      "Prestar os primeiros cuidados até a chegada do socorro"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "O kit permite os primeiros cuidados imediatos, mas não substitui o atendimento médico especializado.",
+    "isFree": false
+  },
+  {
+    "id": "pri-008",
+    "materia": "primeiros_socorros",
+    "enunciado": "Ao encontrar uma vítima com objeto encravado (empalado) no corpo, deve-se:",
+    "alternativas": [
+      "Não retirar o objeto e imobilizá-lo no lugar",
+      "Puxar o objeto o mais rápido possível",
+      "Girar o objeto para ver a profundidade",
+      "Empurrar o objeto para dentro"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Objetos encravados não devem ser retirados por leigos: removê-los pode causar hemorragia grave. Imobiliza-se no local.",
+    "isFree": false
+  },
+  {
+    "id": "pri-009",
+    "materia": "primeiros_socorros",
+    "enunciado": "A sigla RCP, usada em emergências, significa:",
+    "alternativas": [
+      "Registro de Carga Perigosa",
+      "Reanimação Cardiopulmonar",
+      "Rota de Controle de Pressão",
+      "Relatório de Checagem Preventiva"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "RCP é a reanimação cardiopulmonar, conjunto de compressões torácicas (e ventilações) para manter a circulação em parada cardíaca.",
+    "isFree": false
+  },
+  {
+    "id": "pri-010",
+    "materia": "primeiros_socorros",
+    "enunciado": "Diante de uma vítima em choque (pálida, fria e suando), a conduta adequada é:",
+    "alternativas": [
+      "Oferecer comida e bebida imediatamente",
+      "Colocar a vítima de pé rapidamente",
+      "Mantê-la aquecida, deitada, e acionar o socorro",
+      "Jogar água fria no rosto da vítima"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "No estado de choque, mantém-se a vítima deitada e aquecida e aciona-se o socorro; não se oferece comida ou bebida.",
+    "isFree": false
+  },
+  {
+    "id": "pri-011",
+    "materia": "primeiros_socorros",
+    "enunciado": "O principal cuidado do socorrista leigo em relação a si mesmo é:",
+    "alternativas": [
+      "Ignorar riscos para agir mais rápido",
+      "Tocar sangue sem qualquer proteção",
+      "Entrar em áreas com fogo sem equipamento",
+      "Proteger-se e não se tornar uma nova vítima"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A autoproteção vem primeiro: um socorrista ferido deixa de ajudar e ainda aumenta o número de vítimas.",
+    "isFree": false
+  },
+  {
+    "id": "pri-012",
+    "materia": "primeiros_socorros",
+    "enunciado": "Ao prestar socorro, o leigo deve informar ao serviço de emergência, principalmente:",
+    "alternativas": [
+      "Local, número de vítimas e o que aconteceu",
+      "A marca do veículo de passagem",
+      "O nome do fabricante do pneu",
+      "A cor preferida do motorista"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Informações claras sobre local, número e estado das vítimas e o tipo de ocorrência agilizam o atendimento adequado.",
+    "isFree": false
+  },
+
+  {
     "id": "amb-001",
     "materia": "meio_ambiente",
-    "enunciado": "Em caso de vazamento de produto perigoso em uma rodovia próxima a um rio, qual é a conduta ambientalmente correta?",
+    "enunciado": "Em caso de vazamento de produto perigoso próximo a um rio, a prioridade é:",
     "alternativas": [
-      "Empurrar o produto para o rio para dispersá-lo",
-      "Conter o vazamento e impedir que atinja o corpo d'água",
-      "Ignorar, pois a chuva dilui o produto",
-      "Cobrir o produto com terra e seguir viagem"
+      "Despejar o restante do produto no rio para diluir",
+      "Evitar que o produto atinja a água e conter o vazamento",
+      "Lavar o veículo no próprio rio",
+      "Ignorar, pois a água dilui tudo"
     ],
-    "respostaCorreta": 1,
-    "explicacao": "Deve-se conter o vazamento e evitar que o produto atinja rios e solo, acionando os órgãos ambientais e de emergência.",
+    "corretaIndex": 1,
+    "explicacao": "A prioridade é conter o vazamento e impedir que o produto alcance corpos d'água, protegendo o meio ambiente e o abastecimento.",
     "isFree": true
   },
   {
     "id": "amb-002",
     "materia": "meio_ambiente",
-    "enunciado": "Qual o impacto principal do descarte incorreto de produtos perigosos no solo?",
+    "enunciado": "O descarte de resíduos de produtos perigosos deve ser feito:",
     "alternativas": [
-      "Melhora a fertilidade do solo",
-      "Contaminação do solo e dos lençóis freáticos",
-      "Não há impacto algum",
-      "Apenas mau cheiro temporário"
+      "Em qualquer lixo comum",
+      "Enterrado às margens da estrada",
+      "Em locais licenciados e conforme a legislação ambiental",
+      "Queimado a céu aberto"
     ],
-    "respostaCorreta": 1,
-    "explicacao": "O descarte incorreto contamina o solo e pode atingir os lençóis freáticos, comprometendo a água e a saúde da população.",
-    "isFree": false
+    "corretaIndex": 2,
+    "explicacao": "Resíduos perigosos exigem descarte em locais licenciados, seguindo a legislação ambiental para evitar contaminação.",
+    "isFree": true
   },
   {
     "id": "amb-003",
     "materia": "meio_ambiente",
-    "enunciado": "Após um acidente com vazamento, quem deve ser comunicado além dos bombeiros e da polícia?",
+    "enunciado": "Qual é um impacto ambiental típico do vazamento de combustível no solo?",
     "alternativas": [
-      "Somente a empresa transportadora",
-      "O órgão ambiental competente",
-      "Apenas familiares do condutor",
-      "Nenhum outro órgão precisa ser avisado"
+      "Melhora da fertilidade do solo",
+      "Aumento da biodiversidade local",
+      "Nenhum impacto relevante",
+      "Contaminação do solo e do lençol freático"
     ],
-    "respostaCorreta": 1,
-    "explicacao": "O órgão ambiental competente deve ser comunicado para avaliar e minimizar os danos ao meio ambiente.",
+    "corretaIndex": 3,
+    "explicacao": "Combustível no solo infiltra e pode contaminar o lençol freático, afetando a água subterrânea e a vida no local.",
     "isFree": false
   },
   {
+    "id": "amb-004",
+    "materia": "meio_ambiente",
+    "enunciado": "O órgão ambiental deve ser acionado em um acidente com produto perigoso porque:",
+    "alternativas": [
+      "Avalia e orienta a contenção e a recuperação do dano ambiental",
+      "Fornece combustível para o veículo",
+      "Substitui o motorista na viagem",
+      "Paga a multa de trânsito do condutor"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O órgão ambiental orienta a contenção, a limpeza e a recuperação da área atingida, reduzindo os danos ao meio ambiente.",
+    "isFree": false
+  },
+  {
+    "id": "amb-005",
+    "materia": "meio_ambiente",
+    "enunciado": "A bacia de contenção em um pátio de carga serve para:",
+    "alternativas": [
+      "Armazenar água da chuva para consumo",
+      "Reter vazamentos e impedir que se espalhem no ambiente",
+      "Lavar os veículos da frota",
+      "Guardar peças de reposição"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "A bacia de contenção é uma estrutura impermeável que retém eventuais vazamentos de produto perigoso, impedindo que a substância atinja o solo, a drenagem pluvial e os corpos d'água. É uma das principais medidas de prevenção ambiental em pátios de carga e descarga; sem ela, um pequeno vazamento pode contaminar o solo e migrar para o lençol freático, exigindo remediação cara e demorada.",
+    "isFree": true
+  },
+  {
+    "id": "amb-006",
+    "materia": "meio_ambiente",
+    "enunciado": "O símbolo de produto perigoso ao meio ambiente (peixe e árvore mortos) indica que a substância é:",
+    "alternativas": [
+      "Totalmente inofensiva à natureza",
+      "Indicada para adubar plantações",
+      "Perigosa para o meio aquático e o meio ambiente",
+      "Própria para consumo humano"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O pictograma do peixe e da árvore mortos indica substância perigosa ao meio ambiente, especialmente ao meio aquático.",
+    "isFree": false
+  },
+  {
+    "id": "amb-007",
+    "materia": "meio_ambiente",
+    "enunciado": "Durante o transporte, uma prática que reduz o impacto ambiental é:",
+    "alternativas": [
+      "Deixar o motor ligado por horas sem necessidade",
+      "Descartar embalagens pela janela",
+      "Trocar óleo na beira do rio",
+      "Manter o veículo regulado para reduzir emissões e vazamentos"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A manutenção em dia reduz emissões e evita vazamentos de óleo e combustível, diminuindo o impacto ambiental.",
+    "isFree": false
+  },
+  {
+    "id": "amb-008",
+    "materia": "meio_ambiente",
+    "enunciado": "Ao notar um pequeno vazamento gotejando da carga, o condutor deve:",
+    "alternativas": [
+      "Parar em local seguro, conter o vazamento e acionar a emergência",
+      "Seguir viagem até o destino final mesmo assim",
+      "Acelerar para que o produto evapore no caminho",
+      "Jogar areia e continuar dirigindo"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Diante de vazamento, para-se em local seguro, contém-se o produto e aciona-se a emergência; nunca se segue viagem.",
+    "isFree": false
+  },
+  {
+    "id": "amb-009",
+    "materia": "meio_ambiente",
+    "enunciado": "Por que o solo contaminado por produto perigoso é um problema duradouro?",
+    "alternativas": [
+      "Porque a contaminação some em poucas horas",
+      "Porque o produto pode permanecer e migrar para a água subterrânea",
+      "Porque melhora o plantio na região",
+      "Porque não afeta a saúde das pessoas"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "A contaminação pode persistir por muito tempo e migrar para o lençol freático, exigindo remediação especializada.",
+    "isFree": false
+  },
+  {
+    "id": "amb-010",
+    "materia": "meio_ambiente",
+    "enunciado": "O transporte de produtos perigosos deve evitar, sempre que possível, rotas que passem por:",
+    "alternativas": [
+      "Estradas pavimentadas",
+      "Postos de combustível",
+      "Áreas de mananciais e de proteção ambiental",
+      "Praças de pedágio"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "Rotas devem evitar mananciais e áreas de proteção ambiental, reduzindo o risco de contaminação em caso de acidente.",
+    "isFree": false
+  },
+  {
+    "id": "amb-011",
+    "materia": "meio_ambiente",
+    "enunciado": "Quem responde pelos danos ambientais causados por um vazamento durante o transporte?",
+    "alternativas": [
+      "Ninguém, pois acidentes não geram responsabilidade",
+      "Apenas o pedestre que passava no local",
+      "Somente o órgão ambiental",
+      "A empresa transportadora e demais responsáveis pela carga"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A legislação ambiental responsabiliza a transportadora e os demais envolvidos pela reparação do dano causado.",
+    "isFree": false
+  },
+  {
+    "id": "amb-012",
+    "materia": "meio_ambiente",
+    "enunciado": "A principal razão para conter rapidamente um vazamento é:",
+    "alternativas": [
+      "Reduzir a área atingida e o dano ao meio ambiente e às pessoas",
+      "Economizar o produto para revenda",
+      "Evitar sujar o uniforme do motorista",
+      "Deixar a estrada mais bonita"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Quanto antes o vazamento é contido, menor a área contaminada e menores os danos ao ambiente e à saúde pública.",
+    "isFree": false
+  },
+
+  {
     "id": "pro-001",
     "materia": "produtos_perigosos",
-    "enunciado": "O que identifica a classe de risco de um produto perigoso transportado?",
+    "enunciado": "O painel de segurança laranja afixado no veículo indica:",
     "alternativas": [
-      "A cor da cabine do caminhão",
-      "O rótulo de risco e o número ONU afixados no veículo",
-      "O nome do motorista na porta",
-      "A marca do veículo"
+      "O preço da carga transportada",
+      "O número de risco e o número ONU do produto",
+      "A velocidade máxima do veículo",
+      "O nome do motorista responsável"
     ],
-    "respostaCorreta": 1,
-    "explicacao": "O rótulo de risco (losango) e o número ONU identificam a classe e o produto transportado, orientando a resposta a emergências.",
+    "corretaIndex": 1,
+    "explicacao": "O painel laranja traz em cima o número de risco e embaixo o número ONU, identificando o produto e o perigo associado.",
     "isFree": true
   },
   {
     "id": "pro-002",
     "materia": "produtos_perigosos",
-    "enunciado": "A que classe de risco pertencem os produtos inflamáveis líquidos, como a gasolina?",
+    "enunciado": "A classe 3 de produtos perigosos corresponde a:",
     "alternativas": [
-      "Classe 1 - Explosivos",
-      "Classe 3 - Líquidos inflamáveis",
-      "Classe 8 - Corrosivos",
-      "Classe 6 - Substâncias tóxicas"
+      "Explosivos",
+      "Gases",
+      "Líquidos inflamáveis",
+      "Materiais radioativos"
     ],
-    "respostaCorreta": 1,
-    "explicacao": "Líquidos inflamáveis, como a gasolina e o álcool, pertencem à Classe 3 segundo a classificação de produtos perigosos.",
-    "isFree": false
+    "corretaIndex": 2,
+    "explicacao": "A classe 3 reúne os líquidos inflamáveis, como gasolina, etanol e solventes.",
+    "isFree": true
   },
   {
     "id": "pro-003",
     "materia": "produtos_perigosos",
-    "enunciado": "O que significa o número ONU exibido no painel de segurança do veículo?",
+    "enunciado": "Quantas são as classes de risco de produtos perigosos da classificação da ONU?",
     "alternativas": [
-      "A placa do veículo",
-      "Um código de quatro dígitos que identifica a substância transportada",
-      "O ano de fabricação do caminhão",
-      "A quantidade de carga em toneladas"
+      "Três classes",
+      "Cinco classes",
+      "Doze classes",
+      "Nove classes"
     ],
-    "respostaCorreta": 1,
-    "explicacao": "O número ONU é um código internacional de quatro dígitos que identifica a substância ou artigo perigoso transportado.",
+    "corretaIndex": 3,
+    "explicacao": "São nove classes de risco (de explosivos a substâncias diversas), cada uma com seu rótulo característico.",
+    "isFree": false
+  },
+  {
+    "id": "pro-004",
+    "materia": "produtos_perigosos",
+    "enunciado": "O número ONU de um produto serve para:",
+    "alternativas": [
+      "Identificar de forma única a substância transportada",
+      "Indicar o preço de venda do produto",
+      "Informar o ano de fabricação do veículo",
+      "Mostrar a placa do caminhão"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O número ONU é um código de quatro dígitos que identifica de forma única a substância (ou grupo de substâncias) transportada, segundo a classificação da ONU adotada pela Resolução ANTT nº 5.998/2022. No painel de segurança laranja ele aparece embaixo, e o número de risco em cima. É esse número que a equipe de emergência consulta na ficha de emergência e em bases de dados para adotar a resposta correta em um acidente.",
+    "isFree": true
+  },
+  {
+    "id": "pro-005",
+    "materia": "produtos_perigosos",
+    "enunciado": "A classe 2 de produtos perigosos corresponde a:",
+    "alternativas": [
+      "Substâncias corrosivas",
+      "Gases",
+      "Materiais radioativos",
+      "Peróxidos orgânicos"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "A classe 2 reúne os gases, que se subdividem em inflamáveis (2.1), não inflamáveis (2.2) e tóxicos (2.3).",
+    "isFree": false
+  },
+  {
+    "id": "pro-006",
+    "materia": "produtos_perigosos",
+    "enunciado": "Quando o número de risco no painel vem precedido da letra X (ex.: X88), isso indica que o produto:",
+    "alternativas": [
+      "Pode ser lavado com água sem problemas",
+      "É inofensivo ao contato com água",
+      "Reage perigosamente com a água",
+      "Deve sempre ser diluído em água"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A letra X antes do número de risco significa que a substância reage perigosamente com a água; não se deve usar água.",
+    "isFree": false
+  },
+  {
+    "id": "pro-007",
+    "materia": "produtos_perigosos",
+    "enunciado": "A duplicação de um algarismo no número de risco (ex.: 33, 88) indica:",
+    "alternativas": [
+      "Que o produto é barato",
+      "Que a carga está vazia",
+      "Que o veículo é novo",
+      "Intensificação do risco representado por aquele algarismo"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "No número de risco, a repetição de um algarismo intensifica o perigo correspondente (por exemplo, 33 indica líquido muito inflamável).",
+    "isFree": false
+  },
+  {
+    "id": "pro-008",
+    "materia": "produtos_perigosos",
+    "enunciado": "A classe 8 de produtos perigosos corresponde a:",
+    "alternativas": [
+      "Substâncias corrosivas",
+      "Explosivos",
+      "Gases inflamáveis",
+      "Substâncias infectantes"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "A classe 8 reúne as substâncias corrosivas, como ácidos e bases fortes, que atacam tecidos e materiais.",
+    "isFree": false
+  },
+  {
+    "id": "pro-009",
+    "materia": "produtos_perigosos",
+    "enunciado": "Os equipamentos de proteção individual (EPI) no transporte de produtos perigosos servem para:",
+    "alternativas": [
+      "Deixar o motorista mais elegante",
+      "Proteger o condutor em caso de contato ou emergência com o produto",
+      "Substituir a ficha de emergência",
+      "Aumentar a velocidade do veículo"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Os EPI (luvas, óculos, máscara etc.) protegem o condutor ao lidar com o produto ou atender uma emergência.",
+    "isFree": false
+  },
+  {
+    "id": "pro-010",
+    "materia": "produtos_perigosos",
+    "enunciado": "A classe 7 de produtos perigosos corresponde a:",
+    "alternativas": [
+      "Líquidos inflamáveis",
+      "Substâncias corrosivas",
+      "Materiais radioativos",
+      "Sólidos inflamáveis"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A classe 7 reúne os materiais radioativos, cujo transporte exige cuidados e sinalização específicos.",
+    "isFree": false
+  },
+  {
+    "id": "pro-011",
+    "materia": "produtos_perigosos",
+    "enunciado": "A segregação (não transportar juntos produtos incompatíveis) é importante porque:",
+    "alternativas": [
+      "Deixa a carga mais organizada esteticamente",
+      "Reduz o peso total transportado",
+      "Facilita a cobrança do frete",
+      "Produtos incompatíveis podem reagir e causar acidente grave"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "Produtos incompatíveis podem reagir entre si (fogo, gases tóxicos, explosão); por isso devem ser segregados no transporte.",
+    "isFree": false
+  },
+  {
+    "id": "pro-012",
+    "materia": "produtos_perigosos",
+    "enunciado": "O rótulo de risco afixado na carga tem o formato de:",
+    "alternativas": [
+      "Um losango (quadrado apoiado no vértice) com símbolo e número da classe",
+      "Um círculo verde liso",
+      "Um triângulo azul sem símbolos",
+      "Uma faixa preta horizontal"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O rótulo de risco é um losango com o símbolo do perigo, a cor da classe e o número da classe no vértice inferior.",
     "isFree": false
   }
 ]

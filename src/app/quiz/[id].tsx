@@ -1,23 +1,35 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { QuestionCard } from '@/components/QuestionCard';
 import { usePaywall } from '@/components/PaywallProvider';
-import { loadQuestoes, selecionarQuestoes } from '@/lib/quiz';
-import { registrarErros, salvarResultado } from '@/lib/storage';
+import { loadQuestoes, materiaTemAmostra, selecionarQuestoes } from '@/lib/quiz';
+import {
+  getErros,
+  incrementarFullExamsUsed,
+  registrarErros,
+  removerErro,
+  salvarResultado,
+} from '@/lib/storage';
 import type {
   Materia,
   ModoSimulado,
+  Questao,
   RespostaUsuario,
   ResultadoSimulado,
 } from '@/types';
 
 // Modos válidos aceitos pelo parâmetro de rota [id].
-const MODOS_VALIDOS: ModoSimulado[] = ['rapido', 'completo', 'materia'];
+const MODOS_VALIDOS: ModoSimulado[] = [
+  'rapido',
+  'completo',
+  'materia',
+  'revisao_erros',
+];
 
 function normalizarModo(id: string | undefined): ModoSimulado {
   return MODOS_VALIDOS.includes(id as ModoSimulado)
@@ -32,32 +44,103 @@ export default function QuizScreen() {
   const modo = normalizarModo(params.id);
   const materia = params.materia as Materia | undefined;
 
-  // Seleciona as questões uma única vez por sessão (seleção embaralhada).
-  // Gating freemium: sem Pro, a sessão é montada apenas com questões gratuitas
-  // (somenteGratis), de modo que o usuário nunca é interrompido no meio por uma
-  // questão Pro. Usuários Pro recebem o acervo completo.
-  const questoes = useMemo(
-    () =>
-      selecionarQuestoes(loadQuestoes(), modo, {
-        materia,
-        somenteGratis: !isPro,
-      }),
-    [modo, materia, isPro],
-  );
+  // A 'completo' do usuário gratuito é a amostra única de prova real: puxa do
+  // banco inteiro (NÃO força somenteGratis) e, por isso, a tela de bloqueio por
+  // questão NÃO deve disparar durante essa amostra legítima. Nos demais modos
+  // sem Pro mantemos somenteGratis para nunca interromper a sessão.
+  const completoGratisAmostra = modo === 'completo' && !isPro;
+  const somenteGratis = !isPro && !completoGratisAmostra;
+
+  // Amostra grátis de matéria: usuário gratuito nas 4 matérias Pro abre apenas
+  // as 3 questões livres em ordem estável (direcao_defensiva abre todas as 12).
+  const amostraMateria =
+    modo === 'materia' && !isPro && materiaTemAmostra(materia);
+
+  // A seleção é assíncrona porque 'revisao_erros' precisa ler os ids salvos.
+  const [questoes, setQuestoes] = useState<Questao[]>([]);
+  const [carregando, setCarregando] = useState(true);
 
   const [indice, setIndice] = useState(0);
   const [escolhaIndex, setEscolhaIndex] = useState<number | null>(null);
   const respostasRef = useRef<RespostaUsuario[]>([]);
+  // Garante que o contador de provas completas gratuitas seja incrementado
+  // exatamente UMA vez por sessão (ao finalizar), nunca a cada render.
+  const contadorIncrementado = useRef(false);
+
+  // Monta a sessão uma única vez por combinação modo/materia/acesso.
+  useEffect(() => {
+    let ativo = true;
+    void (async () => {
+      const errosIds =
+        modo === 'revisao_erros' ? await getErros() : undefined;
+      const selecionadas = selecionarQuestoes(loadQuestoes(), modo, {
+        materia,
+        somenteGratis,
+        errosIds,
+        amostraMateria,
+      });
+      if (!ativo) {
+        return;
+      }
+      setQuestoes(selecionadas);
+      setCarregando(false);
+    })();
+    return () => {
+      ativo = false;
+    };
+  }, [modo, materia, somenteGratis, amostraMateria]);
 
   const questao = questoes[indice];
   const total = questoes.length;
   const ultima = indice === total - 1;
 
-  // Defesa em profundidade: a seleção acima já garante que um usuário sem Pro
-  // não recebe questões Pro. Ainda assim, caso uma questão Pro chegue à tela
-  // sem acesso, o conteúdo (enunciado/alternativas) NÃO é renderizado: mostra
-  // um bloqueio com cadeado e o botão para assinar, espelhando as Placas.
-  if (questao && !questao.isFree && !isPro) {
+  if (carregando) {
+    return (
+      <SafeAreaView
+        edges={['bottom']}
+        className="flex-1 items-center justify-center bg-surface"
+      >
+        <ActivityIndicator size="large" color="#1D4ED8" />
+      </SafeAreaView>
+    );
+  }
+
+  // Estado vazio específico da Revisão de Erros: nenhum erro salvo para revisar.
+  if (modo === 'revisao_erros' && total === 0) {
+    return (
+      <SafeAreaView
+        edges={['bottom']}
+        className="flex-1 items-center justify-center gap-4 bg-surface px-6"
+      >
+        <Ionicons name="checkmark-done-circle" color="#16A34A" size={48} />
+        <Text className="text-center text-xl font-bold text-ink">
+          Nenhum erro para revisar
+        </Text>
+        <Text className="text-center text-base text-ink-muted">
+          Você não tem questões erradas pendentes. Faça um simulado para treinar
+          e revisar seus erros aqui.
+        </Text>
+        <View className="w-full max-w-xs gap-3">
+          <PrimaryButton
+            rotulo="Ir para o Início"
+            onPress={() => router.replace('/')}
+          />
+          <PrimaryButton
+            rotulo="Voltar"
+            variante="secundario"
+            onPress={() => router.back()}
+          />
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  // Defesa em profundidade: a seleção já garante que um usuário sem Pro não
+  // recebe questões Pro. Ainda assim, caso uma questão Pro chegue à tela sem
+  // acesso, o conteúdo NÃO é renderizado: mostra o bloqueio com cadeado. Esse
+  // backstop NÃO se aplica à amostra gratuita de prova completa, que puxa do
+  // banco inteiro de propósito (spec 7.1).
+  if (questao && !questao.isFree && !isPro && !completoGratisAmostra) {
     return (
       <SafeAreaView
         edges={['bottom']}
@@ -68,10 +151,13 @@ export default function QuizScreen() {
           Questão exclusiva do Pro
         </Text>
         <Text className="text-center text-base text-ink-muted">
-          Assine o Pro para liberar todas as questões dos simulados.
+          Libere o acesso completo para ver todas as questões dos simulados.
         </Text>
         <View className="w-full max-w-xs gap-3">
-          <PrimaryButton rotulo="Assinar o Pro" onPress={abrirPaywall} />
+          <PrimaryButton
+            rotulo="Liberar Acesso Completo"
+            onPress={() => abrirPaywall('default')}
+          />
           <PrimaryButton
             rotulo="Voltar"
             variante="secundario"
@@ -91,6 +177,13 @@ export default function QuizScreen() {
         <Text className="text-center text-lg text-ink-muted">
           Nenhuma questão disponível para este modo.
         </Text>
+        <View className="mt-6 w-full max-w-xs">
+          <PrimaryButton
+            rotulo="Voltar"
+            variante="secundario"
+            onPress={() => router.back()}
+          />
+        </View>
       </SafeAreaView>
     );
   }
@@ -100,14 +193,28 @@ export default function QuizScreen() {
       return;
     }
     setEscolhaIndex(index);
+    const correta = index === questao.corretaIndex;
     respostasRef.current.push({
       questaoId: questao.id,
       escolhaIndex: index,
-      correta: index === questao.respostaCorreta,
+      correta,
     });
+    // Ao acertar (em qualquer modo), a questão sai da lista de erros a revisar.
+    if (correta) {
+      void removerErro(questao.id);
+    }
   };
 
   const finalizar = () => {
+    // A primeira prova completa gratuita só é "gasta" quando o usuário de fato
+    // chega ao fim da sessão (aqui), não ao abrir a tela. Abrir e abandonar sem
+    // finalizar NÃO consome a tentativa gratuita. O latch garante contagem única
+    // por sessão; Pro e demais modos nunca incrementam.
+    if (completoGratisAmostra && !contadorIncrementado.current) {
+      contadorIncrementado.current = true;
+      void incrementarFullExamsUsed();
+    }
+
     const respostas = respostasRef.current;
     const acertos = respostas.filter((r) => r.correta).length;
     const resultado: ResultadoSimulado = {
@@ -119,7 +226,9 @@ export default function QuizScreen() {
       acertos,
       respostas,
     };
-    const idsErrados = respostas.filter((r) => !r.correta).map((r) => r.questaoId);
+    const idsErrados = respostas
+      .filter((r) => !r.correta)
+      .map((r) => r.questaoId);
 
     // Persiste o resultado e os erros; a navegação não espera a escrita.
     void salvarResultado(resultado);
@@ -127,7 +236,15 @@ export default function QuizScreen() {
       void registrarErros(idsErrados);
     }
 
-    router.replace({ pathname: '/resultado', params: { id: resultado.id } });
+    router.replace({
+      pathname: '/resultado',
+      params: {
+        id: resultado.id,
+        // Marca a sessão como amostra grátis de matéria para a tela de
+        // resultado exibir o cartão contextual de conversão da matéria.
+        ...(amostraMateria && materia ? { amostraMateria: materia } : {}),
+      },
+    });
   };
 
   const avancar = () => {
@@ -147,9 +264,16 @@ export default function QuizScreen() {
         contentContainerClassName="gap-5 px-5 py-6"
         contentContainerStyle={{ paddingTop: 16, paddingBottom: 24 }}
       >
-        <Text className="text-sm font-semibold text-ink-muted">
-          Questão {indice + 1} de {total}
-        </Text>
+        <View className="flex-row items-center justify-between gap-3">
+          <Text className="text-sm font-semibold text-ink-muted">
+            Questão {indice + 1} de {total}
+          </Text>
+          <View className="rounded-full bg-surface-muted px-3 py-1">
+            <Text className="text-xs font-bold text-ink-muted">
+              {ROTULO_MATERIA[questao.materia]}
+            </Text>
+          </View>
+        </View>
 
         <QuestionCard
           questao={questao}
@@ -168,3 +292,12 @@ export default function QuizScreen() {
     </SafeAreaView>
   );
 }
+
+// Rótulos curtos em pt-BR por matéria, para a tag de progresso.
+const ROTULO_MATERIA: Record<Materia, string> = {
+  legislacao: 'Legislação',
+  direcao_defensiva: 'Direção Defensiva',
+  primeiros_socorros: 'Primeiros Socorros',
+  meio_ambiente: 'Meio Ambiente',
+  produtos_perigosos: 'Produtos Perigosos',
+};

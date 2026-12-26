@@ -1,11 +1,13 @@
 // Lógica pura do simulado: seleção de questões por modo e cálculo de resultado.
 // Também expõe helpers para carregar os datasets JSON empacotados no app.
 
+import guiaData from '../assets/data/guia.json';
 import questoesData from '../assets/data/questoes.json';
 import placasData from '../assets/data/placas.json';
 
 import type {
   ModoSimulado,
+  GuiaModulo,
   Materia,
   Placa,
   Questao,
@@ -15,6 +17,26 @@ import type {
 // Quantidade alvo de questões por modo.
 const QTD_RAPIDO = 10;
 const QTD_COMPLETO = 30;
+
+/**
+ * Id da 3ª questão da amostra grátis por matéria (a questão mais realista e
+ * rica em conteúdo, com explicação comentada). Na amostra de matéria para o
+ * usuário gratuito, essa questão é forçada para a ÚLTIMA posição, mantendo as
+ * três questões livres em ordem estável (sem embaralhamento). Matérias fora
+ * deste mapa (direcao_defensiva, totalmente grátis) não usam amostra.
+ */
+const TERCEIRA_AMOSTRA_POR_MATERIA: Partial<Record<Materia, string>> = {
+  legislacao: 'leg-003',
+  primeiros_socorros: 'pri-003',
+  meio_ambiente: 'amb-005',
+  produtos_perigosos: 'pro-004',
+};
+
+// Matérias que, para o usuário gratuito, abrem apenas a amostra de 3 questões.
+// direcao_defensiva fica de fora: é grátis e abre todas as 12.
+export function materiaTemAmostra(materia: Materia | undefined): boolean {
+  return materia !== undefined && materia in TERCEIRA_AMOSTRA_POR_MATERIA;
+}
 
 // Retorna uma nova lista embaralhada (Fisher-Yates), sem mutar a original.
 function embaralhar<T>(itens: T[]): T[] {
@@ -31,6 +53,7 @@ function embaralhar<T>(itens: T[]): T[] {
  * - 'rapido'  => até 10 questões quaisquer
  * - 'completo' => até 30 questões quaisquer
  * - 'materia' => todas as questões da matéria informada em opts.materia
+ * - 'revisao_erros' => apenas as questões cujos ids estão em opts.errosIds
  *
  * As questões são embaralhadas e então cortadas no alvo. Quando existem menos
  * questões do que o alvo (ex.: 'completo' pede 30 mas só há 15 cadastradas),
@@ -46,18 +69,56 @@ function embaralhar<T>(itens: T[]): T[] {
 export function selecionarQuestoes(
   todas: Questao[],
   modo: ModoSimulado,
-  opts?: { materia?: Materia; quantidade?: number; somenteGratis?: boolean }
+  opts?: {
+    materia?: Materia;
+    quantidade?: number;
+    somenteGratis?: boolean;
+    errosIds?: string[];
+    /**
+     * Amostra grátis de matéria: quando true (modo 'materia'), devolve apenas
+     * as questões gratuitas da matéria em ORDEM ESTÁVEL (sem embaralhar), com a
+     * 3ª questão de conteúdo rico forçada para o fim. Usado para o usuário
+     * gratuito nas 4 matérias Pro. Ignorado fora do modo 'materia'.
+     */
+    amostraMateria?: boolean;
+  }
 ): Questao[] {
   // Restringe ao acervo gratuito quando o usuário não tem acesso Pro.
   const acervo = opts?.somenteGratis
     ? todas.filter((q) => q.isFree)
     : todas;
 
+  if (modo === 'revisao_erros') {
+    // Revisão de erros: devolve as questões cujos ids foram errados antes.
+    // Preserva a ordem da lista de ids e ignora ids sem questão correspondente.
+    const porId = new Map(acervo.map((q) => [q.id, q]));
+    const ids = opts?.errosIds ?? [];
+    return ids
+      .map((id) => porId.get(id))
+      .filter((q): q is Questao => q !== undefined);
+  }
+
   if (modo === 'materia') {
     const materia = opts?.materia;
     const filtradas = materia
       ? acervo.filter((q) => q.materia === materia)
       : acervo;
+
+    // Amostra grátis de matéria: ordem estável das questões livres, com a 3ª
+    // questão de conteúdo rico no fim. Não embaralha, para que a degustação
+    // seja previsível e termine sempre na questão comentada.
+    if (opts?.amostraMateria && materia) {
+      const terceiraId = TERCEIRA_AMOSTRA_POR_MATERIA[materia];
+      const gratis = todas.filter(
+        (q) => q.materia === materia && q.isFree,
+      );
+      return [...gratis].sort((a, b) => {
+        if (a.id === terceiraId) return 1;
+        if (b.id === terceiraId) return -1;
+        return a.id.localeCompare(b.id);
+      });
+    }
+
     return embaralhar(filtradas);
   }
 
@@ -99,4 +160,9 @@ export function loadQuestoes(): Questao[] {
 // Carrega as placas empacotadas, tipadas como Placa[].
 export function loadPlacas(): Placa[] {
   return placasData as unknown as Placa[];
+}
+
+// Carrega os módulos do Guia Rápido empacotados, tipados como GuiaModulo[].
+export function loadGuia(): GuiaModulo[] {
+  return guiaData as unknown as GuiaModulo[];
 }

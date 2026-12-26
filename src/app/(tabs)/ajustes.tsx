@@ -5,7 +5,8 @@ import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { usePaywall } from '@/components/PaywallProvider';
-import { limparHistorico } from '@/lib/storage';
+import { PrimaryButton } from '@/components/PrimaryButton';
+import { limparHistorico, resetFullExamsUsed } from '@/lib/storage';
 
 function LinhaAjuste({
   icone,
@@ -42,7 +43,7 @@ function LinhaAjuste({
 }
 
 export default function AjustesScreen() {
-  const { abrirPaywall, isPro: ehPro, restaurar } = usePaywall();
+  const { abrirPaywall, isPro: ehPro, restaurar, definirProDev } = usePaywall();
   const [restaurando, setRestaurando] = useState(false);
 
   const confirmarLimpeza = useCallback(() => {
@@ -62,8 +63,7 @@ export default function AjustesScreen() {
     );
   }, []);
 
-  // Restauração real: tenta recuperar a assinatura. Se não houver compra,
-  // oferece o paywall para assinar.
+  // Restauração real: tenta recuperar a compra. Se não houver, oferece o paywall.
   const restaurarCompra = useCallback(async () => {
     if (restaurando) {
       return;
@@ -72,14 +72,17 @@ export default function AjustesScreen() {
     try {
       const ok = await restaurar();
       if (ok) {
-        Alert.alert('Compra restaurada', 'Seu acesso Pro foi recuperado.');
+        Alert.alert('Compra restaurada', 'Seu acesso completo foi recuperado.');
       } else {
         Alert.alert(
           'Nenhuma compra encontrada',
-          'Não encontramos uma assinatura para restaurar.',
+          'Não encontramos uma compra para restaurar.',
           [
             { text: 'Fechar', style: 'cancel' },
-            { text: 'Assinar', onPress: abrirPaywall },
+            {
+              text: 'Liberar acesso',
+              onPress: () => abrirPaywall('default'),
+            },
           ],
         );
       }
@@ -90,6 +93,19 @@ export default function AjustesScreen() {
     }
   }, [restaurando, restaurar, abrirPaywall]);
 
+  // --- Controles de teste (DEV) --------------------------------------------
+  const alternarProDev = useCallback(async () => {
+    await definirProDev(!ehPro);
+  }, [definirProDev, ehPro]);
+
+  const resetarProvaGratis = useCallback(async () => {
+    await resetFullExamsUsed();
+    Alert.alert(
+      'Pronto',
+      'A prova completa gratuita foi liberada novamente para teste.',
+    );
+  }, []);
+
   const versao = Constants.expoConfig?.version ?? '1.0.0';
 
   return (
@@ -97,39 +113,48 @@ export default function AjustesScreen() {
       <ScrollView
         className="flex-1 bg-surface"
         contentContainerClassName="gap-6 px-5 py-6"
-        contentContainerStyle={{ paddingBottom: 24 }}
+        contentContainerStyle={{ paddingBottom: 28 }}
       >
         <View className="gap-1">
           <Text className="text-2xl font-bold text-ink">Ajustes</Text>
           <Text className="text-base text-ink-muted">
-            Gerencie sua assinatura e preferências.
+            Gerencie seu acesso e preferências.
           </Text>
         </View>
 
+        {/* Status da conta. */}
         <View
-          className={`flex-row items-center gap-4 rounded-2xl p-5 ${
+          className={`gap-4 rounded-2xl p-5 ${
             ehPro ? 'bg-success' : 'bg-surface-muted'
           }`}
         >
-          <Ionicons
-            name={ehPro ? 'star' : 'star-outline'}
-            color={ehPro ? '#FFFFFF' : '#1D4ED8'}
-            size={28}
-          />
-          <View className="flex-1 gap-0.5">
-            <Text
-              className={`text-lg font-bold ${ehPro ? 'text-white' : 'text-ink'}`}
-            >
-              {ehPro ? 'Versão Pro ativa' : 'Versão gratuita'}
-            </Text>
-            <Text
-              className={`text-sm ${ehPro ? 'text-white' : 'text-ink-muted'}`}
-            >
-              {ehPro
-                ? 'Você tem acesso a todos os simulados e matérias.'
-                : 'Assine o Pro para liberar todos os simulados.'}
-            </Text>
+          <View className="flex-row items-center gap-4">
+            <Ionicons
+              name={ehPro ? 'checkmark-circle' : 'star-outline'}
+              color={ehPro ? '#FFFFFF' : '#1D4ED8'}
+              size={28}
+            />
+            <View className="flex-1 gap-0.5">
+              <Text
+                className={`text-lg font-bold ${ehPro ? 'text-white' : 'text-ink'}`}
+              >
+                {ehPro ? 'Acesso Completo Ativo ✓' : 'Plano Gratuito'}
+              </Text>
+              <Text
+                className={`text-sm ${ehPro ? 'text-white' : 'text-ink-muted'}`}
+              >
+                {ehPro
+                  ? 'Você tem acesso a todas as matérias, placas e modos.'
+                  : 'Libere todas as matérias, placas e o modo Revisar Erros.'}
+              </Text>
+            </View>
           </View>
+          {!ehPro ? (
+            <PrimaryButton
+              rotulo="Liberar Acesso Completo"
+              onPress={() => abrirPaywall('default')}
+            />
+          ) : null}
         </View>
 
         <View className="gap-3">
@@ -139,7 +164,7 @@ export default function AjustesScreen() {
             descricao={
               restaurando
                 ? 'Restaurando...'
-                : 'Recupere uma assinatura já adquirida.'
+                : 'Recupere uma compra já realizada.'
             }
             onPress={() => {
               void restaurarCompra();
@@ -153,6 +178,31 @@ export default function AjustesScreen() {
             perigo
           />
         </View>
+
+        {/* Controles de teste, apenas em desenvolvimento. */}
+        {__DEV__ ? (
+          <View className="gap-3 rounded-2xl border-2 border-dashed border-surface-border p-4">
+            <Text className="text-sm font-bold text-ink-muted">
+              Controles de Teste (DEV)
+            </Text>
+            <LinhaAjuste
+              icone="swap-horizontal"
+              titulo={ehPro ? 'Voltar para Gratuito' : 'Ativar acesso PRO'}
+              descricao={`Status atual: ${ehPro ? 'PRO' : 'Gratuito'}. Toque para alternar.`}
+              onPress={() => {
+                void alternarProDev();
+              }}
+            />
+            <LinhaAjuste
+              icone="reload"
+              titulo="Resetar prova completa grátis"
+              descricao="Libera de novo a primeira prova completa gratuita."
+              onPress={() => {
+                void resetarProvaGratis();
+              }}
+            />
+          </View>
+        ) : null}
 
         <View className="items-center pt-4">
           <Text className="text-sm text-ink-muted">Simulado MOPP</Text>
