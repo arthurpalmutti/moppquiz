@@ -20,6 +20,25 @@ const QTD_RAPIDO = 10;
 const QTD_COMPLETO = 30;
 
 /**
+ * Critério oficial de aprovação (Res. CONTRAN 1.020/2025 + Portaria SENATRAN
+ * 923/2025): a prova teórica do DETRAN tem 30 questões e aprova com no mínimo
+ * 20 acertos (~67%). Para simulados menores (Rápido, amostra de matéria) não há
+ * critério legal; usamos o mesmo piso proporcional de 67%.
+ *
+ * - total === 30 (prova completa) => aprovado quando acertos >= 20.
+ * - demais totais => aprovado quando acertos/total >= 0,67.
+ */
+export function aprovadoNoSimulado(acertos: number, total: number): boolean {
+  if (total <= 0) {
+    return false;
+  }
+  if (total === QTD_COMPLETO) {
+    return acertos >= 20;
+  }
+  return acertos / total >= 0.67;
+}
+
+/**
  * Id da 3ª questão da amostra grátis por matéria (a questão mais realista e
  * rica em conteúdo, com explicação comentada). Na amostra de matéria para o
  * usuário gratuito, essa questão é forçada para a ÚLTIMA posição, mantendo as
@@ -28,11 +47,14 @@ const QTD_COMPLETO = 30;
  */
 const TERCEIRA_AMOSTRA_POR_MATERIA: Partial<Record<Materia, string>> = {
   legislacao: 'leg-003',
-  primeiros_socorros: 'pri-003',
-  meio_ambiente: 'amb-005',
-  // v3: a amostra de produtos_perigosos agora termina em uma questão visual
-  // (painel X88/1831, óleum) — a questão visual isFree desta matéria.
-  produtos_perigosos: 'vis-028',
+  // produtos_perigosos: a amostra inclui a questão visual isFree (painel
+  // X88/1831, óleum, vis-028) para cumprir o requisito de >=1 visual, mas a
+  // 3ª posição (forçada ao fim) é a questão de conteúdo rico pro-004
+  // (número ONU / ANTT 5.998/2022), a explicação mais completa do conjunto.
+  produtos_perigosos: 'pro-004',
+  // prevencao_incendio: a 3ª questão de conteúdo rico é pri-003 (vítima
+  // inconsciente / autoproteção), a explicação mais completa da amostra.
+  prevencao_incendio: 'pri-003',
 };
 
 /**
@@ -40,16 +62,20 @@ const TERCEIRA_AMOSTRA_POR_MATERIA: Partial<Record<Materia, string>> = {
  * ordem estável. Fixar os ids aqui desacopla a amostra da contagem de
  * questões `isFree` da matéria: algumas questões visuais são marcadas isFree
  * só para alimentar o pool gratuito do Simulado Rápido (ex.: vis-016, vis-020
- * em primeiros_socorros; vis-038 em meio_ambiente) e NÃO devem inflar a
+ * em prevencao_incendio; vis-038 em produtos_perigosos) e NÃO devem inflar a
  * degustação de matéria, que precisa ser sempre exatamente 3. O id listado em
  * TERCEIRA_AMOSTRA_POR_MATERIA é forçado para a última posição; os demais
  * mantêm ordem crescente de id. direcao_defensiva (grátis) fica de fora.
  */
 const AMOSTRA_IDS_POR_MATERIA: Partial<Record<Materia, readonly string[]>> = {
   legislacao: ['leg-001', 'leg-002', 'leg-003'],
-  primeiros_socorros: ['pri-001', 'pri-002', 'pri-003'],
-  meio_ambiente: ['amb-001', 'amb-002', 'amb-005'],
-  produtos_perigosos: ['pro-001', 'pro-004', 'vis-028'],
+  // Inclui a questão visual isFree vis-028 (requisito de >=1 visual) + a
+  // questão de conteúdo rico pro-004 (forçada ao fim) + pro-001.
+  produtos_perigosos: ['pro-001', 'vis-028', 'pro-004'],
+  // v4: amostra definitiva — inc-023 é a questão prática de classe de
+  // fogo/extintor (iniciante, marcada isFree neste feature), pri-001 e a
+  // questão de conteúdo rico pri-003 (forçada ao fim).
+  prevencao_incendio: ['inc-023', 'pri-001', 'pri-003'],
 };
 
 // Matérias que, para o usuário gratuito, abrem apenas a amostra de 3 questões.

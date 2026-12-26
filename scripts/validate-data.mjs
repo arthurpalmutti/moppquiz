@@ -2,7 +2,7 @@
 /**
  * Validação de integridade do banco de questões (FEAT-005).
  *
- * ES module em Node puro — sem dependências, sem TypeScript. Carrega os 6
+ * ES module em Node puro — sem dependências, sem TypeScript. Carrega os 5
  * arquivos de `assets/data/questoes/` com `node:fs` + `JSON.parse` (robusto
  * entre versões do Node, sem import-assert) e aplica as regras de integridade
  * do banco. Coleta TODAS as falhas, imprime cada problema e sai com código 1
@@ -20,24 +20,51 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const QUESTOES_DIR = join(ROOT, 'assets', 'data', 'questoes');
 const ROTULO_IMAGENS_TS = join(ROOT, 'components', 'placas', 'rotuloImagens.ts');
+const QUIZ_TS = join(ROOT, 'lib', 'quiz.ts');
+const GUIA_JSON = join(ROOT, 'assets', 'data', 'guia.json');
 
-// Os 6 arquivos por matéria que compõem o banco.
+// Matérias Pro que expõem uma amostra grátis fixa de 3 questões em lib/quiz.ts
+// (AMOSTRA_IDS_POR_MATERIA). direcao_defensiva é 100% grátis e NÃO aparece.
+const MATERIAS_COM_AMOSTRA = [
+  'legislacao',
+  'produtos_perigosos',
+  'prevencao_incendio',
+];
+
+// Os 5 módulos oficiais do Guia Rápido, na ordem esperada em guia.json.
+const GUIA_SLUGS = [
+  'como-ler-placas',
+  'legislacao-documentos',
+  'direcao-defensiva',
+  'produtos-perigosos',
+  'prevencao-incendio',
+];
+const GUIA_SLUGS_SET = new Set(GUIA_SLUGS);
+const GUIA_CARDS_ESPERADOS = 31;
+
+// Texto normativo revogado que não pode mais aparecer no conteúdo (Res.
+// CONTRAN 789/2020 foi revogada pela Res. 1.020/2025 em 2025-12-09).
+const TEXTO_REVOGADO = ['789/2020', 'CONTRAN 789'];
+
+// Total de questões esperado no banco após a migração v4.
+const TOTAL_QUESTOES_ESPERADO = 150;
+
+// Os 5 arquivos por matéria que compõem o banco (4 módulos oficiais da
+// Portaria SENATRAN 923/2025 + o arquivo de questões visuais).
 const ARQUIVOS = [
   'legislacao.json',
   'direcao_defensiva.json',
-  'primeiros_socorros.json',
-  'meio_ambiente.json',
   'produtos_perigosos.json',
+  'prevencao_incendio.json',
   'visuais.json',
 ];
 
-// Conjunto canônico das 5 matérias.
+// Conjunto canônico dos 4 módulos oficiais.
 const MATERIAS = [
   'legislacao',
   'direcao_defensiva',
-  'primeiros_socorros',
-  'meio_ambiente',
   'produtos_perigosos',
+  'prevencao_incendio',
 ];
 const MATERIAS_SET = new Set(MATERIAS);
 
@@ -140,6 +167,249 @@ function carregarArquivo(nome) {
     falha(`Erro de parse JSON em ${nome}: ${err.message}`);
     return null;
   }
+}
+
+/**
+ * Lê o mapa AMOSTRA_IDS_POR_MATERIA de lib/quiz.ts como TEXTO (fonte da
+ * verdade), mesma técnica usada em carregarClassesOficiais para PLACA_IMAGENS.
+ * Retorna um objeto { materia: [ids...] } com apenas as entradas encontradas.
+ * Falha (e retorna null) se o bloco não puder ser localizado.
+ */
+function carregarAmostraPorMateria() {
+  let fonte;
+  try {
+    fonte = readFileSync(QUIZ_TS, 'utf8');
+  } catch (err) {
+    falha(
+      `Não foi possível ler ${QUIZ_TS}: ${err.message}. ` +
+        'A validação da amostra grátis depende desse mapa como fonte da verdade.'
+    );
+    return null;
+  }
+
+  // Isola o corpo do objeto literal de AMOSTRA_IDS_POR_MATERIA.
+  const inicio = fonte.indexOf('AMOSTRA_IDS_POR_MATERIA');
+  const abre = inicio === -1 ? -1 : fonte.indexOf('{', inicio);
+  const fecha = abre === -1 ? -1 : fonte.indexOf('};', abre);
+  if (inicio === -1 || abre === -1 || fecha === -1) {
+    falha(
+      'Não foi possível localizar o objeto AMOSTRA_IDS_POR_MATERIA em lib/quiz.ts.'
+    );
+    return null;
+  }
+  const corpo = fonte.slice(abre + 1, fecha);
+
+  // Captura cada linha `materia: ['id', 'id', ...]`, ignorando comentários.
+  const mapa = {};
+  const re = /(\w+)\s*:\s*\[([^\]]*)\]/g;
+  let m;
+  while ((m = re.exec(corpo)) !== null) {
+    const materia = m[1];
+    const ids = [];
+    const reId = /['"]([^'"]+)['"]/g;
+    let idm;
+    while ((idm = reId.exec(m[2])) !== null) {
+      ids.push(idm[1]);
+    }
+    mapa[materia] = ids;
+  }
+  return mapa;
+}
+
+/** Carrega e faz parse de guia.json; falha dura em erro de leitura/parse. */
+function carregarGuia() {
+  let bruto;
+  try {
+    bruto = readFileSync(GUIA_JSON, 'utf8');
+  } catch (err) {
+    falha(`Não foi possível ler assets/data/guia.json: ${err.message}`);
+    return null;
+  }
+  try {
+    return JSON.parse(bruto);
+  } catch (err) {
+    falha(`Erro de parse JSON em assets/data/guia.json: ${err.message}`);
+    return null;
+  }
+}
+
+/**
+ * Regra: nenhum texto de questão (enunciado/alternativa/explicacao) nem do
+ * guia.json pode citar a norma revogada (789/2020 ou "CONTRAN 789"). Varre o
+ * banco já carregado e o texto bruto do guia.json.
+ */
+function verificarTextoRevogado(todas) {
+  const contem = (texto) => {
+    const t = String(texto);
+    return TEXTO_REVOGADO.find((termo) => t.includes(termo));
+  };
+
+  for (const { questao: q, arquivo, indice } of todas) {
+    if (q === null || typeof q !== 'object') continue;
+    const ref = q && q.id ? `${arquivo}[id=${q.id}]` : `${arquivo}[#${indice}]`;
+    const campos = [];
+    if (typeof q.enunciado === 'string') campos.push(['enunciado', q.enunciado]);
+    if (typeof q.explicacao === 'string') campos.push(['explicacao', q.explicacao]);
+    if (Array.isArray(q.alternativas)) {
+      q.alternativas.forEach((alt, i) => campos.push([`alternativa[${i}]`, alt]));
+    }
+    for (const [nome, valor] of campos) {
+      const achado = contem(valor);
+      if (achado) {
+        falha(
+          `${ref}: ${nome} cita a norma revogada "${achado}". ` +
+            'Substitua por Res. CONTRAN 1.020/2025 + Portaria SENATRAN 923/2025.'
+        );
+      }
+    }
+  }
+
+  // Varre o texto bruto do guia.json (cobre títulos, bullets, macetes, etc.).
+  let brutoGuia;
+  try {
+    brutoGuia = readFileSync(GUIA_JSON, 'utf8');
+  } catch {
+    return; // Falha de leitura já é reportada por carregarGuia.
+  }
+  for (const termo of TEXTO_REVOGADO) {
+    if (brutoGuia.includes(termo)) {
+      falha(
+        `assets/data/guia.json cita a norma revogada "${termo}". ` +
+          'Substitua por Res. CONTRAN 1.020/2025 + Portaria SENATRAN 923/2025.'
+      );
+    }
+  }
+}
+
+/**
+ * Valida a integridade da amostra grátis fixa de cada matéria Pro: exatamente
+ * 3 ids; todos existem no banco; todos são isFree:true; e produtos_perigosos
+ * tem >=1 questão com `visual`. direcao_defensiva NÃO pode aparecer no mapa.
+ */
+function verificarAmostra(bancoPorId) {
+  const mapa = carregarAmostraPorMateria();
+  if (mapa === null) return;
+
+  if (Object.prototype.hasOwnProperty.call(mapa, 'direcao_defensiva')) {
+    falha(
+      'AMOSTRA_IDS_POR_MATERIA não deve conter direcao_defensiva ' +
+        '(matéria 100% grátis, sem amostra).'
+    );
+  }
+
+  for (const materia of MATERIAS_COM_AMOSTRA) {
+    const ids = mapa[materia];
+    if (!Array.isArray(ids)) {
+      falha(`AMOSTRA_IDS_POR_MATERIA: matéria "${materia}" ausente do mapa.`);
+      continue;
+    }
+    if (ids.length !== 3) {
+      falha(
+        `AMOSTRA_IDS_POR_MATERIA[${materia}]: deve ter exatamente 3 ids (tem ${ids.length}).`
+      );
+    }
+    let temVisual = false;
+    for (const id of ids) {
+      const q = bancoPorId.get(id);
+      if (!q) {
+        falha(
+          `AMOSTRA_IDS_POR_MATERIA[${materia}]: id "${id}" não existe no banco.`
+        );
+        continue;
+      }
+      if (q.isFree !== true) {
+        falha(
+          `AMOSTRA_IDS_POR_MATERIA[${materia}]: id "${id}" não é isFree:true.`
+        );
+      }
+      if (q.visual) temVisual = true;
+    }
+    if (materia === 'produtos_perigosos' && !temVisual) {
+      falha(
+        'AMOSTRA_IDS_POR_MATERIA[produtos_perigosos]: ' +
+          'pelo menos 1 das 3 questões deve ter `visual`.'
+      );
+    }
+  }
+}
+
+/**
+ * Valida guia.json: exatamente 5 módulos; slugs = os 5 oficiais; 31 cards no
+ * total; cada módulo com titulo, descricao, isFree boolean e cards array; cada
+ * card com titulo não vazio e bullets array não vazio. Retorna o total de
+ * cards para o resumo (ou null em falha estrutural).
+ */
+function verificarGuia() {
+  const guia = carregarGuia();
+  if (guia === null) return null;
+  if (!Array.isArray(guia)) {
+    falha('assets/data/guia.json não é um array JSON.');
+    return null;
+  }
+
+  if (guia.length !== 5) {
+    falha(`guia.json: deve ter exatamente 5 módulos (tem ${guia.length}).`);
+  }
+
+  const slugsVistos = new Set();
+  let totalCards = 0;
+
+  guia.forEach((mod, i) => {
+    const ref = mod && mod.slug ? `guia[slug=${mod.slug}]` : `guia[#${i}]`;
+    if (mod === null || typeof mod !== 'object' || Array.isArray(mod)) {
+      falha(`${ref}: módulo não é um objeto.`);
+      return;
+    }
+
+    if (typeof mod.slug !== 'string' || !GUIA_SLUGS_SET.has(mod.slug)) {
+      falha(`${ref}: slug "${mod.slug}" não é um dos 5 módulos oficiais.`);
+    } else {
+      slugsVistos.add(mod.slug);
+    }
+
+    if (typeof mod.titulo !== 'string' || mod.titulo.trim() === '') {
+      falha(`${ref}: titulo ausente ou vazio.`);
+    }
+    if (typeof mod.descricao !== 'string' || mod.descricao.trim() === '') {
+      falha(`${ref}: descricao ausente ou vazia.`);
+    }
+    if (typeof mod.isFree !== 'boolean') {
+      falha(`${ref}: isFree deve ser boolean (tem ${typeof mod.isFree}).`);
+    }
+
+    if (!Array.isArray(mod.cards)) {
+      falha(`${ref}: cards deve ser um array.`);
+      return;
+    }
+    totalCards += mod.cards.length;
+
+    mod.cards.forEach((card, j) => {
+      const cref = `${ref}.cards[#${j}]`;
+      if (card === null || typeof card !== 'object' || Array.isArray(card)) {
+        falha(`${cref}: card não é um objeto.`);
+        return;
+      }
+      if (typeof card.titulo !== 'string' || card.titulo.trim() === '') {
+        falha(`${cref}: titulo ausente ou vazio.`);
+      }
+      if (!Array.isArray(card.bullets) || card.bullets.length === 0) {
+        falha(`${cref}: bullets deve ser um array não vazio.`);
+      }
+    });
+  });
+
+  const faltando = GUIA_SLUGS.filter((s) => !slugsVistos.has(s));
+  if (faltando.length > 0) {
+    falha(`guia.json: módulos oficiais ausentes: ${faltando.join(', ')}.`);
+  }
+
+  if (totalCards !== GUIA_CARDS_ESPERADOS) {
+    falha(
+      `guia.json: total de cards deve ser ${GUIA_CARDS_ESPERADOS} (tem ${totalCards}).`
+    );
+  }
+
+  return totalCards;
 }
 
 function main() {
@@ -253,6 +523,19 @@ function main() {
     }
   }
 
+  // Mapa id -> questão para as checagens cruzadas (amostra grátis).
+  const bancoPorId = new Map();
+  for (const { questao: q } of todas) {
+    if (q && typeof q === 'object' && typeof q.id === 'string') {
+      if (!bancoPorId.has(q.id)) bancoPorId.set(q.id, q);
+    }
+  }
+
+  // Checagens adicionais (coletam falhas, não interrompem).
+  verificarAmostra(bancoPorId);
+  verificarTextoRevogado(todas);
+  const guiaCards = verificarGuia();
+
   if (problemas.length > 0) {
     console.error(`\n✗ Validação falhou com ${problemas.length} problema(s):\n`);
     for (const p of problemas) console.error(`  - ${p}`);
@@ -278,7 +561,21 @@ function main() {
     }
   }
 
-  console.log('\n✓ Banco de questões válido.\n');
+  // Asserções finais de contagem (coletadas como falhas se divergirem).
+  if (total !== TOTAL_QUESTOES_ESPERADO) {
+    console.error(
+      `\n✗ Total de questões deve ser ${TOTAL_QUESTOES_ESPERADO} (tem ${total}).\n`
+    );
+    process.exit(1);
+  }
+  if (guiaCards !== GUIA_CARDS_ESPERADOS) {
+    console.error(
+      `\n✗ Total de cards do guia deve ser ${GUIA_CARDS_ESPERADOS} (tem ${guiaCards}).\n`
+    );
+    process.exit(1);
+  }
+
+  console.log('\n✓ Banco de questões e guia válidos.\n');
   console.log(`Total de questões: ${total}`);
   console.log('\nPor matéria:');
   for (const m of MATERIAS) {
@@ -288,6 +585,7 @@ function main() {
     `\nQuestões visuais: ${visualTotal} (rótulo: ${rotuloTotal}, painel: ${painelTotal})`
   );
   console.log(`Questões gratuitas (isFree): ${isFreeTotal}`);
+  console.log(`\nGuia Rápido: ${guiaCards} cards em 5 módulos`);
   console.log('');
   process.exit(0);
 }

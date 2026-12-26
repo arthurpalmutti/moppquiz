@@ -154,6 +154,6 @@ function montarProximoPasso(
       return 'Leia os módulos do Guia Rápido para reforçar o conteúdo da prova.';
     case 'questoes':
     default:
-      return 'Faça mais simulados para acertar questões novas e subir seu desempenho.';
+      return 'Faça mais simulados: a meta é 20 de 30 acertos (67%); mire 70%+ para ir tranquilo.';
   }
 }

@@ -226,7 +226,7 @@
   },
   {
     "id": "vis-016",
-    "materia": "primeiros_socorros",
+    "materia": "prevencao_incendio",
     "enunciado": "O rótulo azul da imagem (perigoso quando molhado) está em uma carga que pegou fogo. Qual agente NÃO deve ser usado no combate?",
     "alternativas": [
       "Pó químico seco",
@@ -286,7 +286,7 @@
   },
   {
     "id": "vis-020",
-    "materia": "primeiros_socorros",
+    "materia": "prevencao_incendio",
     "enunciado": "A carga da imagem respingou na pele de uma pessoa. Qual é o primeiro socorro adequado?",
     "alternativas": [
       "Passar pomada e cobrir o local",
@@ -556,7 +556,7 @@
   },
   {
     "id": "vis-038",
-    "materia": "meio_ambiente",
+    "materia": "produtos_perigosos",
     "enunciado": "Ao ver o painel da imagem (90/3082) em um caminhão envolvido em vazamento perto de um curso de água, a maior preocupação é:",
     "alternativas": [
       "O risco de explosão imediata",

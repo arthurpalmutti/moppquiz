@@ -11,7 +11,7 @@ import { contarQuestoesRapido, loadQuestoes } from '@/lib/quiz';
 import { getFullExamsUsed } from '@/lib/storage';
 import type { Materia } from '@/types';
 
-// Rótulos em pt-BR das cinco matérias e o contexto de paywall de cada uma.
+// Rótulos em pt-BR dos 4 módulos oficiais e o contexto de paywall de cada um.
 // Gating de matéria: SOMENTE direcao_defensiva é aberta (pro: false). As outras
 // quatro são Pro, espelhando o Guia Rápido (FEAT-003) e a nota de contexto v2.
 const MATERIAS: {
@@ -21,7 +21,12 @@ const MATERIAS: {
   // Contexto passado a abrirPaywall quando a matéria está bloqueada.
   contextoPaywall: PaywallContext;
 }[] = [
-  { valor: 'legislacao', rotulo: 'Legislação', pro: true, contextoPaywall: 'materia' },
+  {
+    valor: 'legislacao',
+    rotulo: 'Legislação de Trânsito',
+    pro: true,
+    contextoPaywall: 'materia',
+  },
   {
     valor: 'direcao_defensiva',
     rotulo: 'Direção Defensiva',
@@ -29,22 +34,16 @@ const MATERIAS: {
     contextoPaywall: 'materia',
   },
   {
-    valor: 'primeiros_socorros',
-    rotulo: 'Primeiros Socorros',
-    pro: true,
-    contextoPaywall: 'materia',
-  },
-  {
-    valor: 'meio_ambiente',
-    rotulo: 'Meio Ambiente',
-    pro: true,
-    contextoPaywall: 'materia',
-  },
-  {
     valor: 'produtos_perigosos',
-    rotulo: 'Produtos Perigosos',
+    rotulo: 'Movimentação de Produtos Perigosos',
     pro: true,
     contextoPaywall: 'produtos_perigosos',
+  },
+  {
+    valor: 'prevencao_incendio',
+    rotulo: 'Prevenção e Combate a Incêndios',
+    pro: true,
+    contextoPaywall: 'materia',
   },
 ];
 

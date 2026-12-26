@@ -32,7 +32,7 @@ const TITULOS: Record<PaywallContext, string> = {
   placas: 'Decore todas as 9 classes e painéis ONU',
   guia: 'Libere a Cola Rápida com todos os macetes',
   prova_completa: 'Faça provas completas de 30 questões sem limites',
-  materia: 'Desbloqueie todas as 5 matérias do MOPP',
+  materia: 'Desbloqueie todas as 4 matérias do MOPP',
   default: 'Passe na prova do MOPP de primeira',
 };
 
@@ -43,7 +43,7 @@ const BENEFICIOS: {
 }[] = [
   {
     icone: 'documents',
-    texto: 'Banco completo comentado nas 5 matérias no formato da prova',
+    texto: 'Banco completo comentado nas 4 matérias no formato da prova',
   },
   {
     icone: 'grid',

@@ -8,21 +8,20 @@
 
 import direcaoDefensiva from '@/assets/data/questoes/direcao_defensiva.json';
 import legislacao from '@/assets/data/questoes/legislacao.json';
-import meioAmbiente from '@/assets/data/questoes/meio_ambiente.json';
-import primeirosSocorros from '@/assets/data/questoes/primeiros_socorros.json';
+import prevencaoIncendio from '@/assets/data/questoes/prevencao_incendio.json';
 import produtosPerigosos from '@/assets/data/questoes/produtos_perigosos.json';
 import visuais from '@/assets/data/questoes/visuais.json';
 
 import type { Materia, Questao } from '@/types';
 
-// Ordem estável das matérias: legislacao, direcao_defensiva, primeiros_socorros,
-// meio_ambiente, produtos_perigosos e, por fim, as questões visuais.
+// Ordem estável das matérias (4 módulos oficiais da Portaria SENATRAN 923/2025):
+// legislacao, direcao_defensiva, produtos_perigosos, prevencao_incendio e, por
+// fim, as questões visuais.
 export const QUESTOES: Questao[] = [
   ...(legislacao as unknown as Questao[]),
   ...(direcaoDefensiva as unknown as Questao[]),
-  ...(primeirosSocorros as unknown as Questao[]),
-  ...(meioAmbiente as unknown as Questao[]),
   ...(produtosPerigosos as unknown as Questao[]),
+  ...(prevencaoIncendio as unknown as Questao[]),
   ...(visuais as unknown as Questao[]),
 ];
 

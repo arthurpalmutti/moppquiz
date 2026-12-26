@@ -1,0 +1,730 @@
+[
+  {
+    "id": "pri-001",
+    "materia": "prevencao_incendio",
+    "enunciado": "Qual é a primeira atitude ao chegar ao local de um acidente?",
+    "alternativas": [
+      "Mover todas as vítimas imediatamente",
+      "Sinalizar o local e garantir a segurança da cena",
+      "Tirar fotos para registrar o ocorrido",
+      "Oferecer água a todos os envolvidos"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Antes de socorrer é preciso sinalizar e tornar a cena segura, evitando novos acidentes e protegendo socorristas e vítimas.",
+    "isFree": true
+  },
+  {
+    "id": "pri-002",
+    "materia": "prevencao_incendio",
+    "enunciado": "Qual é o número do serviço de atendimento móvel de urgência (SAMU)?",
+    "alternativas": [
+      "190",
+      "193",
+      "192",
+      "199"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O SAMU atende pelo 192; o 193 é o Corpo de Bombeiros e o 190 é a Polícia Militar.",
+    "isFree": true
+  },
+  {
+    "id": "pri-003",
+    "materia": "prevencao_incendio",
+    "enunciado": "Diante de uma vítima inconsciente, o socorrista leigo deve primeiro:",
+    "alternativas": [
+      "Dar comida e bebida à vítima",
+      "Sacudir a vítima com força",
+      "Levantar a vítima e fazê-la andar",
+      "Verificar a responsividade e a respiração e acionar socorro"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "Diante de uma vítima inconsciente, o socorrista leigo primeiro garante a segurança da cena, verifica se a vítima responde a estímulos e se respira e aciona o SAMU (192). Não se deve sacudir com força, oferecer comida ou bebida nem mover a vítima sem necessidade, pois isso pode agravar lesões, principalmente quando há suspeita de trauma de coluna.",
+    "isFree": true
+  },
+  {
+    "id": "pri-004",
+    "materia": "prevencao_incendio",
+    "enunciado": "Em uma hemorragia externa intensa, a medida inicial mais adequada é:",
+    "alternativas": [
+      "Comprimir diretamente o ferimento com pano limpo",
+      "Lavar o ferimento com produtos químicos",
+      "Esfregar terra sobre o local",
+      "Deixar sangrar para limpar a ferida"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "A compressão direta com pano limpo ajuda a conter o sangramento até a chegada do socorro especializado.",
+    "isFree": false
+  },
+  {
+    "id": "pri-005",
+    "materia": "prevencao_incendio",
+    "enunciado": "Por que não se deve mover uma vítima com suspeita de fratura na coluna?",
+    "alternativas": [
+      "Porque atrapalha a fotografia da cena",
+      "Para evitar agravar a lesão e causar sequelas",
+      "Porque a vítima pode ficar com frio",
+      "Porque não há motivo, pode mover sempre"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Movimentar a vítima com suspeita de lesão na coluna pode agravar a lesão medular; deve-se aguardar o resgate treinado.",
+    "isFree": false
+  },
+  {
+    "id": "pri-006",
+    "materia": "prevencao_incendio",
+    "enunciado": "Em uma queimadura por produto químico na pele, a conduta imediata é:",
+    "alternativas": [
+      "Passar pasta de dente no local",
+      "Furar as bolhas que se formarem",
+      "Lavar a região com água corrente em abundância",
+      "Cobrir com algodão seco bem apertado"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A lavagem com água corrente abundante remove o produto e reduz o dano; não se usa pasta nem se fura bolhas.",
+    "isFree": false
+  },
+  {
+    "id": "pri-007",
+    "materia": "prevencao_incendio",
+    "enunciado": "O kit de primeiros socorros do veículo serve para:",
+    "alternativas": [
+      "Substituir o atendimento médico definitivo",
+      "Decorar a cabine do caminhão",
+      "Guardar alimentos para a viagem",
+      "Prestar os primeiros cuidados até a chegada do socorro"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "O kit permite os primeiros cuidados imediatos, mas não substitui o atendimento médico especializado.",
+    "isFree": false
+  },
+  {
+    "id": "pri-008",
+    "materia": "prevencao_incendio",
+    "enunciado": "Ao encontrar uma vítima com objeto encravado (empalado) no corpo, deve-se:",
+    "alternativas": [
+      "Não retirar o objeto e imobilizá-lo no lugar",
+      "Puxar o objeto o mais rápido possível",
+      "Girar o objeto para ver a profundidade",
+      "Empurrar o objeto para dentro"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Objetos encravados não devem ser retirados por leigos: removê-los pode causar hemorragia grave. Imobiliza-se no local.",
+    "isFree": false
+  },
+  {
+    "id": "pri-009",
+    "materia": "prevencao_incendio",
+    "enunciado": "A sigla RCP, usada em emergências, significa:",
+    "alternativas": [
+      "Registro de Carga Perigosa",
+      "Reanimação Cardiopulmonar",
+      "Rota de Controle de Pressão",
+      "Relatório de Checagem Preventiva"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "RCP é a reanimação cardiopulmonar, conjunto de compressões torácicas (e ventilações) para manter a circulação em parada cardíaca.",
+    "isFree": false
+  },
+  {
+    "id": "pri-010",
+    "materia": "prevencao_incendio",
+    "enunciado": "Diante de uma vítima em choque (pálida, fria e suando), a conduta adequada é:",
+    "alternativas": [
+      "Oferecer comida e bebida imediatamente",
+      "Colocar a vítima de pé rapidamente",
+      "Mantê-la aquecida, deitada, e acionar o socorro",
+      "Jogar água fria no rosto da vítima"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "No estado de choque, mantém-se a vítima deitada e aquecida e aciona-se o socorro; não se oferece comida ou bebida.",
+    "isFree": false
+  },
+  {
+    "id": "pri-011",
+    "materia": "prevencao_incendio",
+    "enunciado": "O principal cuidado do socorrista leigo em relação a si mesmo é:",
+    "alternativas": [
+      "Ignorar riscos para agir mais rápido",
+      "Tocar sangue sem qualquer proteção",
+      "Entrar em áreas com fogo sem equipamento",
+      "Proteger-se e não se tornar uma nova vítima"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A autoproteção vem primeiro: um socorrista ferido deixa de ajudar e ainda aumenta o número de vítimas.",
+    "isFree": false
+  },
+  {
+    "id": "pri-012",
+    "materia": "prevencao_incendio",
+    "enunciado": "Ao prestar socorro, o leigo deve informar ao serviço de emergência, principalmente:",
+    "alternativas": [
+      "Local, número de vítimas e o que aconteceu",
+      "A marca do veículo de passagem",
+      "O nome do fabricante do pneu",
+      "A cor preferida do motorista"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Informações claras sobre local, número e estado das vítimas e o tipo de ocorrência agilizam o atendimento adequado.",
+    "isFree": false
+  },
+  {
+    "id": "inc-001",
+    "materia": "prevencao_incendio",
+    "enunciado": "Quais são os três elementos do triângulo do fogo?",
+    "alternativas": [
+      "Combustível, comburente e calor",
+      "Água, fumaça e vento",
+      "Oxigênio, água e gelo",
+      "Faísca, pressão e umidade"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O triângulo do fogo é formado por combustível, comburente (oxigênio) e calor. Sem um desses elementos o fogo não se mantém.",
+    "isFree": false
+  },
+  {
+    "id": "inc-002",
+    "materia": "prevencao_incendio",
+    "enunciado": "O que o tetraedro do fogo acrescenta em relação ao triângulo do fogo?",
+    "alternativas": [
+      "A pressão atmosférica",
+      "A quantidade de fumaça",
+      "A reação em cadeia",
+      "A cor da chama"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O tetraedro do fogo acrescenta a reação em cadeia aos três elementos clássicos (combustível, comburente e calor). Interromper essa reação é a base da extinção química.",
+    "isFree": false
+  },
+  {
+    "id": "inc-003",
+    "materia": "prevencao_incendio",
+    "enunciado": "O ponto de fulgor de um líquido inflamável é a temperatura em que ele:",
+    "alternativas": [
+      "Congela e deixa de evaporar",
+      "Libera vapores que se inflamam com uma fonte de calor, mas sem manter a chama",
+      "Explode espontaneamente sem contato com fogo",
+      "Perde totalmente a capacidade de queimar"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "No ponto de fulgor o líquido já libera vapores que pegam fogo diante de uma chama, mas ainda não em quantidade suficiente para a combustão continuar sozinha.",
+    "isFree": false
+  },
+  {
+    "id": "inc-004",
+    "materia": "prevencao_incendio",
+    "enunciado": "Qual a diferença entre ponto de combustão e ponto de ignição?",
+    "alternativas": [
+      "São exatamente a mesma coisa",
+      "O ponto de combustão só ocorre dentro de tanques fechados",
+      "No ponto de combustão a chama se mantém com fonte externa; no ponto de ignição o material inflama sem fonte externa",
+      "O ponto de ignição é sempre menor que o ponto de fulgor"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "No ponto de combustão o material queima de forma contínua ainda com uma fonte de calor; no ponto de ignição (ou autoignição) ele inflama sozinho, sem chama ou faísca externa.",
+    "isFree": false
+  },
+  {
+    "id": "inc-005",
+    "materia": "prevencao_incendio",
+    "enunciado": "Jogar água para baixar a temperatura de um material em chamas é um método de extinção por:",
+    "alternativas": [
+      "Abafamento",
+      "Resfriamento",
+      "Extinção química",
+      "Isolamento"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O resfriamento retira o calor do fogo, geralmente com água, até que a temperatura fique abaixo do necessário para a combustão.",
+    "isFree": false
+  },
+  {
+    "id": "inc-006",
+    "materia": "prevencao_incendio",
+    "enunciado": "Cobrir o fogo para impedir a entrada de oxigênio é o método de extinção chamado:",
+    "alternativas": [
+      "Resfriamento",
+      "Isolamento",
+      "Reação em cadeia",
+      "Abafamento"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "O abafamento retira ou reduz o comburente (oxigênio), sufocando as chamas. É a ação típica da espuma e do CO2.",
+    "isFree": false
+  },
+  {
+    "id": "inc-007",
+    "materia": "prevencao_incendio",
+    "enunciado": "Retirar o material que ainda não pegou fogo das proximidades das chamas é extinção por:",
+    "alternativas": [
+      "Isolamento (retirada de material)",
+      "Resfriamento",
+      "Extinção química",
+      "Abafamento"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O isolamento, ou retirada de material, afasta o combustível ainda não atingido, cortando o avanço do fogo.",
+    "isFree": false
+  },
+  {
+    "id": "inc-008",
+    "materia": "prevencao_incendio",
+    "enunciado": "A extinção química do fogo atua interrompendo:",
+    "alternativas": [
+      "A pressão do tanque",
+      "A reação em cadeia da combustão",
+      "O fornecimento de água",
+      "A sinalização da via"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "A extinção química quebra a reação em cadeia entre os elementos do fogo, como fazem o pó químico e alguns agentes limpos.",
+    "isFree": false
+  },
+  {
+    "id": "inc-009",
+    "materia": "prevencao_incendio",
+    "enunciado": "Um incêndio em pneus, lona e madeira da carroceria é classificado como classe:",
+    "alternativas": [
+      "Classe D",
+      "Classe C",
+      "Classe B",
+      "Classe A"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A classe A envolve sólidos comuns que deixam brasas, como pneus, lona, madeira, papel e tecido.",
+    "isFree": false
+  },
+  {
+    "id": "inc-010",
+    "materia": "prevencao_incendio",
+    "enunciado": "Um incêndio envolvendo diesel, gasolina, etanol ou GLP é de classe:",
+    "alternativas": [
+      "Classe B",
+      "Classe A",
+      "Classe C",
+      "Classe D"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "A classe B reúne líquidos e gases inflamáveis, como diesel, gasolina, etanol e GLP.",
+    "isFree": false
+  },
+  {
+    "id": "inc-011",
+    "materia": "prevencao_incendio",
+    "enunciado": "Um incêndio no painel elétrico, na bateria ou na fiação energizada do caminhão é de classe:",
+    "alternativas": [
+      "Classe A",
+      "Classe B",
+      "Classe C",
+      "Classe D"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A classe C envolve equipamentos e instalações elétricas energizadas, como painel, bateria e fiação; o risco de choque exige agente que não conduza eletricidade.",
+    "isFree": false
+  },
+  {
+    "id": "inc-012",
+    "materia": "prevencao_incendio",
+    "enunciado": "O fogo em metais pirofóricos, como magnésio e sódio, pertence à classe:",
+    "alternativas": [
+      "Classe A",
+      "Classe B",
+      "Classe C",
+      "Classe D"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A classe D envolve metais combustíveis como magnésio, sódio e alumínio em pó, que exigem agentes extintores específicos.",
+    "isFree": false
+  },
+  {
+    "id": "inc-013",
+    "materia": "prevencao_incendio",
+    "enunciado": "O extintor de água é indicado principalmente para incêndios de qual classe?",
+    "alternativas": [
+      "Classe A (sólidos comuns)",
+      "Classe B (líquidos inflamáveis)",
+      "Classe C (elétricos energizados)",
+      "Classe D (metais pirofóricos)"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "A água age por resfriamento e serve para a classe A. Não deve ser usada em líquidos inflamáveis (B) nem em equipamentos energizados (C).",
+    "isFree": false
+  },
+  {
+    "id": "inc-014",
+    "materia": "prevencao_incendio",
+    "enunciado": "Por que não se deve usar água em um incêndio de óleo diesel ou gasolina (classe B)?",
+    "alternativas": [
+      "Porque a água apaga rápido demais",
+      "Porque a água espalha o líquido em chamas e pode aumentar o incêndio",
+      "Porque a água é cara",
+      "Porque a água congela o combustível"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "A água é mais densa que o combustível e faz o líquido inflamado boiar e se espalhar, alastrando o fogo em vez de apagá-lo.",
+    "isFree": false
+  },
+  {
+    "id": "inc-015",
+    "materia": "prevencao_incendio",
+    "enunciado": "Por que a água é perigosa em um incêndio elétrico energizado (classe C)?",
+    "alternativas": [
+      "Porque mancha os equipamentos",
+      "Porque evapora rápido demais",
+      "Porque conduz eletricidade e pode causar choque no operador",
+      "Porque não resfria nada"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A água conduz corrente elétrica; usá-la em equipamento energizado pode provocar choque no operador. Antes de combater, desligue a energia quando possível.",
+    "isFree": false
+  },
+  {
+    "id": "inc-016",
+    "materia": "prevencao_incendio",
+    "enunciado": "O extintor de Pó Químico Seco (PQS) comum do tipo BC combate incêndios das classes:",
+    "alternativas": [
+      "A e D",
+      "B e C",
+      "Apenas D",
+      "Apenas A"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O PQS comum é classificado como BC: atua em líquidos inflamáveis (B) e em equipamentos energizados (C). O pó ABC amplia a ação também para a classe A.",
+    "isFree": false
+  },
+  {
+    "id": "inc-017",
+    "materia": "prevencao_incendio",
+    "enunciado": "Qual extintor é indicado para as classes A, B e C ao mesmo tempo?",
+    "alternativas": [
+      "Pó Químico Seco ABC",
+      "Água pressurizada",
+      "Extintor de classe D",
+      "Espuma mecânica"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O Pó Químico Seco ABC é polivalente e atua nas classes A, B e C, o que o torna muito comum em veículos.",
+    "isFree": false
+  },
+  {
+    "id": "inc-018",
+    "materia": "prevencao_incendio",
+    "enunciado": "Uma vantagem do extintor de CO2 (dióxido de carbono) é que ele:",
+    "alternativas": [
+      "Deixa muito resíduo que protege o equipamento",
+      "Pode ser usado em metais pirofóricos",
+      "Não deixa resíduo, sendo útil em equipamentos e painéis elétricos",
+      "Substitui a água em incêndios de madeira"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O CO2 apaga por abafamento e não deixa resíduo, o que é útil em equipamentos elétricos e eletrônicos (classe C), sem danificar o que não queimou.",
+    "isFree": false
+  },
+  {
+    "id": "inc-019",
+    "materia": "prevencao_incendio",
+    "enunciado": "Qual o principal risco de usar o extintor de CO2 em um ambiente fechado?",
+    "alternativas": [
+      "Provocar enchente",
+      "Deslocar o oxigênio e causar asfixia",
+      "Deixar resíduo corrosivo",
+      "Aumentar a chama"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O CO2 reduz o oxigênio do ambiente; em local fechado pode causar asfixia. Por isso deve-se garantir ventilação e sair do local após o uso.",
+    "isFree": false
+  },
+  {
+    "id": "inc-020",
+    "materia": "prevencao_incendio",
+    "enunciado": "Ao manusear o extintor de CO2, por que não se deve segurar o difusor (cone) com a mão desprotegida?",
+    "alternativas": [
+      "Porque ele pesa demais",
+      "Porque é eletrizado",
+      "Porque gruda na pele com cola",
+      "Porque o gás sai muito gelado e pode causar queimadura por choque térmico"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A saída do CO2 é extremamente fria e provoca choque térmico; segurar o difusor sem proteção pode causar queimadura pelo frio.",
+    "isFree": false
+  },
+  {
+    "id": "inc-021",
+    "materia": "prevencao_incendio",
+    "enunciado": "A espuma mecânica é especialmente indicada para combater incêndios em:",
+    "alternativas": [
+      "Líquidos inflamáveis (classe B), formando manta sobre o líquido",
+      "Equipamentos elétricos energizados",
+      "Metais pirofóricos",
+      "Somente papel e madeira"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "A espuma mecânica cobre o líquido inflamável formando uma manta que abafa e resfria, cortando a liberação de vapores. É muito usada na classe B.",
+    "isFree": false
+  },
+  {
+    "id": "inc-022",
+    "materia": "prevencao_incendio",
+    "enunciado": "Por que a espuma mecânica NÃO deve ser usada em incêndio elétrico energizado?",
+    "alternativas": [
+      "Porque é cara",
+      "Porque contém água e conduz eletricidade, com risco de choque",
+      "Porque evapora antes de agir",
+      "Porque mancha os cabos"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "A espuma mecânica tem água na composição e conduz eletricidade, oferecendo risco de choque em equipamentos energizados (classe C).",
+    "isFree": false
+  },
+  {
+    "id": "inc-023",
+    "materia": "prevencao_incendio",
+    "enunciado": "Numa situação prática simples: começou um princípio de incêndio no estofamento e nos pneus (material sólido comum) perto da cabine. Qual extintor é o mais indicado?",
+    "alternativas": [
+      "Extintor de água ou de pó ABC, próprios para classe A",
+      "Somente extintor para metais (classe D)",
+      "Nenhum extintor resolve, só isolar",
+      "Qualquer líquido disponível, como combustível"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Estofamento e pneus são sólidos comuns (classe A); a água age por resfriamento e o pó ABC também cobre a classe A. Mire a base do fogo e use em varredura.",
+    "isFree": true
+  },
+  {
+    "id": "inc-024",
+    "materia": "prevencao_incendio",
+    "enunciado": "Ao usar um extintor portátil, você deve se posicionar:",
+    "alternativas": [
+      "Contra o vento, de frente para a fumaça",
+      "A favor do vento, com o vento nas costas",
+      "Sempre dentro da fumaça",
+      "De costas para o fogo"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Fica-se a favor do vento (com o vento nas costas) para que o agente alcance o fogo e a fumaça e o calor sejam afastados do operador.",
+    "isFree": false
+  },
+  {
+    "id": "inc-025",
+    "materia": "prevencao_incendio",
+    "enunciado": "Ao combater o fogo com o extintor, o jato deve ser dirigido:",
+    "alternativas": [
+      "Para o topo das chamas",
+      "Para a fumaça acima do fogo",
+      "Para a base do fogo, em movimento de varredura",
+      "Para o céu, para dispersar o calor"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "Mira-se na base das chamas, onde está o combustível, usando movimento de varredura (de um lado para o outro) para abafar ou resfriar a origem do fogo.",
+    "isFree": false
+  },
+  {
+    "id": "inc-026",
+    "materia": "prevencao_incendio",
+    "enunciado": "No manômetro de um extintor de pó pressurizado, o ponteiro deve estar:",
+    "alternativas": [
+      "Na faixa vermelha à esquerda",
+      "Na faixa vermelha à direita",
+      "Em qualquer posição, pois não importa",
+      "Na faixa verde, indicando pressão adequada"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "O ponteiro na faixa verde indica pressão adequada e extintor pronto para uso. Fora da faixa verde, o extintor deve ser recarregado ou substituído.",
+    "isFree": false
+  },
+  {
+    "id": "inc-027",
+    "materia": "prevencao_incendio",
+    "enunciado": "O lacre intacto no extintor serve para indicar que:",
+    "alternativas": [
+      "O extintor é novo de fábrica",
+      "O extintor ainda não foi usado ou violado e está pronto para a emergência",
+      "O extintor está vazio",
+      "O extintor pode ser descartado"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O lacre mostra que o extintor não foi acionado nem violado. Lacre rompido indica uso ou adulteração e exige verificação ou recarga.",
+    "isFree": false
+  },
+  {
+    "id": "inc-028",
+    "materia": "prevencao_incendio",
+    "enunciado": "Em relação à validade e à manutenção do extintor do veículo, o condutor deve:",
+    "alternativas": [
+      "Usar mesmo vencido, pois sempre funciona",
+      "Remover o extintor para ter mais espaço",
+      "Verificar a data de validade e a recarga, mantendo-o dentro do prazo",
+      "Guardar o extintor em casa"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O extintor precisa estar dentro da validade e com a recarga em dia; um extintor vencido pode falhar no momento da emergência.",
+    "isFree": false
+  },
+  {
+    "id": "inc-029",
+    "materia": "prevencao_incendio",
+    "enunciado": "Sobre a instalação do extintor no veículo, é correto afirmar que ele deve:",
+    "alternativas": [
+      "Ficar trancado no fundo do baú, longe do alcance",
+      "Ficar em local de fácil acesso, bem fixado e sinalizado",
+      "Ser mantido solto no assoalho da cabine",
+      "Ficar embaixo da carga pesada"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O extintor deve estar em local acessível, firmemente fixado e sinalizado, para ser alcançado com rapidez em uma emergência.",
+    "isFree": false
+  },
+  {
+    "id": "inc-030",
+    "materia": "prevencao_incendio",
+    "enunciado": "Em um incêndio com carga perigosa, quando NÃO se deve tentar combater o fogo por conta própria?",
+    "alternativas": [
+      "Quando há risco de explosão, gás tóxico ou o fogo já atinge o tanque",
+      "Sempre que houver fumaça",
+      "Apenas quando faltar extintor de água",
+      "Nunca; deve-se sempre combater"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Diante de risco de explosão, liberação de gás tóxico ou fogo atingindo o tanque, o condutor não deve combater: deve isolar a área, afastar-se e acionar os Bombeiros (193).",
+    "isFree": false
+  },
+  {
+    "id": "inc-031",
+    "materia": "prevencao_incendio",
+    "enunciado": "O fenômeno BLEVE, que o condutor deve temer em incêndio com tanque, é:",
+    "alternativas": [
+      "Um tipo de espuma extintora",
+      "A explosão de um recipiente com líquido pressurizado aquecido, com violenta liberação de energia",
+      "Uma classe de rótulo de risco",
+      "Um documento de transporte"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "BLEVE é a explosão de um reservatório de líquido pressurizado superaquecido (como GLP). Por isso, com fogo atingindo o tanque, deve-se afastar e chamar os Bombeiros, nunca permanecer perto.",
+    "isFree": false
+  },
+  {
+    "id": "inc-032",
+    "materia": "prevencao_incendio",
+    "enunciado": "Uma carga da Classe 1 (explosivos) em chamas exige do condutor principalmente:",
+    "alternativas": [
+      "Tentar apagar com água em abundância",
+      "Cobrir o fogo com lona",
+      "Afastar-se imediatamente, isolar a área e acionar os Bombeiros (193)",
+      "Continuar a viagem até o próximo posto"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "Com explosivos (Classe 1) envolvidos no fogo, o risco de detonação é altíssimo; o condutor deve afastar-se, isolar a área e acionar o socorro especializado, sem tentar combater.",
+    "isFree": false
+  },
+  {
+    "id": "inc-033",
+    "materia": "prevencao_incendio",
+    "enunciado": "Em produtos da Classe 4.3 (perigoso quando molhado) ou com a letra X no painel de segurança, é regra ABSOLUTA:",
+    "alternativas": [
+      "Usar água em grande quantidade",
+      "Jamais usar água, pois a reação com a água agrava o incêndio",
+      "Usar apenas espuma mecânica com água",
+      "Molhar o solo ao redor"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "A letra X no número de risco e a Classe 4.3 indicam substâncias que reagem perigosamente com a água. Usar água pode liberar gases inflamáveis ou tóxicos e piorar a situação.",
+    "isFree": false
+  },
+  {
+    "id": "inc-034",
+    "materia": "prevencao_incendio",
+    "enunciado": "Ao se aproximar de um acidente com fumaça e produto perigoso, o condutor deve posicionar-se:",
+    "alternativas": [
+      "Contra o vento, de modo que a fumaça seja levada para longe dele",
+      "Dentro da nuvem de fumaça para ver melhor",
+      "A favor do vento, recebendo a fumaça",
+      "Debaixo do veículo"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Deve-se ficar contra o vento (vento vindo das costas em direção ao acidente), para que a fumaça e os vapores tóxicos sejam afastados de quem observa.",
+    "isFree": false
+  },
+  {
+    "id": "inc-035",
+    "materia": "prevencao_incendio",
+    "enunciado": "Qual é o número de telefone do Corpo de Bombeiros para acionar em caso de incêndio?",
+    "alternativas": [
+      "192",
+      "190",
+      "193",
+      "191"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O Corpo de Bombeiros atende pelo 193. O 192 é o SAMU, o 190 a Polícia Militar e o 191 a Polícia Rodoviária Federal.",
+    "isFree": false
+  },
+  {
+    "id": "inc-036",
+    "materia": "prevencao_incendio",
+    "enunciado": "Ao acionar os Bombeiros para um incêndio com produto perigoso, é importante informar:",
+    "alternativas": [
+      "Apenas o nome do motorista",
+      "Somente a cor do caminhão",
+      "A marca dos pneus",
+      "O local, o tipo de produto (número ONU/risco) e a situação do incêndio"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "Informar local exato, o produto envolvido (número ONU e de risco do painel) e a situação ajuda os Bombeiros a se prepararem com o agente e os cuidados corretos.",
+    "isFree": false
+  },
+  {
+    "id": "inc-037",
+    "materia": "prevencao_incendio",
+    "enunciado": "Durante o abandono de um local com fumaça densa, a melhor conduta para proteger as vias aéreas é:",
+    "alternativas": [
+      "Correr em pé respirando fundo",
+      "Abaixar-se, pois perto do chão o ar é mais respirável, e proteger nariz e boca",
+      "Ficar parado esperando a fumaça passar",
+      "Respirar a fumaça para se acostumar"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "A fumaça quente e tóxica sobe; por isso abaixa-se para buscar o ar mais limpo perto do chão e protege-se o nariz e a boca com pano, de preferência úmido.",
+    "isFree": false
+  },
+  {
+    "id": "inc-038",
+    "materia": "prevencao_incendio",
+    "enunciado": "Após garantir a própria segurança em um acidente com princípio de incêndio na via, o condutor deve:",
+    "alternativas": [
+      "Deixar o veículo sem qualquer sinalização",
+      "Sinalizar a via para alertar outros motoristas e evitar novos acidentes",
+      "Bloquear a pista totalmente com o corpo",
+      "Esconder o triângulo de sinalização"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "A sinalização da via (triângulo, pisca-alerta) alerta os demais condutores, afasta o tráfego do perigo e evita que o acidente aumente.",
+    "isFree": false
+  },
+  {
+    "id": "inc-039",
+    "materia": "prevencao_incendio",
+    "enunciado": "A preservação da vida em uma emergência com fogo significa que a prioridade é:",
+    "alternativas": [
+      "Salvar a carga a qualquer custo",
+      "Registrar vídeos do incêndio",
+      "Proteger as pessoas e a própria vida antes de tentar salvar bens materiais",
+      "Permanecer no veículo para vigiar a carga"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A vida vem sempre em primeiro lugar: afastar pessoas do perigo e preservar a própria integridade tem prioridade sobre a carga e o veículo.",
+    "isFree": false
+  },
+  {
+    "id": "inc-040",
+    "materia": "prevencao_incendio",
+    "enunciado": "Um princípio de incêndio é mais fácil de controlar quando o condutor:",
+    "alternativas": [
+      "Age rápido, ainda no início, com o extintor adequado e dentro da validade",
+      "Espera o fogo crescer para ver a classe",
+      "Usa sempre água em qualquer tipo de fogo",
+      "Deixa o extintor guardado para não gastar"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Quanto mais cedo o combate, menor o fogo. Agir no princípio com o extintor adequado, carregado e válido aumenta muito a chance de controlar o incêndio com segurança.",
+    "isFree": false
+  }
+]

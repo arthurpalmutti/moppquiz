@@ -15,7 +15,7 @@ import type { Materia } from '@/types';
 const COR_MACETE = '#FEF9C3';
 
 // Gating de matéria do Guia: apenas Direção Defensiva é totalmente liberada;
-// as outras quatro matérias exigem Pro para treinar questões. (Mesmo critério
+// as outras três matérias exigem Pro para treinar questões. (Mesmo critério
 // das notas de migração v1->v2: só direcao_defensiva é aberta por matéria.)
 function materiaBloqueada(materia: Materia | undefined): boolean {
   if (!materia) {

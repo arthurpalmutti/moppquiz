@@ -13,7 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { QuestaoVisualCard } from '@/components/QuestaoVisualCard';
 import { usePaywall } from '@/components/PaywallProvider';
-import { loadQuestoes } from '@/lib/quiz';
+import { aprovadoNoSimulado, loadQuestoes } from '@/lib/quiz';
 import { getHistorico } from '@/lib/storage';
 import type { Materia, Questao, ResultadoSimulado } from '@/types';
 
@@ -24,13 +24,13 @@ const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const ROTULO_MATERIA: Record<Materia, string> = {
   legislacao: 'Legislação',
   direcao_defensiva: 'Direção Defensiva',
-  primeiros_socorros: 'Primeiros Socorros',
-  meio_ambiente: 'Meio Ambiente',
   produtos_perigosos: 'Produtos Perigosos',
+  prevencao_incendio: 'Prevenção e Incêndios',
 };
 
-// Nota de corte do MOPP: 70% para aprovação.
-const PERCENTUAL_APROVACAO = 70;
+// Critério de aprovação (20 de 30 ~67%) vem do helper puro aprovadoNoSimulado.
+const DICA_APROVACAO =
+  'Aprovação oficial: 20 de 30 acertos (67%). Busque 70%+ para ir tranquilo.';
 
 export default function ResultadoScreen() {
   const { id, amostraMateria } = useLocalSearchParams<{
@@ -105,7 +105,7 @@ export default function ResultadoScreen() {
     resultado.total > 0
       ? Math.round((resultado.acertos / resultado.total) * 100)
       : 0;
-  const aprovado = percentual >= PERCENTUAL_APROVACAO;
+  const aprovado = aprovadoNoSimulado(resultado.acertos, resultado.total);
   const qtdErros = errosSessao.length;
 
   // Amostra grátis de matéria: a sessão foi uma degustação de 3 de 12 questões
@@ -129,7 +129,7 @@ export default function ResultadoScreen() {
         contentContainerClassName="gap-5 px-5 py-6"
         contentContainerStyle={{ paddingTop: 16, paddingBottom: 24 }}
       >
-        {/* Placar + badge da nota de corte (70%). */}
+        {/* Placar + badge do critério oficial (20 de 30 ~67%). */}
         <View
           className={`items-center gap-2 rounded-2xl p-6 ${
             aprovado ? 'bg-success' : 'bg-danger'
@@ -142,7 +142,14 @@ export default function ResultadoScreen() {
           <Text className="mt-1 text-center text-base font-semibold text-white">
             {aprovado
               ? 'Aprovado neste simulado!'
-              : 'Faltou pouco! Na prova do MOPP você precisa de 70%'}
+              : 'Faltou pouco! A prova do MOPP aprova com 20 de 30 acertos (67%).'}
+          </Text>
+        </View>
+
+        {/* Dica do critério oficial de aprovação. */}
+        <View className="rounded-2xl border border-surface-border bg-surface-muted px-4 py-3">
+          <Text className="text-sm leading-5 text-ink-muted">
+            {DICA_APROVACAO}
           </Text>
         </View>
 
@@ -172,7 +179,7 @@ export default function ResultadoScreen() {
           <View className="gap-3 rounded-2xl border-2 border-brand-light bg-surface-muted p-5">
             <Text className="text-base leading-6 text-ink">
               {aprovado
-                ? 'Ótimo começo! Agora teste no banco completo com todas as 5 matérias e placas ONU para garantir sua aprovação.'
+                ? 'Ótimo começo! Agora teste no banco completo com todas as 4 matérias e placas ONU para garantir sua aprovação.'
                 : `Você errou ${qtdErros} ${
                     qtdErros === 1 ? 'questão' : 'questões'
                   }. Libere o modo Revisar Erros, todas as questões comentadas e as placas ONU para passar de primeira.`}
