@@ -1,9 +1,16 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useEffect, useState } from 'react';
-import { Animated, Pressable, Text, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, Animated, Pressable, Text, View } from 'react-native';
 
 import { PainelSeguranca } from '@/components/placas/PainelSeguranca';
 import { RotuloRisco } from '@/components/placas/RotuloRisco';
+import {
+  DESAFIO_SINAIS_PADRAO,
+  DesafioShareCard,
+  type DesafioPlaca,
+  type ShareCardRef,
+} from '@/components/share/DesafioShareCard';
+import { useCompartilharImagem } from '@/lib/share';
 import { isPlacaMemorizada, togglePlacaMemorizada } from '@/lib/storage';
 import type { Placa } from '@/types';
 
@@ -53,6 +60,22 @@ export function Flashcard({
   const [virada, setVirada] = useState(false);
   const [memorizada, setMemorizada] = useState(false);
   const [opacidade] = useState(() => new Animated.Value(1));
+
+  // Compartilhamento do desafio (WhatsApp) a partir desta placa. O alvo de
+  // captura fica fora da tela; só é montado em cartões desbloqueados.
+  const desafioRef = useRef<ShareCardRef>(null);
+  const { compartilhando, compartilhar } = useCompartilharImagem();
+
+  // Descritor da placa para o card de desafio: classe para 'rotulo',
+  // numeroRisco+numeroOnu para 'painel'. Nunca inclui nome/significado.
+  const desafioPlaca: DesafioPlaca =
+    placa.tipo === 'rotulo'
+      ? { tipo: 'rotulo', classe: placa.classe }
+      : {
+          tipo: 'painel',
+          numeroRisco: placa.numeroRisco,
+          numeroOnu: placa.numeroOnu,
+        };
 
   // Fade suave sempre que a face trocar (frente <-> verso), sem desmontar o layout.
   useEffect(() => {
@@ -219,6 +242,29 @@ export function Flashcard({
                 {memorizada ? 'Você domina ✓' : 'Já domino esse ✓'}
               </Text>
             </Pressable>
+
+            {/* Desafiar no WhatsApp: discreto, no verso. Compartilha só a placa
+                (sem nome/significado) com a frase genérica da aba Sinais. */}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Desafiar no WhatsApp"
+              disabled={compartilhando}
+              onPress={() =>
+                compartilhar(desafioRef, {
+                  dialogTitle: 'Desafiar no WhatsApp',
+                })
+              }
+              className="mt-1 min-h-[44px] flex-row items-center justify-center gap-2 rounded-xl border border-cardBorder bg-card px-4 py-2 active:opacity-90 dark:border-cardBorder-dark dark:bg-card-dark"
+            >
+              {compartilhando ? (
+                <ActivityIndicator size="small" color="#EA580C" />
+              ) : (
+                <Ionicons name="logo-whatsapp" color="#16A34A" size={18} />
+              )}
+              <Text className="text-sm font-bold text-ink dark:text-ink-darkmode">
+                {compartilhando ? 'Gerando imagem…' : 'Desafiar no WhatsApp'}
+              </Text>
+            </Pressable>
           </View>
         ) : (
           <View className="flex-1 items-center justify-center gap-3 px-4 py-6">
@@ -240,6 +286,20 @@ export function Flashcard({
           </View>
         )}
       </Animated.View>
+
+      {/* Alvo de captura fora da tela, só em cartões desbloqueados. */}
+      {!bloqueada ? (
+        <View
+          style={{ position: 'absolute', left: -9999, top: 0 }}
+          pointerEvents="none"
+        >
+          <DesafioShareCard
+            ref={desafioRef}
+            placa={desafioPlaca}
+            desafio={DESAFIO_SINAIS_PADRAO}
+          />
+        </View>
+      ) : null}
     </Pressable>
   );
 }

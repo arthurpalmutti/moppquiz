@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -12,10 +12,18 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { QuestaoVisualCard } from '@/components/QuestaoVisualCard';
+import type { ShareCardRef } from '@/components/share/DesafioShareCard';
+import { StatusAprovadoCard } from '@/components/share/StatusAprovadoCard';
 import { usePaywall } from '@/components/PaywallProvider';
 import { aprovadoNoSimulado, loadQuestoes } from '@/lib/quiz';
+import { useCompartilharImagem } from '@/lib/share';
 import { getHistorico } from '@/lib/storage';
-import type { Materia, Questao, ResultadoSimulado } from '@/types';
+import type {
+  Materia,
+  ModoSimulado,
+  Questao,
+  ResultadoSimulado,
+} from '@/types';
 
 // Letras indicadoras das alternativas.
 const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -32,6 +40,21 @@ const ROTULO_MATERIA: Record<Materia, string> = {
 const DICA_APROVACAO =
   'Aprovação oficial: 20 de 30 acertos (67%). Busque 70%+ para ir tranquilo.';
 
+// Rótulo do modo para o card "Postar no Status". Em 'materia' o nome do módulo
+// é usado (via ROTULO_MATERIA); nos demais, um nome fixo do modo.
+const ROTULO_MODO: Record<Exclude<ModoSimulado, 'materia'>, string> = {
+  rapido: 'Simulado Rápido',
+  completo: 'Prova Completa',
+  revisao_erros: 'Revisão de Erros',
+};
+
+function rotuloDoModo(modo: ModoSimulado, materia?: Materia): string {
+  if (modo === 'materia' && materia) {
+    return ROTULO_MATERIA[materia];
+  }
+  return ROTULO_MODO[modo as Exclude<ModoSimulado, 'materia'>] ?? 'Simulado MOPP';
+}
+
 export default function ResultadoScreen() {
   const { id, amostraMateria } = useLocalSearchParams<{
     id: string;
@@ -42,6 +65,10 @@ export default function ResultadoScreen() {
   const [resultado, setResultado] = useState<ResultadoSimulado | null>(null);
   // Lista de questões erradas começa recolhida para não empurrar as ações.
   const [listaAberta, setListaAberta] = useState(false);
+
+  // Compartilhamento do card de aprovação (Status). Alvo de captura fora da tela.
+  const statusRef = useRef<ShareCardRef>(null);
+  const { compartilhando, compartilhar } = useCompartilharImagem();
 
   // Mapa de questões por id para montar a revisão com enunciado e explicação.
   const questoesPorId = useMemo(() => {
@@ -139,10 +166,18 @@ export default function ResultadoScreen() {
           <Text className="text-base text-white">
             {resultado.acertos} de {resultado.total} acertos
           </Text>
-          <Text className="mt-1 text-center text-base font-semibold text-white">
+          {/* Badge da seção 5.3: verde (aprovado) x âmbar/vermelho (reprovado). */}
+          <View className="mt-2 rounded-full bg-white/20 px-4 py-1">
+            <Text className="text-sm font-bold uppercase tracking-wide text-white">
+              {aprovado ? 'No nível de aprovação!' : 'Abaixo do mínimo da prova'}
+            </Text>
+          </View>
+          <Text className="mt-1 text-center text-base leading-6 text-white">
             {aprovado
-              ? 'Aprovado neste simulado!'
-              : 'Faltou pouco! A prova do MOPP aprova com 20 de 30 acertos (67%).'}
+              ? 'Bom resultado! Continue treinando os 4 módulos e a sinalização ONU para ir seguro no dia da prova.'
+              : `Cuidado: a prova do DETRAN enche disso aqui de pegadinha. Você errou ${qtdErros} ${
+                  qtdErros === 1 ? 'questão' : 'questões'
+                } — revise seus erros para não reprovar.`}
           </Text>
         </View>
 
@@ -152,6 +187,24 @@ export default function ResultadoScreen() {
             {DICA_APROVACAO}
           </Text>
         </View>
+
+        {/* Postar no Status: só quando aprovado. Compartilha o StatusAprovadoCard. */}
+        {aprovado ? (
+          <PrimaryButton
+            rotulo={compartilhando ? 'Gerando imagem…' : 'Postar no Status'}
+            icone={
+              compartilhando ? (
+                <ActivityIndicator size="small" color="#FFFFFF" />
+              ) : (
+                <Ionicons name="share-social" color="#FFFFFF" size={22} />
+              )
+            }
+            desabilitado={compartilhando}
+            onPress={() =>
+              compartilhar(statusRef, { dialogTitle: 'Postar no Status' })
+            }
+          />
+        ) : null}
 
         {/* Cartão contextual da amostra grátis de matéria: tem prioridade sobre
             o cartão genérico (não empilha dois cartões de conversão). */}
@@ -293,6 +346,22 @@ export default function ResultadoScreen() {
           />
         </View>
       </ScrollView>
+
+      {/* Alvo de captura fora da tela (não visível), só quando aprovado. */}
+      {aprovado ? (
+        <View
+          style={{ position: 'absolute', left: -9999, top: 0 }}
+          pointerEvents="none"
+        >
+          <StatusAprovadoCard
+            ref={statusRef}
+            acertos={resultado.acertos}
+            total={resultado.total}
+            percentual={percentual}
+            modo={rotuloDoModo(resultado.modo, resultado.materia)}
+          />
+        </View>
+      ) : null}
     </SafeAreaView>
   );
 }

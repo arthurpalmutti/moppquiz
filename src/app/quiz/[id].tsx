@@ -1,13 +1,25 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { QuestaoVisualCard } from '@/components/QuestaoVisualCard';
 import { QuestionCard } from '@/components/QuestionCard';
+import {
+  DesafioShareCard,
+  type DesafioPlaca,
+  type ShareCardRef,
+} from '@/components/share/DesafioShareCard';
 import { usePaywall } from '@/components/PaywallProvider';
+import { useCompartilharImagem } from '@/lib/share';
 import { loadQuestoes, materiaTemAmostra, selecionarQuestoes } from '@/lib/quiz';
 import {
   getErros,
@@ -90,6 +102,11 @@ export default function QuizScreen() {
       ativo = false;
     };
   }, [modo, materia, somenteGratis, amostraMateria]);
+
+  // Compartilhamento do desafio visual (WhatsApp). O alvo de captura fica fora
+  // da tela; o botão só aparece em questões com placa (questao.visual).
+  const desafioRef = useRef<ShareCardRef>(null);
+  const { compartilhando, compartilhar } = useCompartilharImagem();
 
   const questao = questoes[indice];
   const total = questoes.length;
@@ -278,12 +295,52 @@ export default function QuizScreen() {
 
         {questao.visual ? <QuestaoVisualCard visual={questao.visual} /> : null}
 
+        {/* Desafiar no WhatsApp: discreto, só em questões visuais. Compartilha
+            a placa + o enunciado SEM revelar a resposta. */}
+        {questao.visual ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Desafiar no WhatsApp"
+            disabled={compartilhando}
+            onPress={() =>
+              compartilhar(desafioRef, {
+                dialogTitle: 'Desafiar no WhatsApp',
+              })
+            }
+            className="min-h-[44px] flex-row items-center justify-center gap-2 rounded-xl border border-cardBorder bg-card px-4 py-2 active:opacity-90 dark:border-cardBorder-dark dark:bg-card-dark"
+          >
+            {compartilhando ? (
+              <ActivityIndicator size="small" color="#EA580C" />
+            ) : (
+              <Ionicons name="logo-whatsapp" color="#16A34A" size={18} />
+            )}
+            <Text className="text-sm font-bold text-ink dark:text-ink-darkmode">
+              {compartilhando ? 'Gerando imagem…' : 'Desafiar no WhatsApp'}
+            </Text>
+          </Pressable>
+        ) : null}
+
         <QuestionCard
           questao={questao}
           escolhaIndex={escolhaIndex}
           onEscolher={escolher}
         />
       </ScrollView>
+
+      {/* Alvo de captura fora da tela (não visível ao usuário), em alta
+          fidelidade. Montado só quando há placa na questão. */}
+      {questao.visual ? (
+        <View
+          style={{ position: 'absolute', left: -9999, top: 0 }}
+          pointerEvents="none"
+        >
+          <DesafioShareCard
+            ref={desafioRef}
+            placa={questao.visual as DesafioPlaca}
+            desafio={questao.enunciado}
+          />
+        </View>
+      ) : null}
 
       <View className="border-t border-cardBorder bg-card px-5 py-4 dark:border-cardBorder-dark dark:bg-card-dark">
         <PrimaryButton
