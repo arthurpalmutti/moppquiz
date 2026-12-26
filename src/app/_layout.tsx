@@ -39,6 +39,21 @@ export default function RootLayout() {
               headerLargeTitle: false,
             }}
           />
+          <Stack.Screen
+            name="guia/[slug]"
+            options={{
+              headerShown: true,
+              // O título é definido dinamicamente pela própria tela (titulo do
+              // módulo) via Stack.Screen options lá dentro.
+              title: 'Guia',
+              headerBackTitle: 'Voltar',
+              headerBackButtonDisplayMode: 'minimal',
+              headerTransparent: false,
+              headerStyle: { backgroundColor: '#ffffff' },
+              headerShadowVisible: true,
+              headerLargeTitle: false,
+            }}
+          />
         </Stack>
       </PaywallProvider>
     </SafeAreaProvider>
