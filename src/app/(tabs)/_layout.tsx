@@ -25,7 +25,7 @@ export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        headerShown: true,
+        headerShown: false,
         tabBarActiveTintColor: COR_ATIVA,
         tabBarInactiveTintColor: COR_INATIVA,
         tabBarLabelStyle: { fontSize: 14, fontWeight: '600' },

@@ -145,7 +145,7 @@ export default function QuizScreen() {
     <SafeAreaView edges={['bottom']} className="flex-1 bg-surface">
       <ScrollView
         contentContainerClassName="gap-5 px-5 py-6"
-        contentContainerStyle={{ paddingBottom: 24 }}
+        contentContainerStyle={{ paddingTop: 16, paddingBottom: 24 }}
       >
         <Text className="text-sm font-semibold text-ink-muted">
           Questão {indice + 1} de {total}

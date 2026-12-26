@@ -20,6 +20,10 @@ export default function RootLayout() {
               title: 'Simulado',
               headerBackTitle: 'Voltar',
               headerBackButtonDisplayMode: 'minimal',
+              headerTransparent: false,
+              headerStyle: { backgroundColor: '#ffffff' },
+              headerShadowVisible: true,
+              headerLargeTitle: false,
             }}
           />
           <Stack.Screen
@@ -29,6 +33,10 @@ export default function RootLayout() {
               title: 'Resultado',
               headerBackTitle: 'Voltar',
               headerBackButtonDisplayMode: 'minimal',
+              headerTransparent: false,
+              headerStyle: { backgroundColor: '#ffffff' },
+              headerShadowVisible: true,
+              headerLargeTitle: false,
             }}
           />
         </Stack>
