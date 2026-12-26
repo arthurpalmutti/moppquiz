@@ -1,0 +1,170 @@
+[
+  {
+    "id": "leg-001",
+    "materia": "legislacao",
+    "enunciado": "Qual curso o condutor precisa ter concluído para transportar produtos perigosos?",
+    "alternativas": [
+      "Curso MOPP (Movimentação e Operação de Produtos Perigosos)",
+      "Curso de transporte coletivo de passageiros",
+      "Curso de mecânica de veículos pesados",
+      "Curso de primeiros socorros avançado"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O condutor deve ser aprovado no curso específico MOPP, exigido pela legislação para o transporte de produtos perigosos.",
+    "isFree": true
+  },
+  {
+    "id": "leg-002",
+    "materia": "legislacao",
+    "enunciado": "Qual documento acompanha a carga e descreve os procedimentos em caso de acidente?",
+    "alternativas": [
+      "A nota fiscal da transportadora",
+      "A ficha de emergência",
+      "O certificado de registro do veículo",
+      "O comprovante de pagamento do frete"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "A ficha de emergência traz os riscos do produto e as medidas a adotar em acidente, e deve acompanhar o transporte.",
+    "isFree": true
+  },
+  {
+    "id": "leg-003",
+    "materia": "legislacao",
+    "enunciado": "Qual órgão regulamenta o transporte rodoviário de produtos perigosos no Brasil?",
+    "alternativas": [
+      "O DETRAN estadual",
+      "A Polícia Rodoviária Federal",
+      "A ANTT (Agência Nacional de Transportes Terrestres)",
+      "O Corpo de Bombeiros"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A ANTT (Agência Nacional de Transportes Terrestres) é o órgão federal que regulamenta o transporte rodoviário de produtos perigosos. A norma de referência é a Resolução ANTT nº 5.998/2022, que define classificação, documentação, sinalização e deveres do transportador. O DETRAN e a Polícia Rodoviária Federal fiscalizam o trânsito, mas não editam as regras do transporte de produtos perigosos.",
+    "isFree": true
+  },
+  {
+    "id": "leg-004",
+    "materia": "legislacao",
+    "enunciado": "Qual a validade do curso MOPP para que o condutor continue habilitado a transportar produtos perigosos?",
+    "alternativas": [
+      "Dez anos",
+      "Sem prazo de validade",
+      "Dois anos",
+      "Cinco anos"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "O curso MOPP tem validade de cinco anos; após esse período o condutor precisa fazer o curso de atualização.",
+    "isFree": false
+  },
+  {
+    "id": "leg-005",
+    "materia": "legislacao",
+    "enunciado": "Além da CNH, qual categoria mínima o condutor de produtos perigosos deve possuir?",
+    "alternativas": [
+      "Categoria compatível com o veículo e o curso MOPP válido",
+      "Apenas a categoria A",
+      "Somente autorização verbal da empresa",
+      "Categoria B para qualquer caminhão"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O condutor precisa da CNH na categoria compatível com o veículo (C, D ou E) e do curso MOPP dentro da validade.",
+    "isFree": false
+  },
+  {
+    "id": "leg-006",
+    "materia": "legislacao",
+    "enunciado": "O que o envelope para o transporte deve conter?",
+    "alternativas": [
+      "Somente a carteira de habilitação do motorista",
+      "A ficha de emergência e as instruções em caso de acidente",
+      "O manual do fabricante do caminhão",
+      "A lista de preços dos produtos"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O envelope para transporte reúne a ficha de emergência e as orientações de atendimento a emergências com o produto.",
+    "isFree": false
+  },
+  {
+    "id": "leg-007",
+    "materia": "legislacao",
+    "enunciado": "Quem é o responsável por fornecer a ficha de emergência do produto transportado?",
+    "alternativas": [
+      "O motorista, de memória",
+      "O posto de combustível mais próximo",
+      "O expedidor ou fabricante do produto",
+      "O agente de trânsito na fiscalização"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O expedidor/fabricante fornece a ficha de emergência com os dados técnicos e de segurança do produto.",
+    "isFree": false
+  },
+  {
+    "id": "leg-008",
+    "materia": "legislacao",
+    "enunciado": "Em uma fiscalização de transporte de produto perigoso, o que pode ser exigido do condutor?",
+    "alternativas": [
+      "Apenas a chave do veículo",
+      "Somente o comprovante de residência",
+      "Nenhum documento específico",
+      "CNH, certificado MOPP, ficha de emergência e documentos da carga"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A fiscalização pode exigir CNH compatível, certificado MOPP válido, ficha de emergência e a documentação da carga.",
+    "isFree": false
+  },
+  {
+    "id": "leg-009",
+    "materia": "legislacao",
+    "enunciado": "É permitido transportar pessoas estranhas à operação junto com a carga de produto perigoso?",
+    "alternativas": [
+      "Não, é proibido transportar pessoas estranhas à operação",
+      "Sim, desde que paguem passagem",
+      "Sim, até cinco pessoas",
+      "Sim, se forem familiares do motorista"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "A legislação proíbe o transporte de pessoas estranhas à operação de carga de produtos perigosos.",
+    "isFree": false
+  },
+  {
+    "id": "leg-010",
+    "materia": "legislacao",
+    "enunciado": "O estacionamento de veículo com produto perigoso em via pública deve ser feito como?",
+    "alternativas": [
+      "Em qualquer local, sem restrição",
+      "Preferencialmente em área isolada e sinalizada, longe de aglomerações",
+      "Sempre em frente a escolas e hospitais",
+      "Apenas em garagens residenciais"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O estacionamento deve ocorrer em local afastado de pessoas e sinalizado, reduzindo o risco em caso de vazamento.",
+    "isFree": false
+  },
+  {
+    "id": "leg-011",
+    "materia": "legislacao",
+    "enunciado": "Qual símbolo deve estar afixado no veículo para indicar o transporte de produto perigoso?",
+    "alternativas": [
+      "Apenas o logotipo da transportadora",
+      "Somente a placa do veículo",
+      "O rótulo de risco e o painel de segurança correspondentes",
+      "Um adesivo com o nome do motorista"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O veículo deve exibir o rótulo de risco e o painel de segurança (número de risco e número ONU) do produto transportado.",
+    "isFree": false
+  },
+  {
+    "id": "leg-012",
+    "materia": "legislacao",
+    "enunciado": "O que o condutor deve fazer antes de iniciar a viagem com produto perigoso?",
+    "alternativas": [
+      "Apenas abastecer o veículo",
+      "Ignorar a inspeção se o prazo estiver apertado",
+      "Transportar sem conferir a documentação",
+      "Verificar a documentação, a sinalização e as condições do veículo e da carga"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "Antes de viajar o condutor deve conferir documentos, sinalização, equipamentos e as condições do veículo e da carga.",
+    "isFree": false
+  }
+]

@@ -11,6 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '@/components/PrimaryButton';
+import { QuestaoVisualCard } from '@/components/QuestaoVisualCard';
 import { usePaywall } from '@/components/PaywallProvider';
 import { loadQuestoes } from '@/lib/quiz';
 import { getHistorico } from '@/lib/storage';
@@ -18,9 +19,6 @@ import type { Materia, Questao, ResultadoSimulado } from '@/types';
 
 // Letras indicadoras das alternativas.
 const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
-
-// Total de questões por matéria (fixo pela especificação: 12 por matéria).
-const TOTAL_POR_MATERIA = 12;
 
 // Rótulos em pt-BR por matéria, para o cartão contextual da amostra.
 const ROTULO_MATERIA: Record<Materia, string> = {
@@ -118,6 +116,13 @@ export default function ResultadoScreen() {
       ? (amostraMateria as Materia)
       : null;
 
+  // Total real de questões da matéria no banco, derivado dinamicamente para que
+  // a cópia "(3 de N)" acompanhe a expansão do banco sem edição manual. A
+  // amostra grátis é sempre de 3 questões (tamanho fixo); só o total é dinâmico.
+  const totalDaMateria = materiaAmostra
+    ? loadQuestoes().filter((q) => q.materia === materiaAmostra).length
+    : 0;
+
   return (
     <SafeAreaView edges={['bottom']} className="flex-1 bg-surface">
       <ScrollView
@@ -147,7 +152,7 @@ export default function ResultadoScreen() {
           <View className="gap-3 rounded-2xl border-2 border-brand-light bg-surface-muted p-5">
             <Text className="text-base leading-6 text-ink">
               Você completou a amostra grátis de {ROTULO_MATERIA[materiaAmostra]}{' '}
-              (3 de {TOTAL_POR_MATERIA}). Libere as outras questões comentadas
+              (3 de {totalDaMateria}). Libere as outras questões comentadas
               para dominar esse tema.
             </Text>
             <PrimaryButton
@@ -231,6 +236,10 @@ export default function ResultadoScreen() {
                       key={resposta.questaoId}
                       className="gap-3 rounded-2xl border-2 border-surface-border bg-surface p-4"
                     >
+                      {questao.visual ? (
+                        <QuestaoVisualCard visual={questao.visual} compacto />
+                      ) : null}
+
                       <View className="flex-row items-start gap-2">
                         <Text className="text-sm font-bold text-ink-muted">
                           {idx + 1}.

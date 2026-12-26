@@ -1,0 +1,170 @@
+[
+  {
+    "id": "pro-001",
+    "materia": "produtos_perigosos",
+    "enunciado": "O painel de segurança laranja afixado no veículo indica:",
+    "alternativas": [
+      "O preço da carga transportada",
+      "O número de risco e o número ONU do produto",
+      "A velocidade máxima do veículo",
+      "O nome do motorista responsável"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O painel laranja traz em cima o número de risco e embaixo o número ONU, identificando o produto e o perigo associado.",
+    "isFree": true
+  },
+  {
+    "id": "pro-002",
+    "materia": "produtos_perigosos",
+    "enunciado": "A classe 3 de produtos perigosos corresponde a:",
+    "alternativas": [
+      "Explosivos",
+      "Gases",
+      "Líquidos inflamáveis",
+      "Materiais radioativos"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A classe 3 reúne os líquidos inflamáveis, como gasolina, etanol e solventes.",
+    "isFree": false
+  },
+  {
+    "id": "pro-003",
+    "materia": "produtos_perigosos",
+    "enunciado": "Quantas são as classes de risco de produtos perigosos da classificação da ONU?",
+    "alternativas": [
+      "Três classes",
+      "Cinco classes",
+      "Doze classes",
+      "Nove classes"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "São nove classes de risco (de explosivos a substâncias diversas), cada uma com seu rótulo característico.",
+    "isFree": false
+  },
+  {
+    "id": "pro-004",
+    "materia": "produtos_perigosos",
+    "enunciado": "O número ONU de um produto serve para:",
+    "alternativas": [
+      "Identificar de forma única a substância transportada",
+      "Indicar o preço de venda do produto",
+      "Informar o ano de fabricação do veículo",
+      "Mostrar a placa do caminhão"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O número ONU é um código de quatro dígitos que identifica de forma única a substância (ou grupo de substâncias) transportada, segundo a classificação da ONU adotada pela Resolução ANTT nº 5.998/2022. No painel de segurança laranja ele aparece embaixo, e o número de risco em cima. É esse número que a equipe de emergência consulta na ficha de emergência e em bases de dados para adotar a resposta correta em um acidente.",
+    "isFree": true
+  },
+  {
+    "id": "pro-005",
+    "materia": "produtos_perigosos",
+    "enunciado": "A classe 2 de produtos perigosos corresponde a:",
+    "alternativas": [
+      "Substâncias corrosivas",
+      "Gases",
+      "Materiais radioativos",
+      "Peróxidos orgânicos"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "A classe 2 reúne os gases, que se subdividem em inflamáveis (2.1), não inflamáveis (2.2) e tóxicos (2.3).",
+    "isFree": false
+  },
+  {
+    "id": "pro-006",
+    "materia": "produtos_perigosos",
+    "enunciado": "Quando o número de risco no painel vem precedido da letra X (ex.: X88), isso indica que o produto:",
+    "alternativas": [
+      "Pode ser lavado com água sem problemas",
+      "É inofensivo ao contato com água",
+      "Reage perigosamente com a água",
+      "Deve sempre ser diluído em água"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A letra X antes do número de risco significa que a substância reage perigosamente com a água; não se deve usar água.",
+    "isFree": false
+  },
+  {
+    "id": "pro-007",
+    "materia": "produtos_perigosos",
+    "enunciado": "A duplicação de um algarismo no número de risco (ex.: 33, 88) indica:",
+    "alternativas": [
+      "Que o produto é barato",
+      "Que a carga está vazia",
+      "Que o veículo é novo",
+      "Intensificação do risco representado por aquele algarismo"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "No número de risco, a repetição de um algarismo intensifica o perigo correspondente (por exemplo, 33 indica líquido muito inflamável).",
+    "isFree": false
+  },
+  {
+    "id": "pro-008",
+    "materia": "produtos_perigosos",
+    "enunciado": "A classe 8 de produtos perigosos corresponde a:",
+    "alternativas": [
+      "Substâncias corrosivas",
+      "Explosivos",
+      "Gases inflamáveis",
+      "Substâncias infectantes"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "A classe 8 reúne as substâncias corrosivas, como ácidos e bases fortes, que atacam tecidos e materiais.",
+    "isFree": false
+  },
+  {
+    "id": "pro-009",
+    "materia": "produtos_perigosos",
+    "enunciado": "Os equipamentos de proteção individual (EPI) no transporte de produtos perigosos servem para:",
+    "alternativas": [
+      "Deixar o motorista mais elegante",
+      "Proteger o condutor em caso de contato ou emergência com o produto",
+      "Substituir a ficha de emergência",
+      "Aumentar a velocidade do veículo"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Os EPI (luvas, óculos, máscara etc.) protegem o condutor ao lidar com o produto ou atender uma emergência.",
+    "isFree": false
+  },
+  {
+    "id": "pro-010",
+    "materia": "produtos_perigosos",
+    "enunciado": "A classe 7 de produtos perigosos corresponde a:",
+    "alternativas": [
+      "Líquidos inflamáveis",
+      "Substâncias corrosivas",
+      "Materiais radioativos",
+      "Sólidos inflamáveis"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A classe 7 reúne os materiais radioativos, cujo transporte exige cuidados e sinalização específicos.",
+    "isFree": false
+  },
+  {
+    "id": "pro-011",
+    "materia": "produtos_perigosos",
+    "enunciado": "A segregação (não transportar juntos produtos incompatíveis) é importante porque:",
+    "alternativas": [
+      "Deixa a carga mais organizada esteticamente",
+      "Reduz o peso total transportado",
+      "Facilita a cobrança do frete",
+      "Produtos incompatíveis podem reagir e causar acidente grave"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "Produtos incompatíveis podem reagir entre si (fogo, gases tóxicos, explosão); por isso devem ser segregados no transporte.",
+    "isFree": false
+  },
+  {
+    "id": "pro-012",
+    "materia": "produtos_perigosos",
+    "enunciado": "O rótulo de risco afixado na carga tem o formato de:",
+    "alternativas": [
+      "Um losango (quadrado apoiado no vértice) com símbolo e número da classe",
+      "Um círculo verde liso",
+      "Um triângulo azul sem símbolos",
+      "Uma faixa preta horizontal"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O rótulo de risco é um losango com o símbolo do perigo, a cor da classe e o número da classe no vértice inferior.",
+    "isFree": false
+  }
+]

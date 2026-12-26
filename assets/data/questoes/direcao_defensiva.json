@@ -1,0 +1,170 @@
+[
+  {
+    "id": "dir-001",
+    "materia": "direcao_defensiva",
+    "enunciado": "Em que consiste a direção defensiva?",
+    "alternativas": [
+      "Dirigir sempre acima do limite para ganhar tempo",
+      "Prever riscos e agir com antecedência para evitar acidentes",
+      "Usar a buzina com frequência em qualquer situação",
+      "Confiar que os outros condutores nunca errarão"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Direção defensiva é dirigir prevendo riscos e agindo antes que o acidente aconteça, sem depender do acerto dos outros.",
+    "isFree": true
+  },
+  {
+    "id": "dir-002",
+    "materia": "direcao_defensiva",
+    "enunciado": "Com a pista molhada, qual é a conduta mais segura?",
+    "alternativas": [
+      "Acelerar para atravessar poças rapidamente",
+      "Desligar os faróis para economizar energia",
+      "Reduzir a velocidade e aumentar a distância de seguimento",
+      "Frear bruscamente a cada curva"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "Na pista molhada a aderência cai; reduzir a velocidade e manter mais distância previne aquaplanagem e colisões.",
+    "isFree": true
+  },
+  {
+    "id": "dir-003",
+    "materia": "direcao_defensiva",
+    "enunciado": "O que é a distância de seguimento?",
+    "alternativas": [
+      "A distância entre o veículo e o acostamento",
+      "A distância percorrida em uma hora",
+      "A largura total da faixa de rolamento",
+      "O espaço mantido em relação ao veículo da frente para frear com segurança"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A distância de seguimento é o espaço em relação ao veículo da frente que permite frear a tempo em uma emergência.",
+    "isFree": true
+  },
+  {
+    "id": "dir-004",
+    "materia": "direcao_defensiva",
+    "enunciado": "Ao dirigir um veículo pesado carregado, o tempo e a distância de frenagem tendem a:",
+    "alternativas": [
+      "Aumentar em relação a um veículo leve",
+      "Ficar iguais aos de uma motocicleta",
+      "Diminuir por causa do peso",
+      "Não sofrer qualquer influência"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Quanto maior a massa, maior a energia a dissipar na frenagem; por isso o veículo pesado precisa de mais espaço para parar.",
+    "isFree": true
+  },
+  {
+    "id": "dir-005",
+    "materia": "direcao_defensiva",
+    "enunciado": "O que o condutor deve fazer ao sentir sono ou fadiga durante a viagem?",
+    "alternativas": [
+      "Aumentar a velocidade para chegar logo",
+      "Parar em local seguro para descansar",
+      "Tomar vários cafés e seguir sem parar",
+      "Abrir a janela e continuar dirigindo por horas"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Fadiga e sono reduzem a atenção e o tempo de reação; o certo é parar em local seguro e descansar antes de continuar.",
+    "isFree": true
+  },
+  {
+    "id": "dir-006",
+    "materia": "direcao_defensiva",
+    "enunciado": "Em uma descida longa e íngreme com veículo pesado, o condutor deve:",
+    "alternativas": [
+      "Colocar em ponto morto para economizar combustível",
+      "Usar somente o freio de serviço o tempo todo",
+      "Usar o freio motor e uma marcha reduzida compatível",
+      "Acelerar para vencer a descida mais rápido"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "Na descida usa-se o freio motor com marcha reduzida para não superaquecer o freio de serviço e perder a frenagem.",
+    "isFree": true
+  },
+  {
+    "id": "dir-007",
+    "materia": "direcao_defensiva",
+    "enunciado": "Os elementos básicos da direção defensiva incluem conhecimento, atenção, previsão, decisão e:",
+    "alternativas": [
+      "Pressa",
+      "Distração",
+      "Imprudência",
+      "Habilidade"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "Os cinco elementos da direção defensiva são conhecimento, atenção, previsão, decisão e habilidade.",
+    "isFree": true
+  },
+  {
+    "id": "dir-008",
+    "materia": "direcao_defensiva",
+    "enunciado": "O uso do celular enquanto dirige representa qual tipo de fator de acidente?",
+    "alternativas": [
+      "Um fator humano por distração",
+      "Um fator mecânico do veículo",
+      "Um fator ligado às condições da via",
+      "Um fator climático"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O uso do celular é um fator humano: distrai o condutor, reduz a atenção e aumenta muito o risco de acidente.",
+    "isFree": true
+  },
+  {
+    "id": "dir-009",
+    "materia": "direcao_defensiva",
+    "enunciado": "Ao ser ultrapassado por outro veículo, a conduta correta do condutor é:",
+    "alternativas": [
+      "Acelerar para impedir a ultrapassagem",
+      "Manter a velocidade ou reduzir levemente e facilitar a manobra",
+      "Fechar o outro veículo",
+      "Buzinar e acender o pisca-alerta"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Durante a ultrapassagem alheia, o condutor deve manter ou reduzir a velocidade, facilitando a conclusão segura da manobra.",
+    "isFree": true
+  },
+  {
+    "id": "dir-010",
+    "materia": "direcao_defensiva",
+    "enunciado": "Em condições de neblina intensa, o condutor deve:",
+    "alternativas": [
+      "Usar o farol alto para enxergar mais longe",
+      "Aumentar a velocidade para sair logo da neblina",
+      "Reduzir a velocidade e usar o farol baixo",
+      "Dirigir com os faróis apagados"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "Na neblina usa-se o farol baixo (o alto reflete e ofusca) e reduz-se a velocidade, pois a visibilidade é menor.",
+    "isFree": true
+  },
+  {
+    "id": "dir-011",
+    "materia": "direcao_defensiva",
+    "enunciado": "O ângulo morto (ponto cego) de um caminhão é:",
+    "alternativas": [
+      "A área totalmente visível pelos espelhos",
+      "O local onde o motorista guarda os documentos",
+      "Uma luz de advertência do painel",
+      "A região ao redor do veículo que o condutor não enxerga pelos espelhos"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "O ponto cego é a área que os espelhos não alcançam; antes de mudar de faixa é preciso checá-la com cuidado.",
+    "isFree": true
+  },
+  {
+    "id": "dir-012",
+    "materia": "direcao_defensiva",
+    "enunciado": "Qual é a atitude defensiva diante de um cruzamento, mesmo com o sinal verde?",
+    "alternativas": [
+      "Reduzir, observar os outros veículos e só então prosseguir",
+      "Acelerar ao máximo para aproveitar o verde",
+      "Fechar os olhos e confiar na sorte",
+      "Buzinar sem olhar para os lados"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Mesmo com sinal verde, o condutor defensivo reduz e confere o cruzamento, pois outro veículo pode avançar o sinal.",
+    "isFree": true
+  }
+]

@@ -62,7 +62,7 @@ components/           # UI reutilizável (Flashcard, PaywallModal, PrimaryButton
 hooks/                # useProStatus (RevenueCat + fallback de dev)
 lib/                  # storage, quiz (seleção/pontuação), purchases (ids)
 types/                # interfaces
-assets/data/          # questoes.json, placas.json
+assets/data/          # questoes/ (um JSON por matéria + visuais.json), placas.json
 assets/images/placas/ # PNGs oficiais dos rótulos de risco (opcional; ver abaixo)
 ```
 

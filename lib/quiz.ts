@@ -2,8 +2,9 @@
 // Também expõe helpers para carregar os datasets JSON empacotados no app.
 
 import guiaData from '../assets/data/guia.json';
-import questoesData from '../assets/data/questoes.json';
 import placasData from '../assets/data/placas.json';
+
+import { QUESTOES } from '@/lib/questoes';
 
 import type {
   ModoSimulado,
@@ -29,7 +30,26 @@ const TERCEIRA_AMOSTRA_POR_MATERIA: Partial<Record<Materia, string>> = {
   legislacao: 'leg-003',
   primeiros_socorros: 'pri-003',
   meio_ambiente: 'amb-005',
-  produtos_perigosos: 'pro-004',
+  // v3: a amostra de produtos_perigosos agora termina em uma questão visual
+  // (painel X88/1831, óleum) — a questão visual isFree desta matéria.
+  produtos_perigosos: 'vis-028',
+};
+
+/**
+ * Conjunto EXPLÍCITO das 3 questões da amostra grátis por matéria Pro, em
+ * ordem estável. Fixar os ids aqui desacopla a amostra da contagem de
+ * questões `isFree` da matéria: algumas questões visuais são marcadas isFree
+ * só para alimentar o pool gratuito do Simulado Rápido (ex.: vis-016, vis-020
+ * em primeiros_socorros; vis-038 em meio_ambiente) e NÃO devem inflar a
+ * degustação de matéria, que precisa ser sempre exatamente 3. O id listado em
+ * TERCEIRA_AMOSTRA_POR_MATERIA é forçado para a última posição; os demais
+ * mantêm ordem crescente de id. direcao_defensiva (grátis) fica de fora.
+ */
+const AMOSTRA_IDS_POR_MATERIA: Partial<Record<Materia, readonly string[]>> = {
+  legislacao: ['leg-001', 'leg-002', 'leg-003'],
+  primeiros_socorros: ['pri-001', 'pri-002', 'pri-003'],
+  meio_ambiente: ['amb-001', 'amb-002', 'amb-005'],
+  produtos_perigosos: ['pro-001', 'pro-004', 'vis-028'],
 };
 
 // Matérias que, para o usuário gratuito, abrem apenas a amostra de 3 questões.
@@ -108,10 +128,16 @@ export function selecionarQuestoes(
     // questão de conteúdo rico no fim. Não embaralha, para que a degustação
     // seja previsível e termine sempre na questão comentada.
     if (opts?.amostraMateria && materia) {
+      // Amostra de exatamente 3 ids fixos por matéria (ver
+      // AMOSTRA_IDS_POR_MATERIA). Resolve cada id na questão do acervo e
+      // descarta ids ausentes, mantendo a amostra blindada contra o número de
+      // questões isFree da matéria. A 3ª questão rica em conteúdo vai ao fim.
       const terceiraId = TERCEIRA_AMOSTRA_POR_MATERIA[materia];
-      const gratis = todas.filter(
-        (q) => q.materia === materia && q.isFree,
-      );
+      const amostraIds = AMOSTRA_IDS_POR_MATERIA[materia] ?? [];
+      const porId = new Map(todas.map((q) => [q.id, q]));
+      const gratis = amostraIds
+        .map((id) => porId.get(id))
+        .filter((q): q is Questao => q !== undefined);
       return [...gratis].sort((a, b) => {
         if (a.id === terceiraId) return 1;
         if (b.id === terceiraId) return -1;
@@ -154,7 +180,7 @@ export function calcularResultado(respostas: RespostaUsuario[]): {
 
 // Carrega as questões empacotadas, tipadas como Questao[].
 export function loadQuestoes(): Questao[] {
-  return questoesData as unknown as Questao[];
+  return QUESTOES;
 }
 
 // Carrega as placas empacotadas, tipadas como Placa[].

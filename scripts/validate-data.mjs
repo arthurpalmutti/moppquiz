@@ -1,0 +1,295 @@
+#!/usr/bin/env node
+/**
+ * Validação de integridade do banco de questões (FEAT-005).
+ *
+ * ES module em Node puro — sem dependências, sem TypeScript. Carrega os 6
+ * arquivos de `assets/data/questoes/` com `node:fs` + `JSON.parse` (robusto
+ * entre versões do Node, sem import-assert) e aplica as regras de integridade
+ * do banco. Coleta TODAS as falhas, imprime cada problema e sai com código 1
+ * se houver qualquer falha; em caso de sucesso imprime um resumo legível e sai
+ * com código 0.
+ *
+ * Uso: `npm run validate:data` (ou `node scripts/validate-data.mjs`).
+ */
+
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(__dirname, '..');
+const QUESTOES_DIR = join(ROOT, 'assets', 'data', 'questoes');
+const ROTULO_IMAGENS_TS = join(ROOT, 'components', 'placas', 'rotuloImagens.ts');
+
+// Os 6 arquivos por matéria que compõem o banco.
+const ARQUIVOS = [
+  'legislacao.json',
+  'direcao_defensiva.json',
+  'primeiros_socorros.json',
+  'meio_ambiente.json',
+  'produtos_perigosos.json',
+  'visuais.json',
+];
+
+// Conjunto canônico das 5 matérias.
+const MATERIAS = [
+  'legislacao',
+  'direcao_defensiva',
+  'primeiros_socorros',
+  'meio_ambiente',
+  'produtos_perigosos',
+];
+const MATERIAS_SET = new Set(MATERIAS);
+
+// As 15 classes oficiais de rótulo de risco (ABNT NBR 7500) esperadas.
+const CLASSES_ESPERADAS = [
+  '1',
+  '2.1',
+  '2.2',
+  '2.3',
+  '3',
+  '4.1',
+  '4.2',
+  '4.3',
+  '5.1',
+  '5.2',
+  '6.1',
+  '6.2',
+  '7',
+  '8',
+  '9',
+];
+
+const problemas = [];
+const falha = (msg) => problemas.push(msg);
+
+/** Normaliza um enunciado para detecção de duplicatas. */
+function normalizar(texto) {
+  return String(texto).trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+/**
+ * Lê as chaves de `PLACA_IMAGENS` em components/placas/rotuloImagens.ts como
+ * texto (fonte da verdade) e confere que elas correspondem exatamente às 15
+ * classes esperadas. Qualquer divergência (drift do mapa do componente) é
+ * falha. Retorna o Set de classes extraídas para validar as questões.
+ */
+function carregarClassesOficiais() {
+  let fonte;
+  try {
+    fonte = readFileSync(ROTULO_IMAGENS_TS, 'utf8');
+  } catch (err) {
+    falha(
+      `Não foi possível ler ${ROTULO_IMAGENS_TS}: ${err.message}. ` +
+        'A validação de rótulos depende desse mapa como fonte da verdade.'
+    );
+    return null;
+  }
+
+  // Isola o corpo do objeto literal de PLACA_IMAGENS para não capturar chaves
+  // de outros objetos no arquivo.
+  const inicio = fonte.indexOf('PLACA_IMAGENS');
+  const abre = inicio === -1 ? -1 : fonte.indexOf('{', inicio);
+  const fecha = abre === -1 ? -1 : fonte.indexOf('};', abre);
+  if (inicio === -1 || abre === -1 || fecha === -1) {
+    falha(
+      'Não foi possível localizar o objeto PLACA_IMAGENS em ' +
+        'components/placas/rotuloImagens.ts.'
+    );
+    return null;
+  }
+  const corpo = fonte.slice(abre, fecha);
+
+  // Captura as chaves entre aspas antes de ':' (ex.: '2.1': require(...)).
+  const chaves = [];
+  const re = /['"]([^'"]+)['"]\s*:/g;
+  let m;
+  while ((m = re.exec(corpo)) !== null) {
+    chaves.push(m[1]);
+  }
+
+  const extraidas = new Set(chaves);
+  const esperadas = new Set(CLASSES_ESPERADAS);
+
+  const faltando = [...esperadas].filter((c) => !extraidas.has(c));
+  const extras = [...extraidas].filter((c) => !esperadas.has(c));
+  if (faltando.length > 0 || extras.length > 0) {
+    falha(
+      'O mapa PLACA_IMAGENS divergiu das 15 classes oficiais esperadas. ' +
+        (faltando.length ? `Faltando: ${faltando.join(', ')}. ` : '') +
+        (extras.length ? `Inesperadas: ${extras.join(', ')}. ` : '')
+    );
+  }
+
+  return extraidas;
+}
+
+/** Carrega e faz parse de um arquivo JSON; falha dura em erro de parse. */
+function carregarArquivo(nome) {
+  const caminho = join(QUESTOES_DIR, nome);
+  let bruto;
+  try {
+    bruto = readFileSync(caminho, 'utf8');
+  } catch (err) {
+    falha(`Não foi possível ler ${nome}: ${err.message}`);
+    return null;
+  }
+  try {
+    return JSON.parse(bruto);
+  } catch (err) {
+    falha(`Erro de parse JSON em ${nome}: ${err.message}`);
+    return null;
+  }
+}
+
+function main() {
+  const classesOficiais = carregarClassesOficiais();
+
+  const idsVistos = new Map(); // id -> arquivo onde apareceu primeiro
+  const enunciadosVistos = new Map(); // enunciado normalizado -> descrição de origem
+  const todas = []; // { questao, arquivo }
+
+  for (const nome of ARQUIVOS) {
+    const dados = carregarArquivo(nome);
+    if (dados === null) continue;
+    if (!Array.isArray(dados)) {
+      falha(`${nome} não é um array JSON.`);
+      continue;
+    }
+    dados.forEach((q, i) => todas.push({ questao: q, arquivo: nome, indice: i }));
+  }
+
+  for (const { questao: q, arquivo, indice } of todas) {
+    const ref = q && q.id ? `${arquivo}[id=${q.id}]` : `${arquivo}[#${indice}]`;
+
+    if (q === null || typeof q !== 'object' || Array.isArray(q)) {
+      falha(`${ref}: questão não é um objeto.`);
+      continue;
+    }
+
+    // Regra 2: ids únicos.
+    if (typeof q.id !== 'string' || q.id.trim() === '') {
+      falha(`${ref}: id ausente ou vazio.`);
+    } else if (idsVistos.has(q.id)) {
+      falha(
+        `id duplicado "${q.id}" em ${arquivo} (visto antes em ${idsVistos.get(q.id)}).`
+      );
+    } else {
+      idsVistos.set(q.id, arquivo);
+    }
+
+    // Regra 3: enunciados únicos (normalizados).
+    if (typeof q.enunciado !== 'string' || q.enunciado.trim() === '') {
+      falha(`${ref}: enunciado ausente ou vazio.`);
+    } else {
+      const chave = normalizar(q.enunciado);
+      if (enunciadosVistos.has(chave)) {
+        falha(
+          `${ref}: enunciado duplicado (igual a ${enunciadosVistos.get(chave)}).`
+        );
+      } else {
+        enunciadosVistos.set(chave, ref);
+      }
+    }
+
+    // Regra 4: alternativas (exatamente 4, não vazias).
+    if (!Array.isArray(q.alternativas) || q.alternativas.length !== 4) {
+      falha(
+        `${ref}: deve ter exatamente 4 alternativas (tem ${
+          Array.isArray(q.alternativas) ? q.alternativas.length : 'não-array'
+        }).`
+      );
+    } else {
+      q.alternativas.forEach((alt, idx) => {
+        if (typeof alt !== 'string' || alt.trim() === '') {
+          falha(`${ref}: alternativa ${idx} vazia ou não-string.`);
+        }
+      });
+    }
+
+    // Regra 4: corretaIndex inteiro em 0..3.
+    if (
+      typeof q.corretaIndex !== 'number' ||
+      !Number.isInteger(q.corretaIndex) ||
+      q.corretaIndex < 0 ||
+      q.corretaIndex > 3
+    ) {
+      falha(`${ref}: corretaIndex deve ser inteiro em 0..3 (tem ${q.corretaIndex}).`);
+    }
+
+    // Regra 4: explicacao não vazia.
+    if (typeof q.explicacao !== 'string' || q.explicacao.trim() === '') {
+      falha(`${ref}: explicacao ausente ou vazia.`);
+    }
+
+    // Regra 4: materia no conjunto canônico.
+    if (!MATERIAS_SET.has(q.materia)) {
+      falha(`${ref}: materia inválida "${q.materia}".`);
+    }
+
+    // Regra 5: integridade do campo visual.
+    if (q.visual !== undefined) {
+      const v = q.visual;
+      if (v === null || typeof v !== 'object') {
+        falha(`${ref}: visual deve ser um objeto.`);
+      } else if (v.tipo === 'rotulo') {
+        if (typeof v.classe !== 'string' || v.classe.trim() === '') {
+          falha(`${ref}: visual.classe ausente ou vazia.`);
+        } else if (classesOficiais && !classesOficiais.has(v.classe)) {
+          falha(
+            `${ref}: visual.classe "${v.classe}" não é uma das classes oficiais do rótulo.`
+          );
+        }
+      } else if (v.tipo === 'painel') {
+        if (typeof v.numeroRisco !== 'string' || v.numeroRisco.trim() === '') {
+          falha(`${ref}: visual.numeroRisco deve ser string não vazia.`);
+        }
+        if (typeof v.numeroOnu !== 'string' || v.numeroOnu.trim() === '') {
+          falha(`${ref}: visual.numeroOnu deve ser string não vazia.`);
+        }
+      } else {
+        falha(`${ref}: visual.tipo inválido "${v.tipo}" (esperado 'rotulo' ou 'painel').`);
+      }
+    }
+  }
+
+  if (problemas.length > 0) {
+    console.error(`\n✗ Validação falhou com ${problemas.length} problema(s):\n`);
+    for (const p of problemas) console.error(`  - ${p}`);
+    console.error('');
+    process.exit(1);
+  }
+
+  // Resumo de sucesso.
+  const total = todas.length;
+  const porMateria = Object.fromEntries(MATERIAS.map((m) => [m, 0]));
+  let visualTotal = 0;
+  let rotuloTotal = 0;
+  let painelTotal = 0;
+  let isFreeTotal = 0;
+
+  for (const { questao: q } of todas) {
+    if (porMateria[q.materia] !== undefined) porMateria[q.materia] += 1;
+    if (q.isFree === true) isFreeTotal += 1;
+    if (q.visual) {
+      visualTotal += 1;
+      if (q.visual.tipo === 'rotulo') rotuloTotal += 1;
+      else if (q.visual.tipo === 'painel') painelTotal += 1;
+    }
+  }
+
+  console.log('\n✓ Banco de questões válido.\n');
+  console.log(`Total de questões: ${total}`);
+  console.log('\nPor matéria:');
+  for (const m of MATERIAS) {
+    console.log(`  ${m.padEnd(20)} ${porMateria[m]}`);
+  }
+  console.log(
+    `\nQuestões visuais: ${visualTotal} (rótulo: ${rotuloTotal}, painel: ${painelTotal})`
+  );
+  console.log(`Questões gratuitas (isFree): ${isFreeTotal}`);
+  console.log('');
+  process.exit(0);
+}
+
+main();

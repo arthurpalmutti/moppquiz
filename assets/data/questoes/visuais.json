@@ -1,0 +1,602 @@
+[
+  {
+    "id": "vis-001",
+    "materia": "produtos_perigosos",
+    "enunciado": "O rótulo de risco mostrado na imagem identifica uma carga de qual classe?",
+    "alternativas": [
+      "Classe 1 - Explosivos",
+      "Classe 3 - Líquidos inflamáveis",
+      "Classe 7 - Radioativos",
+      "Classe 9 - Substâncias diversas"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O losango laranja com o símbolo da bomba explodindo e o número 1 no vértice inferior identifica a classe 1, dos explosivos.",
+    "isFree": false,
+    "visual": { "tipo": "rotulo", "classe": "1" }
+  },
+  {
+    "id": "vis-002",
+    "materia": "produtos_perigosos",
+    "enunciado": "Qual tipo de produto a carga do rótulo exibido transporta?",
+    "alternativas": [
+      "Gases inflamáveis",
+      "Sólidos oxidantes",
+      "Materiais infectantes",
+      "Líquidos corrosivos"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O losango vermelho com o símbolo de chama é da subclasse 2.1, dos gases inflamáveis, como o GLP.",
+    "isFree": false,
+    "visual": { "tipo": "rotulo", "classe": "2.1" }
+  },
+  {
+    "id": "vis-003",
+    "materia": "produtos_perigosos",
+    "enunciado": "O rótulo verde apresentado na imagem corresponde a qual subclasse de gases?",
+    "alternativas": [
+      "Gases inflamáveis (2.1)",
+      "Gases tóxicos (2.3)",
+      "Gases não inflamáveis e não tóxicos (2.2)",
+      "Líquidos inflamáveis (3)"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O losango verde com o símbolo de cilindro de gás é a subclasse 2.2, dos gases não inflamáveis e não tóxicos, como o nitrogênio comprimido.",
+    "isFree": false,
+    "visual": { "tipo": "rotulo", "classe": "2.2" }
+  },
+  {
+    "id": "vis-004",
+    "materia": "produtos_perigosos",
+    "enunciado": "A carga sinalizada com o rótulo da imagem exige atenção redobrada porque transporta:",
+    "alternativas": [
+      "Gases não inflamáveis e inofensivos",
+      "Sólidos inflamáveis",
+      "Gases tóxicos",
+      "Peróxidos orgânicos"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O losango branco com o símbolo da caveira é a subclasse 2.3, dos gases tóxicos, que podem causar intoxicação grave por inalação.",
+    "isFree": false,
+    "visual": { "tipo": "rotulo", "classe": "2.3" }
+  },
+  {
+    "id": "vis-005",
+    "materia": "produtos_perigosos",
+    "enunciado": "Um exemplo real de carga que leva o rótulo de risco exibido é:",
+    "alternativas": [
+      "Oxigênio comprimido",
+      "Cloro",
+      "Gasolina",
+      "Urânio"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O losango vermelho com chama e o número 3 é da classe 3, dos líquidos inflamáveis, que inclui gasolina, etanol e solventes.",
+    "isFree": false,
+    "visual": { "tipo": "rotulo", "classe": "3" }
+  },
+  {
+    "id": "vis-006",
+    "materia": "produtos_perigosos",
+    "enunciado": "O rótulo listrado de vermelho e branco da imagem identifica qual tipo de carga?",
+    "alternativas": [
+      "Líquidos corrosivos",
+      "Gases tóxicos",
+      "Sólidos inflamáveis",
+      "Materiais radioativos"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O losango com listras verticais vermelhas e brancas e o número 4 é da subclasse 4.1, dos sólidos inflamáveis, como o enxofre.",
+    "isFree": false,
+    "visual": { "tipo": "rotulo", "classe": "4.1" }
+  },
+  {
+    "id": "vis-007",
+    "materia": "produtos_perigosos",
+    "enunciado": "A carga identificada pelo rótulo da imagem apresenta qual perigo principal?",
+    "alternativas": [
+      "Sofre combustão espontânea",
+      "É um gás não inflamável",
+      "É radioativa",
+      "É infectante"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O losango metade branco e metade vermelho é a subclasse 4.2, das substâncias sujeitas à combustão espontânea quando em contato com o ar.",
+    "isFree": false,
+    "visual": { "tipo": "rotulo", "classe": "4.2" }
+  },
+  {
+    "id": "vis-008",
+    "materia": "produtos_perigosos",
+    "enunciado": "Diante de um princípio de incêndio em uma carga com o rótulo da imagem, qual é a conduta correta?",
+    "alternativas": [
+      "Resfriar a carga com bastante água",
+      "Nunca usar água, pois o produto reage perigosamente com ela",
+      "Lavar o produto com água corrente",
+      "Diluir o produto em água antes de combater o fogo"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O losango azul com chama é a subclasse 4.3, dos produtos perigosos quando molhados; a água provoca reação perigosa e liberação de gases inflamáveis, por isso nunca deve ser usada.",
+    "isFree": false,
+    "visual": { "tipo": "rotulo", "classe": "4.3" }
+  },
+  {
+    "id": "vis-009",
+    "materia": "produtos_perigosos",
+    "enunciado": "O rótulo amarelo exibido indica uma substância que:",
+    "alternativas": [
+      "É um peróxido orgânico instável",
+      "Favorece e intensifica a combustão de outros materiais (oxidante)",
+      "É inflamável por si só",
+      "É um gás tóxico"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O losango amarelo com o símbolo de chama sobre um círculo é a subclasse 5.1, das substâncias oxidantes, que liberam oxigênio e alimentam o fogo.",
+    "isFree": false,
+    "visual": { "tipo": "rotulo", "classe": "5.1" }
+  },
+  {
+    "id": "vis-010",
+    "materia": "produtos_perigosos",
+    "enunciado": "O rótulo de duas cores (vermelho e amarelo) da imagem corresponde a:",
+    "alternativas": [
+      "Substâncias oxidantes (5.1)",
+      "Peróxidos orgânicos (5.2)",
+      "Sólidos inflamáveis (4.1)",
+      "Substâncias corrosivas (8)"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O losango dividido em vermelho e amarelo com chama é a subclasse 5.2, dos peróxidos orgânicos, que são termicamente instáveis e podem queimar rapidamente.",
+    "isFree": false,
+    "visual": { "tipo": "rotulo", "classe": "5.2" }
+  },
+  {
+    "id": "vis-011",
+    "materia": "produtos_perigosos",
+    "enunciado": "O rótulo branco com caveira da imagem, trazendo o número 6, identifica uma carga:",
+    "alternativas": [
+      "Tóxica",
+      "Corrosiva",
+      "Explosiva",
+      "Oxidante"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O losango branco com a caveira e o número 6 é a subclasse 6.1, das substâncias tóxicas, que podem causar morte ou lesão grave se ingeridas, inaladas ou absorvidas.",
+    "isFree": false,
+    "visual": { "tipo": "rotulo", "classe": "6.1" }
+  },
+  {
+    "id": "vis-012",
+    "materia": "produtos_perigosos",
+    "enunciado": "A carga marcada com o rótulo da imagem (símbolo biológico) transporta:",
+    "alternativas": [
+      "Materiais radioativos",
+      "Substâncias infectantes",
+      "Gases inflamáveis",
+      "Líquidos corrosivos"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O losango branco com o símbolo de risco biológico é a subclasse 6.2, das substâncias infectantes, que contêm agentes capazes de causar doenças.",
+    "isFree": false,
+    "visual": { "tipo": "rotulo", "classe": "6.2" }
+  },
+  {
+    "id": "vis-013",
+    "materia": "produtos_perigosos",
+    "enunciado": "Ao se deparar com um acidente envolvendo a carga do rótulo exibido, o condutor deve:",
+    "alternativas": [
+      "Combater o fogo de perto com extintor comum",
+      "Isolar a área, manter distância e acionar a CNEN e os órgãos de emergência",
+      "Recolher o material com as próprias mãos",
+      "Lavar o produto com água para dispersá-lo"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O losango amarelo e branco com o trevo radioativo é a classe 7, dos materiais radioativos; exige isolar a área, manter distância e acionar a CNEN e os órgãos de emergência.",
+    "isFree": false,
+    "visual": { "tipo": "rotulo", "classe": "7" }
+  },
+  {
+    "id": "vis-014",
+    "materia": "produtos_perigosos",
+    "enunciado": "A carga identificada pelo rótulo da imagem oferece qual risco característico?",
+    "alternativas": [
+      "Provoca queimaduras químicas e corrói metais",
+      "Explode ao menor impacto",
+      "É um gás asfixiante inerte",
+      "Emite radiação ionizante"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O losango preto e branco com os tubos derramando líquido sobre a mão e o metal é a classe 8, das substâncias corrosivas, que causam queimaduras químicas e corroem metais.",
+    "isFree": false,
+    "visual": { "tipo": "rotulo", "classe": "8" }
+  },
+  {
+    "id": "vis-015",
+    "materia": "produtos_perigosos",
+    "enunciado": "O rótulo com listras pretas verticais na metade superior e o número 9 identifica:",
+    "alternativas": [
+      "Gases tóxicos",
+      "Substâncias e artigos perigosos diversos",
+      "Explosivos",
+      "Peróxidos orgânicos"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O losango branco com listras pretas na parte de cima e o número 9 é a classe 9, das substâncias e artigos perigosos diversos, que não se enquadram nas demais classes.",
+    "isFree": false,
+    "visual": { "tipo": "rotulo", "classe": "9" }
+  },
+  {
+    "id": "vis-016",
+    "materia": "primeiros_socorros",
+    "enunciado": "O rótulo azul da imagem (perigoso quando molhado) está em uma carga que pegou fogo. Qual agente NÃO deve ser usado no combate?",
+    "alternativas": [
+      "Pó químico seco",
+      "Areia seca",
+      "Água",
+      "Isolamento da área"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A cor azul indica a subclasse 4.3, perigosa quando molhada; a água reage com o produto e agrava o incêndio, por isso nunca deve ser usada.",
+    "isFree": true,
+    "visual": { "tipo": "rotulo", "classe": "4.3" }
+  },
+  {
+    "id": "vis-017",
+    "materia": "produtos_perigosos",
+    "enunciado": "Observando as cores do rótulo da imagem, qual subclasse da classe 5 ele representa?",
+    "alternativas": [
+      "5.1 - oxidantes (losango totalmente amarelo)",
+      "5.2 - peróxidos orgânicos (losango vermelho e amarelo)",
+      "4.2 - combustão espontânea",
+      "6.1 - tóxicos"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O losango com metade vermelha e metade amarela indica a subclasse 5.2, dos peróxidos orgânicos; a 5.1 é totalmente amarela.",
+    "isFree": false,
+    "visual": { "tipo": "rotulo", "classe": "5.2" }
+  },
+  {
+    "id": "vis-018",
+    "materia": "produtos_perigosos",
+    "enunciado": "O rótulo exibido traz a caveira, mas é de fundo branco e tem o número 2. Qual é a classificação correta?",
+    "alternativas": [
+      "Substância tóxica da classe 6.1",
+      "Gás tóxico da subclasse 2.3",
+      "Substância corrosiva da classe 8",
+      "Material radioativo da classe 7"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O número 2 no vértice inferior indica gás; com a caveira trata-se da subclasse 2.3, dos gases tóxicos, e não da 6.1 (que também usa a caveira, mas tem o número 6).",
+    "isFree": false,
+    "visual": { "tipo": "rotulo", "classe": "2.3" }
+  },
+  {
+    "id": "vis-019",
+    "materia": "produtos_perigosos",
+    "enunciado": "Ao avistar um acidente com uma carga que leva o rótulo da imagem, a conduta mais segura é:",
+    "alternativas": [
+      "Evacuar e isolar a área a boa distância, sem tentar combater o fogo diretamente",
+      "Aproximar-se para apagar as chamas com extintor de pó",
+      "Mover a carga para longe o quanto antes",
+      "Jogar água em abundância sobre a carga"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O losango laranja com a bomba explodindo é a classe 1, dos explosivos; diante do risco de explosão, evacua-se e isola-se a área a boa distância, sem combater o fogo diretamente.",
+    "isFree": false,
+    "visual": { "tipo": "rotulo", "classe": "1" }
+  },
+  {
+    "id": "vis-020",
+    "materia": "primeiros_socorros",
+    "enunciado": "A carga da imagem respingou na pele de uma pessoa. Qual é o primeiro socorro adequado?",
+    "alternativas": [
+      "Passar pomada e cobrir o local",
+      "Lavar a região com água corrente em abundância por vários minutos",
+      "Esfregar a pele com pano seco",
+      "Aplicar gelo diretamente sobre a pele"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O rótulo da classe 8 (corrosivos) sinaliza risco de queimadura química; o primeiro socorro é lavar a região com água corrente em abundância por vários minutos e procurar atendimento.",
+    "isFree": true,
+    "visual": { "tipo": "rotulo", "classe": "8" }
+  },
+  {
+    "id": "vis-021",
+    "materia": "produtos_perigosos",
+    "enunciado": "No painel de segurança da imagem, o número de cima (30) representa:",
+    "alternativas": [
+      "O número ONU do produto",
+      "A quantidade de litros transportada",
+      "O número de risco, que indica o perigo do produto",
+      "O ano de fabricação do veículo"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "No painel laranja, o número de cima é o número de risco (aqui 30, líquido inflamável) e o de baixo é o número ONU (1202, óleo diesel).",
+    "isFree": false,
+    "visual": { "tipo": "painel", "numeroRisco": "30", "numeroOnu": "1202" }
+  },
+  {
+    "id": "vis-022",
+    "materia": "produtos_perigosos",
+    "enunciado": "No painel exibido, o número de baixo (1203) corresponde a:",
+    "alternativas": [
+      "O número de risco",
+      "A tara do veículo",
+      "O código da transportadora",
+      "O número ONU, que identifica o produto (gasolina)"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "O número de baixo é o número ONU; 1203 identifica a gasolina, e o 33 de cima indica líquido muito inflamável.",
+    "isFree": false,
+    "visual": { "tipo": "painel", "numeroRisco": "33", "numeroOnu": "1203" }
+  },
+  {
+    "id": "vis-023",
+    "materia": "produtos_perigosos",
+    "enunciado": "O número de risco 33 do painel da imagem, com o algarismo repetido, significa que o produto é:",
+    "alternativas": [
+      "Pouco inflamável",
+      "Muito inflamável",
+      "Não inflamável",
+      "Corrosivo"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "A repetição do algarismo 3 (33) intensifica o risco: trata-se de um líquido muito inflamável, como o etanol (ONU 1170).",
+    "isFree": false,
+    "visual": { "tipo": "painel", "numeroRisco": "33", "numeroOnu": "1170" }
+  },
+  {
+    "id": "vis-024",
+    "materia": "produtos_perigosos",
+    "enunciado": "O painel da imagem (23/1075) está afixado em um caminhão. O número de risco 23 indica:",
+    "alternativas": [
+      "Líquido corrosivo",
+      "Sólido oxidante",
+      "Material radioativo",
+      "Gás inflamável"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "No número de risco 23, o 2 indica gás e o 3 indica inflamabilidade: é um gás inflamável, como o GLP (ONU 1075).",
+    "isFree": false,
+    "visual": { "tipo": "painel", "numeroRisco": "23", "numeroOnu": "1075" }
+  },
+  {
+    "id": "vis-025",
+    "materia": "produtos_perigosos",
+    "enunciado": "O painel exibido traz o número de risco 268. A presença de dois algarismos de risco além do primeiro indica que o produto tem:",
+    "alternativas": [
+      "Apenas um risco, sem complemento",
+      "Nenhum risco relevante",
+      "Um risco principal (gás tóxico) com risco subsidiário (corrosivo)",
+      "Somente risco de explosão"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "No 268, o 2 indica gás, o 6 risco de toxicidade e o 8 risco de corrosão: é a amônia anidra (ONU 1005), gás tóxico e corrosivo.",
+    "isFree": false,
+    "visual": { "tipo": "painel", "numeroRisco": "268", "numeroOnu": "1005" }
+  },
+  {
+    "id": "vis-026",
+    "materia": "produtos_perigosos",
+    "enunciado": "O painel da imagem mostra o número de risco 336. O que esse código revela sobre o produto?",
+    "alternativas": [
+      "É um líquido não perigoso",
+      "É um líquido muito inflamável e também tóxico",
+      "É um gás corrosivo",
+      "É um sólido radioativo"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "No 336, o 33 indica líquido muito inflamável e o 6 acrescenta o risco de toxicidade: é o metanol (ONU 1230).",
+    "isFree": false,
+    "visual": { "tipo": "painel", "numeroRisco": "336", "numeroOnu": "1230" }
+  },
+  {
+    "id": "vis-027",
+    "materia": "produtos_perigosos",
+    "enunciado": "O painel exibido (80/1830) identifica uma carga cujo número de risco 80 indica:",
+    "alternativas": [
+      "Substância corrosiva, sem risco subsidiário",
+      "Gás inflamável",
+      "Material explosivo",
+      "Líquido inflamável e tóxico"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "No 80, o 8 indica corrosivo e o 0 significa ausência de risco subsidiário: é o ácido sulfúrico (ONU 1830).",
+    "isFree": false,
+    "visual": { "tipo": "painel", "numeroRisco": "80", "numeroOnu": "1830" }
+  },
+  {
+    "id": "vis-028",
+    "materia": "produtos_perigosos",
+    "enunciado": "O painel da imagem traz o número de risco X88. O que o motorista deve concluir diante de um vazamento?",
+    "alternativas": [
+      "Pode lavar o produto com bastante água",
+      "O produto reage perigosamente com a água e é muito corrosivo, então não se usa água",
+      "O produto é inofensivo e dispensa cuidados",
+      "Deve diluir o produto em água antes de conter o vazamento"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O X indica que o produto reage perigosamente com a água e o 88 indica substância muito corrosiva: é o ácido sulfúrico fumegante, o óleum (ONU 1831); nunca se usa água.",
+    "isFree": true,
+    "visual": { "tipo": "painel", "numeroRisco": "X88", "numeroOnu": "1831" }
+  },
+  {
+    "id": "vis-029",
+    "materia": "produtos_perigosos",
+    "enunciado": "No painel exibido, o número de risco 225 descreve um produto que é:",
+    "alternativas": [
+      "Um gás refrigerado e oxidante",
+      "Um líquido corrosivo",
+      "Um sólido inflamável",
+      "Um explosivo"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "No 225, o 2 indica gás, o segundo 2 indica gás liquefeito refrigerado e o 5 indica propriedade oxidante: é o oxigênio líquido refrigerado (ONU 1073).",
+    "isFree": false,
+    "visual": { "tipo": "painel", "numeroRisco": "225", "numeroOnu": "1073" }
+  },
+  {
+    "id": "vis-030",
+    "materia": "produtos_perigosos",
+    "enunciado": "O painel da imagem mostra o número de risco 266. A duplicação do 6 indica que o produto é:",
+    "alternativas": [
+      "Pouco tóxico",
+      "Apenas inflamável",
+      "Somente corrosivo",
+      "Muito tóxico"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "No 266, o 2 indica gás e o 66 intensifica a toxicidade: é o cloro (ONU 1017), um gás muito tóxico.",
+    "isFree": false,
+    "visual": { "tipo": "painel", "numeroRisco": "266", "numeroOnu": "1017" }
+  },
+  {
+    "id": "vis-031",
+    "materia": "produtos_perigosos",
+    "enunciado": "O painel exibido traz o número de risco 20. O que o algarismo final 0 indica?",
+    "alternativas": [
+      "Que há um risco subsidiário grave",
+      "Que não há risco subsidiário a acrescentar ao risco principal",
+      "Que o produto reage com a água",
+      "Que o produto é radioativo"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "No 20, o 2 indica gás e o 0 final significa que não há risco subsidiário: é o nitrogênio comprimido (ONU 1066), um gás asfixiante simples.",
+    "isFree": false,
+    "visual": { "tipo": "painel", "numeroRisco": "20", "numeroOnu": "1066" }
+  },
+  {
+    "id": "vis-032",
+    "materia": "produtos_perigosos",
+    "enunciado": "O painel da imagem mostra o número de risco 22. Esse código indica um produto que é:",
+    "alternativas": [
+      "Um gás inflamável comum",
+      "Um líquido corrosivo",
+      "Um gás liquefeito refrigerado",
+      "Um sólido oxidante"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "No 22, o primeiro 2 indica gás e a repetição indica gás liquefeito refrigerado: é o nitrogênio líquido refrigerado (ONU 1977).",
+    "isFree": false,
+    "visual": { "tipo": "painel", "numeroRisco": "22", "numeroOnu": "1977" }
+  },
+  {
+    "id": "vis-033",
+    "materia": "produtos_perigosos",
+    "enunciado": "Comparando os dois números do painel exibido, é correto afirmar que:",
+    "alternativas": [
+      "O 886 de cima é o número de risco e o 1744 de baixo é o número ONU",
+      "O 886 de cima é o número ONU e o 1744 é o número de risco",
+      "Ambos indicam a quantidade de carga",
+      "Ambos indicam a classe de risco"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O número de cima é sempre o de risco (886, muito corrosivo e tóxico) e o de baixo é o ONU (1744, bromo).",
+    "isFree": false,
+    "visual": { "tipo": "painel", "numeroRisco": "886", "numeroOnu": "1744" }
+  },
+  {
+    "id": "vis-034",
+    "materia": "produtos_perigosos",
+    "enunciado": "O painel da imagem (90/3082) sinaliza uma carga que exige cuidado especial porque é:",
+    "alternativas": [
+      "Perigosa ao meio ambiente",
+      "Altamente explosiva",
+      "Um gás inflamável",
+      "Um material radioativo"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "No 90, o 9 indica substância perigosa diversa e o 0 ausência de risco subsidiário: é uma substância perigosa ao meio ambiente, líquida (ONU 3082).",
+    "isFree": false,
+    "visual": { "tipo": "painel", "numeroRisco": "90", "numeroOnu": "3082" }
+  },
+  {
+    "id": "vis-035",
+    "materia": "produtos_perigosos",
+    "enunciado": "O painel exibido (33/1203) tem o número de risco com algarismo repetido. Qual produto e perigo ele indica?",
+    "alternativas": [
+      "Gasolina, líquido muito inflamável",
+      "Água, sem perigo",
+      "Amônia, gás tóxico",
+      "Cloro, gás corrosivo"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O 33 indica líquido muito inflamável e o ONU 1203 identifica a gasolina.",
+    "isFree": false,
+    "visual": { "tipo": "painel", "numeroRisco": "33", "numeroOnu": "1203" }
+  },
+  {
+    "id": "vis-036",
+    "materia": "produtos_perigosos",
+    "enunciado": "No painel da imagem (30/1202), a combinação dos números informa à equipe de emergência que o produto é:",
+    "alternativas": [
+      "Óleo diesel, líquido inflamável",
+      "Gás liquefeito refrigerado",
+      "Peróxido orgânico",
+      "Substância radioativa"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O número de risco 30 indica líquido inflamável e o ONU 1202 identifica o óleo diesel.",
+    "isFree": false,
+    "visual": { "tipo": "painel", "numeroRisco": "30", "numeroOnu": "1202" }
+  },
+  {
+    "id": "vis-037",
+    "materia": "produtos_perigosos",
+    "enunciado": "O painel exibido traz o número de risco 268 (amônia anidra, ONU 1005). Qual é a leitura correta dos algarismos?",
+    "alternativas": [
+      "2 = gás; 6 = tóxico; 8 = corrosivo",
+      "2 = líquido; 6 = inflamável; 8 = explosivo",
+      "268 é o número ONU, não o de risco",
+      "2 = sólido; 6 = radioativo; 8 = oxidante"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "No número de risco 268, o 2 indica gás, o 6 risco de toxicidade e o 8 risco de corrosão, exatamente o perfil da amônia anidra.",
+    "isFree": false,
+    "visual": { "tipo": "painel", "numeroRisco": "268", "numeroOnu": "1005" }
+  },
+  {
+    "id": "vis-038",
+    "materia": "meio_ambiente",
+    "enunciado": "Ao ver o painel da imagem (90/3082) em um caminhão envolvido em vazamento perto de um curso de água, a maior preocupação é:",
+    "alternativas": [
+      "O risco de explosão imediata",
+      "A contaminação do meio ambiente, pois é substância perigosa ao ambiente",
+      "O atraso na entrega da carga",
+      "O consumo de combustível do veículo"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O número de risco 90 e o ONU 3082 identificam uma substância perigosa ao meio ambiente; perto da água, a prioridade é conter o vazamento e evitar a contaminação.",
+    "isFree": true,
+    "visual": { "tipo": "painel", "numeroRisco": "90", "numeroOnu": "3082" }
+  },
+  {
+    "id": "vis-039",
+    "materia": "produtos_perigosos",
+    "enunciado": "O painel exibido mostra 80/1830. Qual conduta é adequada para essa carga corrosiva?",
+    "alternativas": [
+      "Manusear sem EPI, pois não há risco",
+      "Usar EPI, evitar contato com a pele e com metais, e isolar o vazamento",
+      "Lavar as mãos no próprio produto",
+      "Transportar junto de alimentos"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O número de risco 80 indica substância corrosiva (ácido sulfúrico, ONU 1830); exige EPI, evitar contato com pele e metais e isolar qualquer vazamento.",
+    "isFree": false,
+    "visual": { "tipo": "painel", "numeroRisco": "80", "numeroOnu": "1830" }
+  },
+  {
+    "id": "vis-040",
+    "materia": "produtos_perigosos",
+    "enunciado": "No painel da imagem (23/1075), o que a equipe deve priorizar em caso de emergência?",
+    "alternativas": [
+      "Jogar água para diluir, pois é corrosivo",
+      "Recolher o material com as mãos, pois é inofensivo",
+      "Acionar a CNEN, pois é radioativo",
+      "Afastar fontes de ignição, pois é um gás inflamável"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "O número de risco 23 indica gás inflamável (GLP, ONU 1075); a prioridade é afastar fontes de ignição e isolar a área.",
+    "isFree": false,
+    "visual": { "tipo": "painel", "numeroRisco": "23", "numeroOnu": "1075" }
+  }
+]
