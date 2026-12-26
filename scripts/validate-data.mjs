@@ -2,7 +2,7 @@
 /**
  * Validação de integridade do banco de questões (FEAT-005).
  *
- * ES module em Node puro — sem dependências, sem TypeScript. Carrega os 6
+ * ES module em Node puro — sem dependências, sem TypeScript. Carrega os 5
  * arquivos de `assets/data/questoes/` com `node:fs` + `JSON.parse` (robusto
  * entre versões do Node, sem import-assert) e aplica as regras de integridade
  * do banco. Coleta TODAS as falhas, imprime cada problema e sai com código 1
@@ -21,23 +21,22 @@ const ROOT = join(__dirname, '..');
 const QUESTOES_DIR = join(ROOT, 'assets', 'data', 'questoes');
 const ROTULO_IMAGENS_TS = join(ROOT, 'components', 'placas', 'rotuloImagens.ts');
 
-// Os 6 arquivos por matéria que compõem o banco.
+// Os 5 arquivos por matéria que compõem o banco (4 módulos oficiais da
+// Portaria SENATRAN 923/2025 + o arquivo de questões visuais).
 const ARQUIVOS = [
   'legislacao.json',
   'direcao_defensiva.json',
-  'primeiros_socorros.json',
-  'meio_ambiente.json',
   'produtos_perigosos.json',
+  'prevencao_incendio.json',
   'visuais.json',
 ];
 
-// Conjunto canônico das 5 matérias.
+// Conjunto canônico dos 4 módulos oficiais.
 const MATERIAS = [
   'legislacao',
   'direcao_defensiva',
-  'primeiros_socorros',
-  'meio_ambiente',
   'produtos_perigosos',
+  'prevencao_incendio',
 ];
 const MATERIAS_SET = new Set(MATERIAS);
 

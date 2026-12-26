@@ -1,7 +1,7 @@
 [
   {
     "id": "pri-001",
-    "materia": "primeiros_socorros",
+    "materia": "prevencao_incendio",
     "enunciado": "Qual é a primeira atitude ao chegar ao local de um acidente?",
     "alternativas": [
       "Mover todas as vítimas imediatamente",
@@ -15,7 +15,7 @@
   },
   {
     "id": "pri-002",
-    "materia": "primeiros_socorros",
+    "materia": "prevencao_incendio",
     "enunciado": "Qual é o número do serviço de atendimento móvel de urgência (SAMU)?",
     "alternativas": [
       "190",
@@ -29,7 +29,7 @@
   },
   {
     "id": "pri-003",
-    "materia": "primeiros_socorros",
+    "materia": "prevencao_incendio",
     "enunciado": "Diante de uma vítima inconsciente, o socorrista leigo deve primeiro:",
     "alternativas": [
       "Dar comida e bebida à vítima",
@@ -43,7 +43,7 @@
   },
   {
     "id": "pri-004",
-    "materia": "primeiros_socorros",
+    "materia": "prevencao_incendio",
     "enunciado": "Em uma hemorragia externa intensa, a medida inicial mais adequada é:",
     "alternativas": [
       "Comprimir diretamente o ferimento com pano limpo",
@@ -57,7 +57,7 @@
   },
   {
     "id": "pri-005",
-    "materia": "primeiros_socorros",
+    "materia": "prevencao_incendio",
     "enunciado": "Por que não se deve mover uma vítima com suspeita de fratura na coluna?",
     "alternativas": [
       "Porque atrapalha a fotografia da cena",
@@ -71,7 +71,7 @@
   },
   {
     "id": "pri-006",
-    "materia": "primeiros_socorros",
+    "materia": "prevencao_incendio",
     "enunciado": "Em uma queimadura por produto químico na pele, a conduta imediata é:",
     "alternativas": [
       "Passar pasta de dente no local",
@@ -85,7 +85,7 @@
   },
   {
     "id": "pri-007",
-    "materia": "primeiros_socorros",
+    "materia": "prevencao_incendio",
     "enunciado": "O kit de primeiros socorros do veículo serve para:",
     "alternativas": [
       "Substituir o atendimento médico definitivo",
@@ -99,7 +99,7 @@
   },
   {
     "id": "pri-008",
-    "materia": "primeiros_socorros",
+    "materia": "prevencao_incendio",
     "enunciado": "Ao encontrar uma vítima com objeto encravado (empalado) no corpo, deve-se:",
     "alternativas": [
       "Não retirar o objeto e imobilizá-lo no lugar",
@@ -113,7 +113,7 @@
   },
   {
     "id": "pri-009",
-    "materia": "primeiros_socorros",
+    "materia": "prevencao_incendio",
     "enunciado": "A sigla RCP, usada em emergências, significa:",
     "alternativas": [
       "Registro de Carga Perigosa",
@@ -127,7 +127,7 @@
   },
   {
     "id": "pri-010",
-    "materia": "primeiros_socorros",
+    "materia": "prevencao_incendio",
     "enunciado": "Diante de uma vítima em choque (pálida, fria e suando), a conduta adequada é:",
     "alternativas": [
       "Oferecer comida e bebida imediatamente",
@@ -141,7 +141,7 @@
   },
   {
     "id": "pri-011",
-    "materia": "primeiros_socorros",
+    "materia": "prevencao_incendio",
     "enunciado": "O principal cuidado do socorrista leigo em relação a si mesmo é:",
     "alternativas": [
       "Ignorar riscos para agir mais rápido",
@@ -155,7 +155,7 @@
   },
   {
     "id": "pri-012",
-    "materia": "primeiros_socorros",
+    "materia": "prevencao_incendio",
     "enunciado": "Ao prestar socorro, o leigo deve informar ao serviço de emergência, principalmente:",
     "alternativas": [
       "Local, número de vítimas e o que aconteceu",

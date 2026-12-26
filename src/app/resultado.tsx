@@ -24,9 +24,8 @@ const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const ROTULO_MATERIA: Record<Materia, string> = {
   legislacao: 'Legislação',
   direcao_defensiva: 'Direção Defensiva',
-  primeiros_socorros: 'Primeiros Socorros',
-  meio_ambiente: 'Meio Ambiente',
   produtos_perigosos: 'Produtos Perigosos',
+  prevencao_incendio: 'Prevenção e Incêndios',
 };
 
 // Nota de corte do MOPP: 70% para aprovação.
@@ -172,7 +171,7 @@ export default function ResultadoScreen() {
           <View className="gap-3 rounded-2xl border-2 border-brand-light bg-surface-muted p-5">
             <Text className="text-base leading-6 text-ink">
               {aprovado
-                ? 'Ótimo começo! Agora teste no banco completo com todas as 5 matérias e placas ONU para garantir sua aprovação.'
+                ? 'Ótimo começo! Agora teste no banco completo com todas as 4 matérias e placas ONU para garantir sua aprovação.'
                 : `Você errou ${qtdErros} ${
                     qtdErros === 1 ? 'questão' : 'questões'
                   }. Libere o modo Revisar Erros, todas as questões comentadas e as placas ONU para passar de primeira.`}

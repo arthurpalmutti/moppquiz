@@ -166,5 +166,47 @@
     "corretaIndex": 3,
     "explicacao": "Antes de viajar o condutor deve conferir documentos, sinalização, equipamentos e as condições do veículo e da carga.",
     "isFree": false
+  },
+  {
+    "id": "amb-002",
+    "materia": "legislacao",
+    "enunciado": "O descarte de resíduos de produtos perigosos deve ser feito:",
+    "alternativas": [
+      "Em qualquer lixo comum",
+      "Enterrado às margens da estrada",
+      "Em locais licenciados e conforme a legislação ambiental",
+      "Queimado a céu aberto"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "Resíduos perigosos exigem descarte em locais licenciados, seguindo a legislação ambiental para evitar contaminação.",
+    "isFree": true
+  },
+  {
+    "id": "amb-004",
+    "materia": "legislacao",
+    "enunciado": "O órgão ambiental deve ser acionado em um acidente com produto perigoso porque:",
+    "alternativas": [
+      "Avalia e orienta a contenção e a recuperação do dano ambiental",
+      "Fornece combustível para o veículo",
+      "Substitui o motorista na viagem",
+      "Paga a multa de trânsito do condutor"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O órgão ambiental orienta a contenção, a limpeza e a recuperação da área atingida, reduzindo os danos ao meio ambiente.",
+    "isFree": false
+  },
+  {
+    "id": "amb-011",
+    "materia": "legislacao",
+    "enunciado": "Quem responde pelos danos ambientais causados por um vazamento durante o transporte?",
+    "alternativas": [
+      "Ninguém, pois acidentes não geram responsabilidade",
+      "Apenas o pedestre que passava no local",
+      "Somente o órgão ambiental",
+      "A empresa transportadora e demais responsáveis pela carga"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A legislação ambiental responsabiliza a transportadora e os demais envolvidos pela reparação do dano causado.",
+    "isFree": false
   }
 ]

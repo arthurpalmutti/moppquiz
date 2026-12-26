@@ -184,7 +184,7 @@
     "titulo": "Emergências e meio ambiente",
     "descricao": "O que fazer em vazamentos e acidentes para proteger pessoas e natureza.",
     "isFree": false,
-    "materiaRelacionada": "meio_ambiente",
+    "materiaRelacionada": "produtos_perigosos",
     "cards": [
       {
         "titulo": "Primeiros passos no acidente",

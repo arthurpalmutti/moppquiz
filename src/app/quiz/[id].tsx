@@ -300,7 +300,6 @@ export default function QuizScreen() {
 const ROTULO_MATERIA: Record<Materia, string> = {
   legislacao: 'Legislação',
   direcao_defensiva: 'Direção Defensiva',
-  primeiros_socorros: 'Primeiros Socorros',
-  meio_ambiente: 'Meio Ambiente',
   produtos_perigosos: 'Produtos Perigosos',
+  prevencao_incendio: 'Prevenção e Incêndios',
 };

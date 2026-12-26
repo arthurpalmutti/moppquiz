@@ -28,11 +28,13 @@ const QTD_COMPLETO = 30;
  */
 const TERCEIRA_AMOSTRA_POR_MATERIA: Partial<Record<Materia, string>> = {
   legislacao: 'leg-003',
-  primeiros_socorros: 'pri-003',
-  meio_ambiente: 'amb-005',
   // v3: a amostra de produtos_perigosos agora termina em uma questão visual
   // (painel X88/1831, óleum) — a questão visual isFree desta matéria.
   produtos_perigosos: 'vis-028',
+  // v4: placeholder da amostra de prevencao_incendio usando ids migrados
+  // (pri-*) que já são isFree. Os ids definitivos (com uma questão inc-*
+  // prática de classe de fogo/extintor) são fixados em FEAT-004.
+  prevencao_incendio: 'pri-003',
 };
 
 /**
@@ -40,16 +42,18 @@ const TERCEIRA_AMOSTRA_POR_MATERIA: Partial<Record<Materia, string>> = {
  * ordem estável. Fixar os ids aqui desacopla a amostra da contagem de
  * questões `isFree` da matéria: algumas questões visuais são marcadas isFree
  * só para alimentar o pool gratuito do Simulado Rápido (ex.: vis-016, vis-020
- * em primeiros_socorros; vis-038 em meio_ambiente) e NÃO devem inflar a
+ * em prevencao_incendio; vis-038 em produtos_perigosos) e NÃO devem inflar a
  * degustação de matéria, que precisa ser sempre exatamente 3. O id listado em
  * TERCEIRA_AMOSTRA_POR_MATERIA é forçado para a última posição; os demais
  * mantêm ordem crescente de id. direcao_defensiva (grátis) fica de fora.
  */
 const AMOSTRA_IDS_POR_MATERIA: Partial<Record<Materia, readonly string[]>> = {
   legislacao: ['leg-001', 'leg-002', 'leg-003'],
-  primeiros_socorros: ['pri-001', 'pri-002', 'pri-003'],
-  meio_ambiente: ['amb-001', 'amb-002', 'amb-005'],
   produtos_perigosos: ['pro-001', 'pro-004', 'vis-028'],
+  // v4: placeholder usando ids migrados (pri-*) que já são isFree, para que o
+  // mapa compile e referencie questões existentes. Os ids definitivos da
+  // amostra de prevencao_incendio são fixados em FEAT-004.
+  prevencao_incendio: ['pri-001', 'pri-002', 'pri-003'],
 };
 
 // Matérias que, para o usuário gratuito, abrem apenas a amostra de 3 questões.

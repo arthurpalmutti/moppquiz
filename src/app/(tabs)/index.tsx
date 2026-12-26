@@ -21,17 +21,24 @@ import type { Materia } from '@/types';
 const TOTAL_GUIAS = 5;
 
 // Matérias exibidas na Home com rótulo e gating. Só direcao_defensiva é aberta;
-// as outras quatro são Pro (espelha Simulados e Guia).
+// as outras três são Pro (espelha Simulados e Guia).
 const MATERIAS: {
   valor: Materia;
   rotulo: string;
   pro: boolean;
 }[] = [
-  { valor: 'legislacao', rotulo: 'Legislação', pro: true },
+  { valor: 'legislacao', rotulo: 'Legislação de Trânsito', pro: true },
   { valor: 'direcao_defensiva', rotulo: 'Direção Defensiva', pro: false },
-  { valor: 'primeiros_socorros', rotulo: 'Primeiros Socorros', pro: true },
-  { valor: 'meio_ambiente', rotulo: 'Meio Ambiente', pro: true },
-  { valor: 'produtos_perigosos', rotulo: 'Produtos Perigosos', pro: true },
+  {
+    valor: 'produtos_perigosos',
+    rotulo: 'Movimentação de Produtos Perigosos',
+    pro: true,
+  },
+  {
+    valor: 'prevencao_incendio',
+    rotulo: 'Prevenção e Combate a Incêndios',
+    pro: true,
+  },
 ];
 
 type DadosHome = {
@@ -117,6 +124,14 @@ export default function InicioScreen() {
         }
         for (const resultado of historico) {
           for (const r of resultado.respostas) {
+            // Tolerância a histórico anterior ao remodelo v4: a matéria é
+            // SEMPRE resolvida pelo banco atual (porMateriaId), nunca pela
+            // matéria gravada no ResultadoSimulado — que pode carregar um slug
+            // antigo ('meio_ambiente'/'primeiros_socorros'). Ids migrados
+            // apontam para o novo slug automaticamente; ids que não existem
+            // mais no banco retornam undefined e são ignorados. O
+            // `acc[materia]` extra garante que nenhum slug fora das MATERIAS
+            // atuais indexe o acumulador Record<Materia,...>.
             const materia = porMateriaId.get(r.questaoId);
             if (materia && acc[materia]) {
               acc[materia].total += 1;

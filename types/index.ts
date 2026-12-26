@@ -1,13 +1,13 @@
 // Tipos centrais do domínio do Simulado MOPP.
 // Todo o texto voltado ao usuário final é em pt-BR.
 
-// As cinco matérias cobradas no curso/prova MOPP.
+// Os quatro módulos oficiais do curso MOPP (grade de 50h), conforme a Portaria
+// SENATRAN 923/2025. Esta união é a única fonte da verdade das matérias.
 export type Materia =
   | 'legislacao'
   | 'direcao_defensiva'
-  | 'primeiros_socorros'
-  | 'meio_ambiente'
-  | 'produtos_perigosos';
+  | 'produtos_perigosos'
+  | 'prevencao_incendio';
 
 // Uma questão do simulado.
 export interface Questao {
