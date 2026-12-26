@@ -1,10 +1,12 @@
 # Imagens oficiais dos rótulos de risco (ABNT NBR 7500)
 
 Este diretório guarda os PNGs oficiais dos 15 rótulos de risco (losangos de
-classe/subclasse). Enquanto os arquivos não estiverem presentes, o app
-renderiza o **fallback em SVG** (vetor) desenhado em
-`components/placas/RotuloRisco.tsx` — nenhum arquivo ausente é referenciado,
-então o bundler do Metro continua funcionando normalmente.
+classe/subclasse). Os 15 arquivos já estão presentes e **ativos**: o app
+renderiza a imagem oficial via `components/placas/rotuloImagens.ts`
+(`PLACA_IMAGENS`). O **fallback em SVG** (vetor) desenhado em
+`components/placas/RotuloRisco.tsx` continua disponível para qualquer classe
+que não tenha PNG registrado, garantindo que o bundler do Metro nunca referencie
+um arquivo ausente.
 
 ## Arquivos esperados (nomes exatos)
 
@@ -38,18 +40,17 @@ Observe o mapeamento de ponto para sublinhado no nome: a classe `4.1` vira
 - As imagens são exibidas com `resizeMode="contain"`, então proporção quadrada
   evita distorção e mantém o losango centralizado.
 
-## Como ativar as imagens
+## Manutenção das imagens
 
-1. Adicione os PNGs neste diretório com os nomes exatos da tabela acima (pode
-   adicionar só algumas classes de cada vez).
-2. Abra `components/placas/rotuloImagens.ts` e **descomente** as linhas
-   `require('@/assets/images/placas/classe_X.png')` correspondentes aos
-   arquivos que você adicionou.
+Os 15 PNGs já estão registrados em `components/placas/rotuloImagens.ts`, cada
+classe com seu `require('@/assets/images/placas/classe_X.png')`. Para trocar uma
+imagem, basta substituir o PNG no diretório mantendo o mesmo nome exato da
+tabela acima.
 
 O componente `RotuloRisco` consulta o mapa `PLACA_IMAGENS`: se a classe tiver
 um PNG registrado, renderiza `<Image resizeMode="contain" />`; caso contrário,
 cai no fallback em SVG.
 
-> Importante: nunca descomente uma linha `require()` sem ter o PNG
-> correspondente no diretório — um `require()` de arquivo inexistente quebra o
-> bundler do Metro.
+> Importante: nunca registre uma linha `require()` em `rotuloImagens.ts` sem ter
+> o PNG correspondente no diretório — um `require()` de arquivo inexistente
+> quebra o bundler do Metro.
