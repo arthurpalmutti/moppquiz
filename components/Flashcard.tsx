@@ -36,6 +36,12 @@ export function Flashcard({ placa, bloqueada = false, onBloqueada }: FlashcardPr
 
   const corBarra = placa.cor ?? '#1D4ED8';
 
+  // Identificador exibido na frente/cadeado: a classe (rótulo) ou o número ONU
+  // (painel). O número ONU só existe no painel; no rótulo fica indefinido.
+  const identificador =
+    placa.tipo === 'rotulo' ? `Classe ${placa.classe}` : `ONU ${placa.numeroOnu}`;
+  const numeroOnu = placa.tipo === 'painel' ? placa.numeroOnu : undefined;
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -53,7 +59,7 @@ export function Flashcard({ placa, bloqueada = false, onBloqueada }: FlashcardPr
         <View className="flex-1 items-center justify-center gap-2 px-4 py-6">
           <Ionicons name="lock-closed" color="#475569" size={32} />
           <Text className="text-center text-base font-bold text-ink">
-            {placa.classe}
+            {identificador}
           </Text>
           <View className="rounded-full bg-brand-light px-3 py-1">
             <Text className="text-xs font-bold text-white">PRO</Text>
@@ -66,17 +72,17 @@ export function Flashcard({ placa, bloqueada = false, onBloqueada }: FlashcardPr
         <View className="flex-1 gap-2 px-4 py-5">
           <Text className="text-lg font-bold text-ink">{placa.nome}</Text>
           <Text className="text-sm font-semibold text-ink-muted">
-            {placa.classe}
+            {identificador}
           </Text>
           <Text className="text-sm text-ink">Risco: {placa.risco}</Text>
-          {placa.numeroOnu ? (
-            <Text className="text-sm text-ink">Número ONU: {placa.numeroOnu}</Text>
+          {numeroOnu ? (
+            <Text className="text-sm text-ink">Número ONU: {numeroOnu}</Text>
           ) : null}
         </View>
       ) : (
         <View className="flex-1 items-center justify-center gap-2 px-4 py-6">
           <Text className="text-center text-sm font-semibold text-ink-muted">
-            {placa.classe}
+            {identificador}
           </Text>
           <Text className="text-center text-xl font-bold text-ink">
             {placa.nome}

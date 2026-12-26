@@ -1,0 +1,227 @@
+[
+  {
+    "slug": "como-ler-placas",
+    "titulo": "Como ler as placas",
+    "descricao": "Entenda o painel de segurança e os rótulos de risco em poucos minutos.",
+    "isFree": true,
+    "materiaRelacionada": "produtos_perigosos",
+    "cards": [
+      {
+        "titulo": "O painel laranja",
+        "bullets": [
+          "Número de cima: número de risco.",
+          "Número de baixo: número ONU do produto.",
+          "Fica na frente e atrás do veículo."
+        ],
+        "macete": "Em cima o perigo, embaixo o produto."
+      },
+      {
+        "titulo": "O número de risco",
+        "bullets": [
+          "Primeiro algarismo: perigo principal.",
+          "Algarismo repetido intensifica o risco (33 = muito inflamável).",
+          "Letra X na frente: não use água."
+        ],
+        "macete": "Viu X, esqueça a água."
+      },
+      {
+        "titulo": "O rótulo de risco (losango)",
+        "bullets": [
+          "Losango com símbolo, cor e número da classe.",
+          "A cor indica o tipo de perigo.",
+          "Fica colado na carga ou na embalagem."
+        ],
+        "macete": "Losango = classe do produto."
+      },
+      {
+        "titulo": "Juntando as informações",
+        "bullets": [
+          "Painel diz o produto e o perigo.",
+          "Rótulo diz a classe de risco.",
+          "A ficha de emergência completa os detalhes."
+        ],
+        "macete": "Painel + rótulo + ficha = produto identificado."
+      }
+    ]
+  },
+  {
+    "slug": "produtos-perigosos",
+    "titulo": "Produtos perigosos",
+    "descricao": "As nove classes de risco e os cuidados básicos no transporte.",
+    "isFree": false,
+    "materiaRelacionada": "produtos_perigosos",
+    "cards": [
+      {
+        "titulo": "As nove classes",
+        "bullets": [
+          "Classe 1: explosivos. Classe 2: gases.",
+          "Classe 3: líquidos inflamáveis. 4: sólidos inflamáveis.",
+          "5: oxidantes. 6: tóxicos. 7: radioativos. 8: corrosivos. 9: diversos."
+        ],
+        "macete": "Decore a ordem: explode, gaseia, queima, oxida, intoxica, irradia, corrói."
+      },
+      {
+        "titulo": "Número ONU e número de risco",
+        "bullets": [
+          "Número ONU identifica a substância.",
+          "Número de risco resume o perigo.",
+          "Os dois juntos agilizam a resposta em acidente."
+        ],
+        "macete": "ONU é o RG do produto."
+      },
+      {
+        "titulo": "Segregação de cargas",
+        "bullets": [
+          "Produtos incompatíveis não viajam juntos.",
+          "Misturas podem causar fogo ou gases tóxicos.",
+          "Siga sempre a tabela de incompatibilidade."
+        ],
+        "macete": "Na dúvida, separe."
+      },
+      {
+        "titulo": "Equipamentos obrigatórios",
+        "bullets": [
+          "EPI compatível com o produto.",
+          "Kit de emergência e extintores.",
+          "Sinalização (rótulo e painel) em dia."
+        ],
+        "macete": "Sem EPI e sinalização, não sai da garagem."
+      }
+    ]
+  },
+  {
+    "slug": "legislacao-documentos",
+    "titulo": "Legislação e documentos",
+    "descricao": "O que a fiscalização pode exigir e quais documentos levar.",
+    "isFree": false,
+    "materiaRelacionada": "legislacao",
+    "cards": [
+      {
+        "titulo": "Documentos do condutor",
+        "bullets": [
+          "CNH na categoria compatível com o veículo.",
+          "Certificado do curso MOPP válido.",
+          "Curso MOPP vale 5 anos."
+        ],
+        "macete": "MOPP vencido = não pode transportar."
+      },
+      {
+        "titulo": "Documentos da carga",
+        "bullets": [
+          "Ficha de emergência do produto.",
+          "Envelope para o transporte.",
+          "Documento fiscal da mercadoria."
+        ],
+        "macete": "Ficha de emergência anda sempre junto."
+      },
+      {
+        "titulo": "Quem regulamenta",
+        "bullets": [
+          "ANTT regula o transporte rodoviário.",
+          "Resolução ANTT 5.998/2022 é a referência.",
+          "CONTRAN e CTB tratam do trânsito."
+        ],
+        "macete": "Produto perigoso na estrada é assunto da ANTT."
+      },
+      {
+        "titulo": "Proibições comuns",
+        "bullets": [
+          "Nada de passageiros estranhos à operação.",
+          "Estacionar longe de aglomerações.",
+          "Conferir tudo antes de sair."
+        ],
+        "macete": "Carro de produto perigoso não é lotação."
+      }
+    ]
+  },
+  {
+    "slug": "direcao-defensiva",
+    "titulo": "Direção defensiva",
+    "descricao": "Como prever riscos e dirigir com segurança com carga pesada.",
+    "isFree": false,
+    "materiaRelacionada": "direcao_defensiva",
+    "cards": [
+      {
+        "titulo": "Os cinco elementos",
+        "bullets": [
+          "Conhecimento, atenção e previsão.",
+          "Decisão e habilidade.",
+          "Juntos evitam o acidente antes dele acontecer."
+        ],
+        "macete": "Prever o erro dos outros é meio caminho andado."
+      },
+      {
+        "titulo": "Distância e frenagem",
+        "bullets": [
+          "Carga pesada precisa de mais espaço para parar.",
+          "Mantenha boa distância de seguimento.",
+          "Na chuva, reduza e aumente a distância."
+        ],
+        "macete": "Quanto mais peso, mais longe freia."
+      },
+      {
+        "titulo": "Descidas longas",
+        "bullets": [
+          "Use o freio motor e marcha reduzida.",
+          "Nunca desça em ponto morto.",
+          "Evite depender só do freio de serviço."
+        ],
+        "macete": "Ponto morto na descida é receita de acidente."
+      },
+      {
+        "titulo": "Fadiga e distração",
+        "bullets": [
+          "Sentiu sono, pare em local seguro.",
+          "Celular ao volante tira a atenção.",
+          "Cheque o ponto cego antes de mudar de faixa."
+        ],
+        "macete": "Cansado não se dirige, se descansa."
+      }
+    ]
+  },
+  {
+    "slug": "emergencias-meio-ambiente",
+    "titulo": "Emergências e meio ambiente",
+    "descricao": "O que fazer em vazamentos e acidentes para proteger pessoas e natureza.",
+    "isFree": false,
+    "materiaRelacionada": "meio_ambiente",
+    "cards": [
+      {
+        "titulo": "Primeiros passos no acidente",
+        "bullets": [
+          "Sinalize e isole a área.",
+          "Garanta a própria segurança primeiro.",
+          "Acione a emergência com informações claras."
+        ],
+        "macete": "Segurança primeiro: socorrista ferido não ajuda."
+      },
+      {
+        "titulo": "Contenção de vazamento",
+        "bullets": [
+          "Pare em local seguro ao notar gotejamento.",
+          "Impeça o produto de chegar à água e à drenagem.",
+          "Nunca siga viagem vazando."
+        ],
+        "macete": "Vazou, parou e conteve."
+      },
+      {
+        "titulo": "Proteção ambiental",
+        "bullets": [
+          "Produto no solo contamina o lençol freático.",
+          "Descarte resíduos só em locais licenciados.",
+          "Acione o órgão ambiental no acidente."
+        ],
+        "macete": "O rio não tem botão de desfazer."
+      },
+      {
+        "titulo": "Quem chamar",
+        "bullets": [
+          "192 SAMU, 193 Bombeiros, 190 Polícia.",
+          "Órgão ambiental para o dano à natureza.",
+          "Use a ficha de emergência para orientar."
+        ],
+        "macete": "192 salva vida, 193 controla o fogo."
+      }
+    ]
+  }
+]

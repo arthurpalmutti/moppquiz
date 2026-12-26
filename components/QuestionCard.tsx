@@ -40,7 +40,7 @@ export function QuestionCard({
             letra={LETRAS[index] ?? String(index + 1)}
             texto={alternativa}
             respondida={respondida}
-            correta={index === questao.respostaCorreta}
+            correta={index === questao.corretaIndex}
             escolhida={index === escolhaIndex}
             onPress={() => onEscolher(index)}
           />

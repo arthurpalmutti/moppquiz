@@ -17,7 +17,12 @@ import type {
 } from '@/types';
 
 // Modos válidos aceitos pelo parâmetro de rota [id].
-const MODOS_VALIDOS: ModoSimulado[] = ['rapido', 'completo', 'materia'];
+const MODOS_VALIDOS: ModoSimulado[] = [
+  'rapido',
+  'completo',
+  'materia',
+  'revisao_erros',
+];
 
 function normalizarModo(id: string | undefined): ModoSimulado {
   return MODOS_VALIDOS.includes(id as ModoSimulado)
@@ -103,7 +108,7 @@ export default function QuizScreen() {
     respostasRef.current.push({
       questaoId: questao.id,
       escolhaIndex: index,
-      correta: index === questao.respostaCorreta,
+      correta: index === questao.corretaIndex,
     });
   };
 

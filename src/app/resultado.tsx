@@ -104,7 +104,7 @@ export default function ResultadoScreen() {
             return null;
           }
           const respostaCorretaTexto =
-            questao.alternativas[questao.respostaCorreta];
+            questao.alternativas[questao.corretaIndex];
           const escolhaTexto = questao.alternativas[resposta.escolhaIndex];
           return (
             <View
@@ -134,7 +134,7 @@ export default function ResultadoScreen() {
               {!resposta.correta ? (
                 <View className="rounded-xl bg-surface-muted px-3 py-2">
                   <Text className="text-sm font-semibold text-ink">
-                    Resposta correta: {LETRAS[questao.respostaCorreta] ?? '?'}
+                    Resposta correta: {LETRAS[questao.corretaIndex] ?? '?'}
                     {respostaCorretaTexto ? ` — ${respostaCorretaTexto}` : ''}
                   </Text>
                 </View>

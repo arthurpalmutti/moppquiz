@@ -1,11 +1,13 @@
 // Lógica pura do simulado: seleção de questões por modo e cálculo de resultado.
 // Também expõe helpers para carregar os datasets JSON empacotados no app.
 
+import guiaData from '../assets/data/guia.json';
 import questoesData from '../assets/data/questoes.json';
 import placasData from '../assets/data/placas.json';
 
 import type {
   ModoSimulado,
+  GuiaModulo,
   Materia,
   Placa,
   Questao,
@@ -31,6 +33,7 @@ function embaralhar<T>(itens: T[]): T[] {
  * - 'rapido'  => até 10 questões quaisquer
  * - 'completo' => até 30 questões quaisquer
  * - 'materia' => todas as questões da matéria informada em opts.materia
+ * - 'revisao_erros' => apenas as questões cujos ids estão em opts.errosIds
  *
  * As questões são embaralhadas e então cortadas no alvo. Quando existem menos
  * questões do que o alvo (ex.: 'completo' pede 30 mas só há 15 cadastradas),
@@ -46,12 +49,27 @@ function embaralhar<T>(itens: T[]): T[] {
 export function selecionarQuestoes(
   todas: Questao[],
   modo: ModoSimulado,
-  opts?: { materia?: Materia; quantidade?: number; somenteGratis?: boolean }
+  opts?: {
+    materia?: Materia;
+    quantidade?: number;
+    somenteGratis?: boolean;
+    errosIds?: string[];
+  }
 ): Questao[] {
   // Restringe ao acervo gratuito quando o usuário não tem acesso Pro.
   const acervo = opts?.somenteGratis
     ? todas.filter((q) => q.isFree)
     : todas;
+
+  if (modo === 'revisao_erros') {
+    // Revisão de erros: devolve as questões cujos ids foram errados antes.
+    // Preserva a ordem da lista de ids e ignora ids sem questão correspondente.
+    const porId = new Map(acervo.map((q) => [q.id, q]));
+    const ids = opts?.errosIds ?? [];
+    return ids
+      .map((id) => porId.get(id))
+      .filter((q): q is Questao => q !== undefined);
+  }
 
   if (modo === 'materia') {
     const materia = opts?.materia;
@@ -99,4 +117,9 @@ export function loadQuestoes(): Questao[] {
 // Carrega as placas empacotadas, tipadas como Placa[].
 export function loadPlacas(): Placa[] {
   return placasData as unknown as Placa[];
+}
+
+// Carrega os módulos do Guia Rápido empacotados, tipados como GuiaModulo[].
+export function loadGuia(): GuiaModulo[] {
+  return guiaData as unknown as GuiaModulo[];
 }
