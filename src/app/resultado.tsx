@@ -1,9 +1,17 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '@/components/PrimaryButton';
+import { usePaywall } from '@/components/PaywallProvider';
 import { loadQuestoes } from '@/lib/quiz';
 import { getHistorico } from '@/lib/storage';
 import type { Questao, ResultadoSimulado } from '@/types';
@@ -11,13 +19,16 @@ import type { Questao, ResultadoSimulado } from '@/types';
 // Letras indicadoras das alternativas.
 const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
-// Percentual mínimo para considerar o simulado como aprovado.
+// Nota de corte do MOPP: 70% para aprovação.
 const PERCENTUAL_APROVACAO = 70;
 
 export default function ResultadoScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const { abrirPaywall, isPro } = usePaywall();
   const [carregando, setCarregando] = useState(true);
   const [resultado, setResultado] = useState<ResultadoSimulado | null>(null);
+  // Lista de questões erradas começa recolhida para não empurrar as ações.
+  const [listaAberta, setListaAberta] = useState(false);
 
   // Mapa de questões por id para montar a revisão com enunciado e explicação.
   const questoesPorId = useMemo(() => {
@@ -42,6 +53,13 @@ export default function ResultadoScreen() {
       ativo = false;
     };
   }, [id]);
+
+  // Erros DESTA sessão: derivados das respostas (correta === false), sem
+  // depender da lista persistida de erros (que a revisao_erros consome).
+  const errosSessao = useMemo(
+    () => resultado?.respostas.filter((r) => !r.correta) ?? [],
+    [resultado],
+  );
 
   if (carregando) {
     return (
@@ -75,89 +93,143 @@ export default function ResultadoScreen() {
       ? Math.round((resultado.acertos / resultado.total) * 100)
       : 0;
   const aprovado = percentual >= PERCENTUAL_APROVACAO;
+  const qtdErros = errosSessao.length;
 
   return (
     <SafeAreaView edges={['bottom']} className="flex-1 bg-surface">
       <ScrollView
         contentContainerClassName="gap-5 px-5 py-6"
-        contentContainerStyle={{ paddingBottom: 24 }}
+        contentContainerStyle={{ paddingTop: 16, paddingBottom: 24 }}
       >
+        {/* Placar + badge da nota de corte (70%). */}
         <View
           className={`items-center gap-2 rounded-2xl p-6 ${
             aprovado ? 'bg-success' : 'bg-danger'
           }`}
         >
-          <Text className="text-lg font-semibold text-white">
-            {aprovado ? 'Aprovado!' : 'Continue treinando'}
-          </Text>
           <Text className="text-5xl font-bold text-white">{percentual}%</Text>
           <Text className="text-base text-white">
             {resultado.acertos} de {resultado.total} acertos
           </Text>
+          <Text className="mt-1 text-center text-base font-semibold text-white">
+            {aprovado
+              ? 'Aprovado neste simulado!'
+              : 'Faltou pouco! Na prova do MOPP você precisa de 70%'}
+          </Text>
         </View>
 
-        <Text className="text-xl font-bold text-ink">Revisão das questões</Text>
+        {/* Cartão de conversão: só para quem não é Pro, abaixo do placar e sem
+            bloquear a visualização do resultado. */}
+        {!isPro ? (
+          <View className="gap-3 rounded-2xl border-2 border-brand-light bg-surface-muted p-5">
+            <Text className="text-base leading-6 text-ink">
+              {aprovado
+                ? 'Ótimo começo! Agora teste no banco completo com todas as 5 matérias e placas ONU para garantir sua aprovação.'
+                : `Você errou ${qtdErros} ${
+                    qtdErros === 1 ? 'questão' : 'questões'
+                  }. Libere o modo Revisar Erros, todas as questões comentadas e as placas ONU para passar de primeira.`}
+            </Text>
+            <PrimaryButton
+              rotulo="Liberar Acesso Completo — R$ 29,90"
+              onPress={() => abrirPaywall('default')}
+            />
+          </View>
+        ) : null}
 
-        {resultado.respostas.map((resposta, idx) => {
-          const questao = questoesPorId.get(resposta.questaoId);
-          if (!questao) {
-            return null;
-          }
-          const respostaCorretaTexto =
-            questao.alternativas[questao.corretaIndex];
-          const escolhaTexto = questao.alternativas[resposta.escolhaIndex];
-          return (
-            <View
-              key={resposta.questaoId}
-              className="gap-3 rounded-2xl border-2 border-surface-border bg-surface p-4"
+        {/* Ação de revisar os erros desta sessão. */}
+        {qtdErros > 0 ? (
+          <PrimaryButton
+            rotulo={`Revisar as ${qtdErros} ${
+              qtdErros === 1 ? 'questão que errei' : 'questões que errei'
+            }`}
+            variante="secundario"
+            icone={<Ionicons name="refresh" color="#1D4ED8" size={22} />}
+            onPress={() => {
+              if (!isPro) {
+                abrirPaywall('revisao_erros');
+                return;
+              }
+              router.push('/quiz/revisao_erros');
+            }}
+          />
+        ) : null}
+
+        {/* Lista recolhível das questões erradas nesta sessão. */}
+        {qtdErros > 0 ? (
+          <View className="gap-3">
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Ver questões que errei"
+              onPress={() => setListaAberta((v) => !v)}
+              className="min-h-[52px] flex-row items-center justify-between rounded-2xl border-2 border-surface-border bg-surface px-5 py-4 active:bg-surface-muted"
             >
-              <View className="flex-row items-start gap-2">
-                <Text className="text-sm font-bold text-ink-muted">
-                  {idx + 1}.
-                </Text>
-                <Text className="flex-1 text-base font-semibold text-ink">
-                  {questao.enunciado}
-                </Text>
-              </View>
+              <Text className="text-base font-bold text-ink">
+                Questões que errei ({qtdErros})
+              </Text>
+              <Ionicons
+                name={listaAberta ? 'chevron-up' : 'chevron-down'}
+                color="#475569"
+                size={22}
+              />
+            </Pressable>
 
-              <View
-                className={`rounded-xl px-3 py-2 ${
-                  resposta.correta ? 'bg-success' : 'bg-danger'
-                }`}
-              >
-                <Text className="text-sm font-semibold text-white">
-                  Sua resposta: {LETRAS[resposta.escolhaIndex] ?? '?'}
-                  {escolhaTexto ? ` — ${escolhaTexto}` : ''}
-                </Text>
-              </View>
+            {listaAberta
+              ? errosSessao.map((resposta, idx) => {
+                  const questao = questoesPorId.get(resposta.questaoId);
+                  if (!questao) {
+                    return null;
+                  }
+                  const gabaritoTexto =
+                    questao.alternativas[questao.corretaIndex];
+                  const escolhaTexto =
+                    questao.alternativas[resposta.escolhaIndex];
+                  return (
+                    <View
+                      key={resposta.questaoId}
+                      className="gap-3 rounded-2xl border-2 border-surface-border bg-surface p-4"
+                    >
+                      <View className="flex-row items-start gap-2">
+                        <Text className="text-sm font-bold text-ink-muted">
+                          {idx + 1}.
+                        </Text>
+                        <Text className="flex-1 text-base font-semibold text-ink">
+                          {questao.enunciado}
+                        </Text>
+                      </View>
 
-              {!resposta.correta ? (
-                <View className="rounded-xl bg-surface-muted px-3 py-2">
-                  <Text className="text-sm font-semibold text-ink">
-                    Resposta correta: {LETRAS[questao.corretaIndex] ?? '?'}
-                    {respostaCorretaTexto ? ` — ${respostaCorretaTexto}` : ''}
-                  </Text>
-                </View>
-              ) : null}
+                      <View className="rounded-xl bg-danger px-3 py-2">
+                        <Text className="text-sm font-semibold text-white">
+                          Sua resposta: {LETRAS[resposta.escolhaIndex] ?? '?'}
+                          {escolhaTexto ? ` — ${escolhaTexto}` : ''}
+                        </Text>
+                      </View>
 
-              <View className="gap-1">
-                <Text className="text-sm font-bold text-ink">Explicação</Text>
-                <Text className="text-sm leading-5 text-ink-muted">
-                  {questao.explicacao}
-                </Text>
-              </View>
-            </View>
-          );
-        })}
+                      <View className="rounded-xl bg-success px-3 py-2">
+                        <Text className="text-sm font-semibold text-white">
+                          Gabarito: {LETRAS[questao.corretaIndex] ?? '?'}
+                          {gabaritoTexto ? ` — ${gabaritoTexto}` : ''}
+                        </Text>
+                      </View>
+
+                      <View className="gap-1">
+                        <Text className="text-sm font-bold text-ink">
+                          Explicação
+                        </Text>
+                        <Text className="text-sm leading-5 text-ink-muted">
+                          {questao.explicacao}
+                        </Text>
+                      </View>
+                    </View>
+                  );
+                })
+              : null}
+          </View>
+        ) : null}
 
         <View className="gap-3 pt-2">
           <PrimaryButton
-            rotulo="Refazer"
-            onPress={() => router.replace('/simulados')}
-          />
-          <PrimaryButton
-            rotulo="Início"
-            variante="secundario"
+            rotulo="Voltar ao Início"
+            variante={isPro ? 'primario' : 'secundario'}
             onPress={() => router.replace('/')}
           />
         </View>
