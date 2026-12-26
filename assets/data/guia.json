@@ -100,10 +100,10 @@
         "titulo": "Documentos do condutor",
         "bullets": [
           "CNH na categoria compatível com o veículo.",
-          "Certificado do curso MOPP válido.",
-          "Curso MOPP vale 5 anos."
+          "Certificado do curso MOPP concluído.",
+          "A Res. CONTRAN 1.020/2025 acabou com a validade legal de 5 anos."
         ],
-        "macete": "MOPP vencido = não pode transportar."
+        "macete": "Sem validade legal de 5 anos; a empresa pode exigir curso recente."
       },
       {
         "titulo": "Documentos da carga",

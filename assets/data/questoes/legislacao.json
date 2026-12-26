@@ -44,15 +44,15 @@
   {
     "id": "leg-004",
     "materia": "legislacao",
-    "enunciado": "Qual a validade do curso MOPP para que o condutor continue habilitado a transportar produtos perigosos?",
+    "enunciado": "Pela Resolução CONTRAN 1.020/2025, qual é o prazo de validade legal do curso MOPP para transportar produtos perigosos?",
     "alternativas": [
       "Dez anos",
       "Sem prazo de validade",
       "Dois anos",
       "Cinco anos"
     ],
-    "corretaIndex": 3,
-    "explicacao": "O curso MOPP tem validade de cinco anos; após esse período o condutor precisa fazer o curso de atualização.",
+    "corretaIndex": 1,
+    "explicacao": "A Resolução CONTRAN 1.020/2025 acabou com o prazo legal de cinco anos e com a reciclagem obrigatória do MOPP; a renovação quinquenal só continua para condutores de veículos de emergência. A empresa ainda pode exigir curso recente por política interna.",
     "isFree": false
   },
   {
@@ -66,7 +66,7 @@
       "Categoria B para qualquer caminhão"
     ],
     "corretaIndex": 0,
-    "explicacao": "O condutor precisa da CNH na categoria compatível com o veículo (C, D ou E) e do curso MOPP dentro da validade.",
+    "explicacao": "O condutor precisa da CNH na categoria compatível com o veículo (C, D ou E) e do curso MOPP concluído. Desde a Resolução CONTRAN 1.020/2025 o curso não tem mais validade legal de cinco anos, mas a empresa pode exigir curso recente por política interna.",
     "isFree": false
   },
   {

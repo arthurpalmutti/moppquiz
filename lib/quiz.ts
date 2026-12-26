@@ -20,6 +20,25 @@ const QTD_RAPIDO = 10;
 const QTD_COMPLETO = 30;
 
 /**
+ * Critério oficial de aprovação (Res. CONTRAN 1.020/2025 + Portaria SENATRAN
+ * 923/2025): a prova teórica do DETRAN tem 30 questões e aprova com no mínimo
+ * 20 acertos (~67%). Para simulados menores (Rápido, amostra de matéria) não há
+ * critério legal; usamos o mesmo piso proporcional de 67%.
+ *
+ * - total === 30 (prova completa) => aprovado quando acertos >= 20.
+ * - demais totais => aprovado quando acertos/total >= 0,67.
+ */
+export function aprovadoNoSimulado(acertos: number, total: number): boolean {
+  if (total <= 0) {
+    return false;
+  }
+  if (total === QTD_COMPLETO) {
+    return acertos >= 20;
+  }
+  return acertos / total >= 0.67;
+}
+
+/**
  * Id da 3ª questão da amostra grátis por matéria (a questão mais realista e
  * rica em conteúdo, com explicação comentada). Na amostra de matéria para o
  * usuário gratuito, essa questão é forçada para a ÚLTIMA posição, mantendo as

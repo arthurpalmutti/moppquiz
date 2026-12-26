@@ -203,8 +203,14 @@ export default function InicioScreen() {
         <View className="gap-1">
           <Text className="text-3xl font-bold text-ink">Simulado MOPP</Text>
           <Text className="text-base text-ink-muted">
-            Seu preparo para a prova, rápido e 100% offline.
+            Seu preparo para a prova, rápido e 100% offline. Meta: 20 de 30
+            acertos (67%); mire 70%+.
           </Text>
+          <View className="mt-1 self-start rounded-full bg-surface-muted px-3 py-1">
+            <Text className="text-xs font-semibold text-ink-muted">
+              Atualizado · Res. CONTRAN 1.020/2025
+            </Text>
+          </View>
         </View>
 
         {/* (1) Cartão de Prontidão. */}
