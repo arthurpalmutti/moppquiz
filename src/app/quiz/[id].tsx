@@ -159,11 +159,11 @@ export default function QuizScreen() {
           Questão exclusiva do Pro
         </Text>
         <Text className="text-center text-base text-ink-muted">
-          Assine o Pro para liberar todas as questões dos simulados.
+          Libere o acesso completo para ver todas as questões dos simulados.
         </Text>
         <View className="w-full max-w-xs gap-3">
           <PrimaryButton
-            rotulo="Assinar o Pro"
+            rotulo="Liberar Acesso Completo"
             onPress={() => abrirPaywall('default')}
           />
           <PrimaryButton

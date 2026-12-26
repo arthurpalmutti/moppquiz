@@ -87,7 +87,7 @@ export function Flashcard({
       accessibilityRole="button"
       accessibilityLabel={
         bloqueada
-          ? `Placa bloqueada: ${placa.nome}. Toque para assinar.`
+          ? `Placa bloqueada: ${placa.nome}. Toque para liberar o acesso completo.`
           : virada
             ? `${placa.nome}. Toque para voltar.`
             : `${placa.nome}. Toque para ver o significado.`
