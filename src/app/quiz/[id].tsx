@@ -60,7 +60,7 @@ export default function QuizScreen() {
   if (questao && !questao.isFree && !isPro) {
     return (
       <SafeAreaView
-        edges={['top', 'bottom']}
+        edges={['bottom']}
         className="flex-1 items-center justify-center gap-4 bg-surface px-6"
       >
         <Ionicons name="lock-closed" color="#475569" size={40} />
@@ -85,7 +85,7 @@ export default function QuizScreen() {
   if (total === 0 || !questao) {
     return (
       <SafeAreaView
-        edges={['top', 'bottom']}
+        edges={['bottom']}
         className="flex-1 items-center justify-center bg-surface px-6"
       >
         <Text className="text-center text-lg text-ink-muted">
@@ -142,7 +142,7 @@ export default function QuizScreen() {
   const respondida = escolhaIndex !== null;
 
   return (
-    <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-surface">
+    <SafeAreaView edges={['bottom']} className="flex-1 bg-surface">
       <ScrollView
         contentContainerClassName="gap-5 px-5 py-6"
         contentContainerStyle={{ paddingBottom: 24 }}

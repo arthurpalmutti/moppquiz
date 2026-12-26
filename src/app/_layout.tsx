@@ -15,11 +15,21 @@ export default function RootLayout() {
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen
             name="quiz/[id]"
-            options={{ headerShown: true, title: 'Simulado' }}
+            options={{
+              headerShown: true,
+              title: 'Simulado',
+              headerBackTitle: 'Voltar',
+              headerBackButtonDisplayMode: 'minimal',
+            }}
           />
           <Stack.Screen
             name="resultado"
-            options={{ headerShown: true, title: 'Resultado' }}
+            options={{
+              headerShown: true,
+              title: 'Resultado',
+              headerBackTitle: 'Voltar',
+              headerBackButtonDisplayMode: 'minimal',
+            }}
           />
         </Stack>
       </PaywallProvider>
