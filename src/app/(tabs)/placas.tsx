@@ -3,8 +3,11 @@ import { useCallback, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Ionicons } from '@expo/vector-icons';
+
 import { Flashcard } from '@/components/Flashcard';
 import { usePaywall } from '@/components/PaywallProvider';
+import { PrimaryButton } from '@/components/PrimaryButton';
 import { loadPlacas } from '@/lib/quiz';
 import { getPlacasMemorizadas } from '@/lib/storage';
 
@@ -40,7 +43,29 @@ export default function PlacasScreen() {
     [placas, filtro],
   );
 
-  // Progresso: quantas das placas existentes já foram decoradas.
+  // Paywall progressivo: para o usuário gratuito, lista primeiro as placas
+  // livres (sem cadeados intercalados) e resume as bloqueadas em um único bloco
+  // de convite. O usuário Pro vê todas as placas normalmente.
+  const placasLivres = useMemo(
+    () => (isPro ? placasFiltradas : placasFiltradas.filter((p) => p.isFree)),
+    [placasFiltradas, isPro],
+  );
+  const qtdBloqueadas = isPro
+    ? 0
+    : placasFiltradas.length - placasLivres.length;
+
+  // Título do bloco de convite conforme o filtro atual. Em "Todas" o texto fixo
+  // da especificação ("+18 rótulos de risco e painéis ONU no Acesso Completo");
+  // nos demais filtros, uma versão coerente com a quantidade dinâmica.
+  const tituloBloqueio =
+    filtro === 'todas'
+      ? `+${qtdBloqueadas} rótulos de risco e painéis ONU no Acesso Completo`
+      : filtro === 'rotulo'
+        ? `+${qtdBloqueadas} rótulos de risco no Acesso Completo`
+        : `+${qtdBloqueadas} painéis ONU no Acesso Completo`;
+
+  // Progresso: quantas das placas existentes já foram decoradas (sempre contra
+  // o total completo de placas, independentemente do acesso/filtro).
   const total = placas.length;
   const decoradas = memorizadas.length;
   const percentual = total > 0 ? Math.round((decoradas / total) * 100) : 0;
@@ -98,16 +123,37 @@ export default function PlacasScreen() {
         </View>
 
         <View className="gap-4">
-          {placasFiltradas.map((placa) => (
+          {/* Placas livres primeiro, sem cadeados intercalados. */}
+          {placasLivres.map((placa) => (
             <Flashcard
               key={placa.id}
               placa={placa}
-              // Gating: placas isFree:false ficam bloqueadas quando não é Pro.
-              bloqueada={!placa.isFree && !isPro}
-              onBloqueada={() => abrirPaywall('placas')}
+              // Sob o novo design, os itens listados para o usuário gratuito são
+              // todos livres: nunca bloqueados individualmente.
+              bloqueada={false}
               onMemorizadaChange={recarregarMemorizadas}
             />
           ))}
+
+          {/* Bloco único de convite que substitui os cartões bloqueados. */}
+          {qtdBloqueadas > 0 ? (
+            <View className="gap-3 rounded-2xl border-2 border-brand-light bg-surface-muted p-5">
+              <View className="flex-row items-center gap-3">
+                <Ionicons name="lock-closed" color="#1D4ED8" size={24} />
+                <Text className="flex-1 text-base font-bold text-ink">
+                  {tituloBloqueio}
+                </Text>
+              </View>
+              <Text className="text-sm leading-5 text-ink-muted">
+                Decore todas as classes de risco e os painéis ONU em flashcards
+                visuais.
+              </Text>
+              <PrimaryButton
+                rotulo="Liberar Acesso Completo — R$ 29,90"
+                onPress={() => abrirPaywall('placas')}
+              />
+            </View>
+          ) : null}
         </View>
       </ScrollView>
     </SafeAreaView>

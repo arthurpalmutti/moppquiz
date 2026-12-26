@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PainelSeguranca } from '@/components/placas/PainelSeguranca';
 import { usePaywall } from '@/components/PaywallProvider';
+import { PrimaryButton } from '@/components/PrimaryButton';
 import { loadGuia } from '@/lib/quiz';
 import { marcarGuiaLido } from '@/lib/storage';
 import type { Materia } from '@/types';
@@ -68,6 +69,13 @@ export default function GuiaLeitorScreen() {
   // ilustrando no card "O painel laranja".
   const mostraExemploPainel = modulo.slug === 'como-ler-placas';
 
+  // Degustação progressiva: em módulo Pro, o usuário gratuito lê só o Card 1
+  // (incl. o Macete) e vê um cartão de convite logo abaixo. O módulo grátis
+  // (como-ler-placas) e o usuário Pro leem todos os cards.
+  const degustacao = !modulo.isFree && !isPro;
+  const cardsVisiveis = degustacao ? modulo.cards.slice(0, 1) : modulo.cards;
+  const cardsRestantes = modulo.cards.length - cardsVisiveis.length;
+
   const marcarComoLido = async () => {
     await marcarGuiaLido(modulo.slug);
     setLido(true);
@@ -99,7 +107,7 @@ export default function GuiaLeitorScreen() {
           <Text className="text-base text-ink-muted">{modulo.descricao}</Text>
         </View>
 
-        {modulo.cards.map((card, idx) => {
+        {cardsVisiveis.map((card, idx) => {
           const exemploNestecard =
             mostraExemploPainel && card.titulo === 'O painel laranja';
 
@@ -152,6 +160,26 @@ export default function GuiaLeitorScreen() {
             </View>
           );
         })}
+
+        {/* Convite suave de conversão: aparece após o Card 1 na degustação. */}
+        {degustacao && cardsRestantes > 0 ? (
+          <View className="gap-3 rounded-2xl border-2 border-brand-light bg-surface-muted p-5">
+            <View className="flex-row items-center gap-3">
+              <Ionicons name="bulb" color="#1D4ED8" size={24} />
+              <Text className="flex-1 text-base font-bold text-ink">
+                Mais {cardsRestantes} cards de macetes neste guia
+              </Text>
+            </View>
+            <Text className="text-sm leading-5 text-ink-muted">
+              Libere o Guia Rápido completo e estude todos os macetes de prova
+              deste módulo.
+            </Text>
+            <PrimaryButton
+              rotulo="Liberar Acesso Completo — R$ 29,90"
+              onPress={() => abrirPaywall('guia')}
+            />
+          </View>
+        ) : null}
 
         {/* Botões de fim de módulo. */}
         <View className="gap-3 pt-2">

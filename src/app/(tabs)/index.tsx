@@ -172,11 +172,9 @@ export default function InicioScreen() {
     abrirPaywall('revisao_erros');
   };
 
+  // Paywall progressivo: toda matéria é tappável. direcao_defensiva abre as 12
+  // questões; as 4 matérias Pro abrem a amostra grátis de 3 quando !isPro.
   const abrirMateria = (m: (typeof MATERIAS)[number]) => {
-    if (m.pro && !isPro) {
-      abrirPaywall(m.valor === 'produtos_perigosos' ? 'produtos_perigosos' : 'materia');
-      return;
-    }
     router.push(`/quiz/materia?materia=${m.valor}`);
   };
 
@@ -264,7 +262,9 @@ export default function InicioScreen() {
           <Text className="text-xl font-bold text-ink">Matérias</Text>
           {MATERIAS.map((m) => {
             const stat = dados.porMateria[m.valor];
-            const bloqueada = m.pro && !isPro;
+            // Amostra: as 4 matérias Pro mostram a tag "3 grátis" para o
+            // usuário gratuito (sem bloqueio). direcao_defensiva fica livre.
+            const mostraAmostra = m.pro && !isPro;
             const pct = Math.round(stat.acerto * 100);
             return (
               <Pressable
@@ -279,35 +279,25 @@ export default function InicioScreen() {
                     {m.rotulo}
                   </Text>
                   <View className="flex-row items-center gap-2">
-                    {bloqueada ? (
-                      <>
-                        <Ionicons
-                          name="lock-closed"
-                          color="#475569"
-                          size={18}
-                        />
-                        <View className="rounded-full bg-brand-light px-3 py-1">
-                          <Text className="text-xs font-bold text-white">
-                            PRO
-                          </Text>
-                        </View>
-                      </>
-                    ) : (
-                      <Text className="text-sm text-ink-muted">
-                        {stat.respondidas > 0 ? `${pct}%` : '—'} ·{' '}
-                        {stat.total} questões
-                      </Text>
-                    )}
+                    {mostraAmostra ? (
+                      <View className="rounded-full bg-success/10 px-3 py-1">
+                        <Text className="text-xs font-bold text-success">
+                          3 grátis
+                        </Text>
+                      </View>
+                    ) : null}
+                    <Text className="text-sm text-ink-muted">
+                      {stat.respondidas > 0 ? `${pct}%` : '—'} ·{' '}
+                      {stat.total} questões
+                    </Text>
                   </View>
                 </View>
-                {!bloqueada ? (
-                  <View className="h-2 overflow-hidden rounded-full bg-surface-border">
-                    <View
-                      className="h-full rounded-full bg-brand"
-                      style={{ width: `${Math.max(pct, 2)}%` }}
-                    />
-                  </View>
-                ) : null}
+                <View className="h-2 overflow-hidden rounded-full bg-surface-border">
+                  <View
+                    className="h-full rounded-full bg-brand"
+                    style={{ width: `${Math.max(pct, 2)}%` }}
+                  />
+                </View>
               </Pressable>
             );
           })}

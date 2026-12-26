@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { QuestionCard } from '@/components/QuestionCard';
 import { usePaywall } from '@/components/PaywallProvider';
-import { loadQuestoes, selecionarQuestoes } from '@/lib/quiz';
+import { loadQuestoes, materiaTemAmostra, selecionarQuestoes } from '@/lib/quiz';
 import {
   getErros,
   incrementarFullExamsUsed,
@@ -51,6 +51,11 @@ export default function QuizScreen() {
   const completoGratisAmostra = modo === 'completo' && !isPro;
   const somenteGratis = !isPro && !completoGratisAmostra;
 
+  // Amostra grátis de matéria: usuário gratuito nas 4 matérias Pro abre apenas
+  // as 3 questões livres em ordem estável (direcao_defensiva abre todas as 12).
+  const amostraMateria =
+    modo === 'materia' && !isPro && materiaTemAmostra(materia);
+
   // A seleção é assíncrona porque 'revisao_erros' precisa ler os ids salvos.
   const [questoes, setQuestoes] = useState<Questao[]>([]);
   const [carregando, setCarregando] = useState(true);
@@ -72,6 +77,7 @@ export default function QuizScreen() {
         materia,
         somenteGratis,
         errosIds,
+        amostraMateria,
       });
       if (!ativo) {
         return;
@@ -82,7 +88,7 @@ export default function QuizScreen() {
     return () => {
       ativo = false;
     };
-  }, [modo, materia, somenteGratis]);
+  }, [modo, materia, somenteGratis, amostraMateria]);
 
   const questao = questoes[indice];
   const total = questoes.length;
@@ -230,7 +236,15 @@ export default function QuizScreen() {
       void registrarErros(idsErrados);
     }
 
-    router.replace({ pathname: '/resultado', params: { id: resultado.id } });
+    router.replace({
+      pathname: '/resultado',
+      params: {
+        id: resultado.id,
+        // Marca a sessão como amostra grátis de matéria para a tela de
+        // resultado exibir o cartão contextual de conversão da matéria.
+        ...(amostraMateria && materia ? { amostraMateria: materia } : {}),
+      },
+    });
   };
 
   const avancar = () => {

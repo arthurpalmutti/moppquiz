@@ -62,6 +62,16 @@ function SeloPro() {
   );
 }
 
+// Tag discreta "3 grátis" exibida nas 4 matérias Pro para o usuário gratuito:
+// sinaliza a amostra de degustação sem bloquear o acesso.
+function TagAmostra() {
+  return (
+    <View className="rounded-full bg-success/10 px-3 py-1">
+      <Text className="text-xs font-bold text-success">3 grátis</Text>
+    </View>
+  );
+}
+
 export default function SimuladosScreen() {
   const { abrirPaywall, isPro } = usePaywall();
 
@@ -125,13 +135,10 @@ export default function SimuladosScreen() {
     router.push('/quiz/completo');
   };
 
-  // Matéria: direcao_defensiva navega direto; as demais abrem o paywall quando
-  // !isPro (contexto específico para produtos_perigosos).
+  // Matéria: toda matéria é tappável (paywall progressivo). direcao_defensiva
+  // abre as 12 questões; as 4 matérias Pro abrem a amostra grátis de 3 questões
+  // quando !isPro, e o convite de conversão aparece no resultado.
   const abrirMateria = (materia: (typeof MATERIAS)[number]) => {
-    if (materia.pro && !isPro) {
-      abrirPaywall(materia.contextoPaywall);
-      return;
-    }
     router.push(`/quiz/materia?materia=${materia.valor}`);
   };
 
@@ -153,8 +160,8 @@ export default function SimuladosScreen() {
           <View className="flex-row items-center gap-3 rounded-2xl bg-surface-muted p-4">
             <Ionicons name="star-outline" color="#1D4ED8" size={22} />
             <Text className="flex-1 text-sm text-ink-muted">
-              Na versão gratuita você treina com as questões livres. Libere o
-              acesso completo para todas as questões e matérias.
+              Experimente uma amostra grátis de cada matéria. Libere o acesso
+              completo para treinar todas as questões comentadas.
             </Text>
           </View>
         ) : null}
@@ -220,7 +227,7 @@ export default function SimuladosScreen() {
                 {materia.rotulo}
               </Text>
               <View className="flex-row items-center gap-2">
-                {materia.pro && !isPro ? <SeloPro /> : null}
+                {materia.pro && !isPro ? <TagAmostra /> : null}
                 <Ionicons name="chevron-forward" color="#475569" size={22} />
               </View>
             </Pressable>

@@ -117,7 +117,7 @@
     "risco": "Causa intoxicação ou morte por ingestão, inalação ou contato.",
     "exemplos": "Pesticidas, arsênico e cianetos.",
     "emergencia": "Evite contato e inalação, use EPI, isole a área e procure a ficha de emergência.",
-    "isFree": false,
+    "isFree": true,
     "cor": "#FFFFFF"
   },
   {
@@ -150,7 +150,7 @@
     "risco": "Ataca a pele, os olhos e os materiais, causando queimaduras.",
     "exemplos": "Ácido sulfúrico, soda cáustica e ácido clorídrico.",
     "emergencia": "Use EPI, lave a pele atingida com muita água, contenha o vazamento e evite mistura com outros produtos.",
-    "isFree": false,
+    "isFree": true,
     "cor": "#0F172A"
   },
   {

@@ -162,7 +162,7 @@ export async function incrementarFullExamsUsed(): Promise<number> {
   }
 }
 
-// Zera o contador de simulados completos gratuitos (ex.: após assinar o Pro).
+// Zera o contador de simulados completos gratuitos (ex.: após liberar o Pro).
 export async function resetFullExamsUsed(): Promise<void> {
   try {
     await AsyncStorage.setItem(CHAVE_FREE_FULL_EXAMS, '0');

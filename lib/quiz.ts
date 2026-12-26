@@ -18,6 +18,26 @@ import type {
 const QTD_RAPIDO = 10;
 const QTD_COMPLETO = 30;
 
+/**
+ * Id da 3ª questão da amostra grátis por matéria (a questão mais realista e
+ * rica em conteúdo, com explicação comentada). Na amostra de matéria para o
+ * usuário gratuito, essa questão é forçada para a ÚLTIMA posição, mantendo as
+ * três questões livres em ordem estável (sem embaralhamento). Matérias fora
+ * deste mapa (direcao_defensiva, totalmente grátis) não usam amostra.
+ */
+const TERCEIRA_AMOSTRA_POR_MATERIA: Partial<Record<Materia, string>> = {
+  legislacao: 'leg-003',
+  primeiros_socorros: 'pri-003',
+  meio_ambiente: 'amb-005',
+  produtos_perigosos: 'pro-004',
+};
+
+// Matérias que, para o usuário gratuito, abrem apenas a amostra de 3 questões.
+// direcao_defensiva fica de fora: é grátis e abre todas as 12.
+export function materiaTemAmostra(materia: Materia | undefined): boolean {
+  return materia !== undefined && materia in TERCEIRA_AMOSTRA_POR_MATERIA;
+}
+
 // Retorna uma nova lista embaralhada (Fisher-Yates), sem mutar a original.
 function embaralhar<T>(itens: T[]): T[] {
   const copia = [...itens];
@@ -54,6 +74,13 @@ export function selecionarQuestoes(
     quantidade?: number;
     somenteGratis?: boolean;
     errosIds?: string[];
+    /**
+     * Amostra grátis de matéria: quando true (modo 'materia'), devolve apenas
+     * as questões gratuitas da matéria em ORDEM ESTÁVEL (sem embaralhar), com a
+     * 3ª questão de conteúdo rico forçada para o fim. Usado para o usuário
+     * gratuito nas 4 matérias Pro. Ignorado fora do modo 'materia'.
+     */
+    amostraMateria?: boolean;
   }
 ): Questao[] {
   // Restringe ao acervo gratuito quando o usuário não tem acesso Pro.
@@ -76,6 +103,22 @@ export function selecionarQuestoes(
     const filtradas = materia
       ? acervo.filter((q) => q.materia === materia)
       : acervo;
+
+    // Amostra grátis de matéria: ordem estável das questões livres, com a 3ª
+    // questão de conteúdo rico no fim. Não embaralha, para que a degustação
+    // seja previsível e termine sempre na questão comentada.
+    if (opts?.amostraMateria && materia) {
+      const terceiraId = TERCEIRA_AMOSTRA_POR_MATERIA[materia];
+      const gratis = todas.filter(
+        (q) => q.materia === materia && q.isFree,
+      );
+      return [...gratis].sort((a, b) => {
+        if (a.id === terceiraId) return 1;
+        if (b.id === terceiraId) return -1;
+        return a.id.localeCompare(b.id);
+      });
+    }
+
     return embaralhar(filtradas);
   }
 

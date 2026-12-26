@@ -38,8 +38,8 @@
       "O Corpo de Bombeiros"
     ],
     "corretaIndex": 2,
-    "explicacao": "A ANTT regulamenta o transporte rodoviário de produtos perigosos por meio de suas resoluções, como a Resolução 5.998/2022.",
-    "isFree": false
+    "explicacao": "A ANTT (Agência Nacional de Transportes Terrestres) é o órgão federal que regulamenta o transporte rodoviário de produtos perigosos. A norma de referência é a Resolução ANTT nº 5.998/2022, que define classificação, documentação, sinalização e deveres do transportador. O DETRAN e a Polícia Rodoviária Federal fiscalizam o trânsito, mas não editam as regras do transporte de produtos perigosos.",
+    "isFree": true
   },
   {
     "id": "leg-004",
@@ -376,8 +376,8 @@
       "Verificar a responsividade e a respiração e acionar socorro"
     ],
     "corretaIndex": 3,
-    "explicacao": "Primeiro verifica-se se a vítima responde e se respira, e aciona-se o socorro especializado pelo 192.",
-    "isFree": false
+    "explicacao": "Diante de uma vítima inconsciente, o socorrista leigo primeiro garante a segurança da cena, verifica se a vítima responde a estímulos e se respira e aciona o SAMU (192). Não se deve sacudir com força, oferecer comida ou bebida nem mover a vítima sem necessidade, pois isso pode agravar lesões, principalmente quando há suspeita de trauma de coluna.",
+    "isFree": true
   },
   {
     "id": "pri-004",
@@ -573,8 +573,8 @@
       "Guardar peças de reposição"
     ],
     "corretaIndex": 1,
-    "explicacao": "A bacia de contenção retém eventuais vazamentos, evitando que o produto atinja o solo e a drenagem pluvial.",
-    "isFree": false
+    "explicacao": "A bacia de contenção é uma estrutura impermeável que retém eventuais vazamentos de produto perigoso, impedindo que a substância atinja o solo, a drenagem pluvial e os corpos d'água. É uma das principais medidas de prevenção ambiental em pátios de carga e descarga; sem ela, um pequeno vazamento pode contaminar o solo e migrar para o lençol freático, exigindo remediação cara e demorada.",
+    "isFree": true
   },
   {
     "id": "amb-006",
@@ -728,8 +728,8 @@
       "Mostrar a placa do caminhão"
     ],
     "corretaIndex": 0,
-    "explicacao": "O número ONU identifica unicamente a substância ou grupo de substâncias, facilitando a resposta correta em emergências.",
-    "isFree": false
+    "explicacao": "O número ONU é um código de quatro dígitos que identifica de forma única a substância (ou grupo de substâncias) transportada, segundo a classificação da ONU adotada pela Resolução ANTT nº 5.998/2022. No painel de segurança laranja ele aparece embaixo, e o número de risco em cima. É esse número que a equipe de emergência consulta na ficha de emergência e em bases de dados para adotar a resposta correta em um acidente.",
+    "isFree": true
   },
   {
     "id": "pro-005",

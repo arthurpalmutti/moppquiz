@@ -8,16 +8,18 @@ import { usePaywall } from '@/components/PaywallProvider';
 import { loadGuia } from '@/lib/quiz';
 import { getGuiasLidos } from '@/lib/storage';
 
-function SeloPro() {
+// Tag discreta "1º card grátis" nos módulos Pro para o usuário gratuito:
+// sinaliza a degustação (Card 1 liberado) sem bloquear a abertura do módulo.
+function TagPrimeiroCard() {
   return (
-    <View className="rounded-full bg-brand-light px-3 py-1">
-      <Text className="text-xs font-bold text-white">PRO</Text>
+    <View className="rounded-full bg-success/10 px-3 py-1">
+      <Text className="text-xs font-bold text-success">1º card grátis</Text>
     </View>
   );
 }
 
 export default function GuiaScreen() {
-  const { isPro, abrirPaywall } = usePaywall();
+  const { isPro } = usePaywall();
   const modulos = loadGuia();
 
   const [lidos, setLidos] = useState<string[]>([]);
@@ -57,14 +59,13 @@ export default function GuiaScreen() {
 
         <View className="gap-4">
           {modulos.map((modulo) => {
-            const bloqueada = !modulo.isFree && !isPro;
+            // Paywall progressivo: todo módulo abre. Os módulos Pro mostram a
+            // tag "1º card grátis" para o usuário gratuito; o bloqueio dos
+            // demais cards acontece dentro do leitor (guia/[slug]).
+            const mostraAmostra = !modulo.isFree && !isPro;
             const lido = lidos.includes(modulo.slug);
 
             const aoTocar = () => {
-              if (bloqueada) {
-                abrirPaywall('guia');
-                return;
-              }
               router.push(`/guia/${modulo.slug}`);
             };
 
@@ -77,19 +78,15 @@ export default function GuiaScreen() {
                 className="min-h-[56px] flex-row items-center gap-4 rounded-2xl border-2 border-surface-border bg-surface p-5 active:bg-surface-muted"
               >
                 <View className="h-12 w-12 items-center justify-center rounded-full bg-brand">
-                  <Ionicons
-                    name={bloqueada ? 'lock-closed' : 'book'}
-                    color="#FFFFFF"
-                    size={24}
-                  />
+                  <Ionicons name="book" color="#FFFFFF" size={24} />
                 </View>
                 <View className="flex-1 gap-1">
                   <View className="flex-row flex-wrap items-center gap-2">
                     <Text className="text-lg font-bold text-ink">
                       {modulo.titulo}
                     </Text>
-                    {bloqueada ? <SeloPro /> : null}
-                    {lido && !bloqueada ? (
+                    {mostraAmostra ? <TagPrimeiroCard /> : null}
+                    {lido ? (
                       <View className="flex-row items-center gap-1 rounded-full bg-success/10 px-2 py-0.5">
                         <Ionicons
                           name="checkmark-circle"
@@ -109,11 +106,7 @@ export default function GuiaScreen() {
                     {modulo.cards.length} tópicos
                   </Text>
                 </View>
-                <Ionicons
-                  name={bloqueada ? 'lock-closed' : 'chevron-forward'}
-                  color="#475569"
-                  size={22}
-                />
+                <Ionicons name="chevron-forward" color="#475569" size={22} />
               </Pressable>
             );
           })}

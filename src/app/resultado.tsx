@@ -14,16 +14,31 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { usePaywall } from '@/components/PaywallProvider';
 import { loadQuestoes } from '@/lib/quiz';
 import { getHistorico } from '@/lib/storage';
-import type { Questao, ResultadoSimulado } from '@/types';
+import type { Materia, Questao, ResultadoSimulado } from '@/types';
 
 // Letras indicadoras das alternativas.
 const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+// Total de questões por matéria (fixo pela especificação: 12 por matéria).
+const TOTAL_POR_MATERIA = 12;
+
+// Rótulos em pt-BR por matéria, para o cartão contextual da amostra.
+const ROTULO_MATERIA: Record<Materia, string> = {
+  legislacao: 'Legislação',
+  direcao_defensiva: 'Direção Defensiva',
+  primeiros_socorros: 'Primeiros Socorros',
+  meio_ambiente: 'Meio Ambiente',
+  produtos_perigosos: 'Produtos Perigosos',
+};
 
 // Nota de corte do MOPP: 70% para aprovação.
 const PERCENTUAL_APROVACAO = 70;
 
 export default function ResultadoScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, amostraMateria } = useLocalSearchParams<{
+    id: string;
+    amostraMateria?: string;
+  }>();
   const { abrirPaywall, isPro } = usePaywall();
   const [carregando, setCarregando] = useState(true);
   const [resultado, setResultado] = useState<ResultadoSimulado | null>(null);
@@ -95,6 +110,14 @@ export default function ResultadoScreen() {
   const aprovado = percentual >= PERCENTUAL_APROVACAO;
   const qtdErros = errosSessao.length;
 
+  // Amostra grátis de matéria: a sessão foi uma degustação de 3 de 12 questões
+  // de uma matéria Pro, para o usuário gratuito. Mostra um cartão contextual de
+  // conversão específico, em vez do cartão genérico.
+  const materiaAmostra =
+    !isPro && amostraMateria && amostraMateria in ROTULO_MATERIA
+      ? (amostraMateria as Materia)
+      : null;
+
   return (
     <SafeAreaView edges={['bottom']} className="flex-1 bg-surface">
       <ScrollView
@@ -118,9 +141,29 @@ export default function ResultadoScreen() {
           </Text>
         </View>
 
-        {/* Cartão de conversão: só para quem não é Pro, abaixo do placar e sem
-            bloquear a visualização do resultado. */}
-        {!isPro ? (
+        {/* Cartão contextual da amostra grátis de matéria: tem prioridade sobre
+            o cartão genérico (não empilha dois cartões de conversão). */}
+        {materiaAmostra ? (
+          <View className="gap-3 rounded-2xl border-2 border-brand-light bg-surface-muted p-5">
+            <Text className="text-base leading-6 text-ink">
+              Você completou a amostra grátis de {ROTULO_MATERIA[materiaAmostra]}{' '}
+              (3 de {TOTAL_POR_MATERIA}). Libere as outras questões comentadas
+              para dominar esse tema.
+            </Text>
+            <PrimaryButton
+              rotulo="Liberar Acesso Completo — R$ 29,90"
+              onPress={() =>
+                abrirPaywall(
+                  materiaAmostra === 'produtos_perigosos'
+                    ? 'produtos_perigosos'
+                    : 'materia',
+                )
+              }
+            />
+          </View>
+        ) : !isPro ? (
+          /* Cartão de conversão genérico: só para quem não é Pro, abaixo do
+             placar e sem bloquear a visualização do resultado. */
           <View className="gap-3 rounded-2xl border-2 border-brand-light bg-surface-muted p-5">
             <Text className="text-base leading-6 text-ink">
               {aprovado
