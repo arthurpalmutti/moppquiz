@@ -208,5 +208,145 @@
     "corretaIndex": 3,
     "explicacao": "A legislação ambiental responsabiliza a transportadora e os demais envolvidos pela reparação do dano causado.",
     "isFree": false
+  },
+  {
+    "id": "leg-n01",
+    "materia": "legislacao",
+    "enunciado": "Qual é a idade mínima exigida para o condutor cursar o MOPP e transportar produtos perigosos?",
+    "alternativas": [
+      "18 anos",
+      "21 anos",
+      "25 anos",
+      "30 anos"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "A idade mínima exigida é de 21 anos, além da CNH em categoria compatível com o veículo (C, D ou E) e do curso específico concluído.",
+    "isFree": false
+  },
+  {
+    "id": "leg-n02",
+    "materia": "legislacao",
+    "enunciado": "Além da idade mínima, quais condições o condutor precisa atender para fazer o curso MOPP?",
+    "alternativas": [
+      "Apenas ter qualquer CNH, mesmo suspensa",
+      "Ter CNH compatível com o veículo e não estar com o direito de dirigir suspenso ou cassado",
+      "Ter somente categoria A",
+      "Não precisa de CNH para o curso"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O condutor deve possuir CNH na categoria compatível com o veículo e estar com a habilitação regular, sem suspensão ou cassação do direito de dirigir.",
+    "isFree": false
+  },
+  {
+    "id": "leg-n03",
+    "materia": "legislacao",
+    "enunciado": "Com a Resolução CONTRAN 1.020/2025, o que mudou quanto à reciclagem de cinco anos do curso MOPP?",
+    "alternativas": [
+      "Passou a valer dez anos",
+      "Passou a ser anual",
+      "Nada mudou, continua obrigatória a cada cinco anos",
+      "Acabou a reciclagem legal obrigatória de cinco anos para o MOPP"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A Resolução CONTRAN 1.020/2025 encerrou a reciclagem legal obrigatória de cinco anos do MOPP; a renovação quinquenal permanece apenas para condutores de veículos de emergência.",
+    "isFree": false
+  },
+  {
+    "id": "leg-n04",
+    "materia": "legislacao",
+    "enunciado": "A renovação de cinco anos do curso ainda é exigida por lei para qual tipo de condutor?",
+    "alternativas": [
+      "Para todos os condutores de produtos perigosos",
+      "Apenas para condutores de veículos de emergência",
+      "Somente para motoristas de ônibus",
+      "Para nenhum condutor, em nenhuma hipótese"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Após a Resolução CONTRAN 1.020/2025, a renovação quinquenal continua obrigatória por lei apenas para os condutores de veículos de emergência (art. 75).",
+    "isFree": false
+  },
+  {
+    "id": "leg-n05",
+    "materia": "legislacao",
+    "enunciado": "Mesmo sem validade legal de cinco anos, por que o condutor pode precisar refazer o curso MOPP?",
+    "alternativas": [
+      "Porque a empresa pode exigir curso recente por política interna de segurança",
+      "Porque a CNH deixa de existir",
+      "Porque o curso some do sistema",
+      "Porque é proibido dirigir após um ano"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "A validade legal de cinco anos acabou, mas a empresa transportadora pode exigir curso recente como política interna de segurança e qualificação.",
+    "isFree": false
+  },
+  {
+    "id": "leg-n06",
+    "materia": "legislacao",
+    "enunciado": "Segundo a Portaria SENATRAN 923/2025, a nova grade do curso MOPP tem carga horária total de:",
+    "alternativas": [
+      "20 horas em 2 módulos",
+      "50 horas em 4 módulos",
+      "30 horas em 3 módulos",
+      "100 horas em 5 módulos"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "A Portaria SENATRAN 923/2025 define a grade de 50 horas distribuídas em quatro módulos oficiais, entre eles o de Prevenção e Combate a Incêndios.",
+    "isFree": false
+  },
+  {
+    "id": "leg-n07",
+    "materia": "legislacao",
+    "enunciado": "Qual módulo da nova grade de 50 horas do MOPP tem carga de 10 horas dedicadas à proteção contra o fogo?",
+    "alternativas": [
+      "Primeiros Socorros Avançados",
+      "Mecânica Pesada",
+      "Prevenção e Combate a Incêndios",
+      "Gestão Financeira do Frete"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A nova grade inclui o módulo de Prevenção e Combate a Incêndios, com 10 horas voltadas a classes de fogo, agentes extintores e condutas de emergência.",
+    "isFree": false
+  },
+  {
+    "id": "leg-n08",
+    "materia": "legislacao",
+    "enunciado": "Como é o formato oficial da prova teórica do DETRAN para o MOPP?",
+    "alternativas": [
+      "30 questões, aprovado com no mínimo 20 acertos",
+      "40 questões, aprovado com 40 acertos",
+      "10 questões, aprovado com 5 acertos",
+      "50 questões, aprovado com 25 acertos"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "A prova teórica oficial tem 30 questões e o condutor é aprovado com no mínimo 20 acertos, cerca de 67% de aproveitamento.",
+    "isFree": false
+  },
+  {
+    "id": "leg-n09",
+    "materia": "legislacao",
+    "enunciado": "Pela Resolução ANTT 5.998/2022, os deveres de expedidor, transportador e condutor são:",
+    "alternativas": [
+      "Todos iguais, pois qualquer um faz qualquer tarefa",
+      "Apenas do condutor, os demais não têm deveres",
+      "Definidos somente pela transportadora, sem base legal",
+      "Distintos: cada um tem obrigações próprias na operação de transporte"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A Resolução ANTT 5.998/2022 define deveres distintos: o expedidor classifica e documenta a carga, o transportador garante veículo e equipamentos adequados e o condutor cumpre as regras durante o transporte.",
+    "isFree": false
+  },
+  {
+    "id": "leg-n10",
+    "materia": "legislacao",
+    "enunciado": "No transporte a granel de produtos perigosos, qual documento comprova a inspeção e a aprovação do equipamento/tanque?",
+    "alternativas": [
+      "A nota fiscal de venda do produto",
+      "O certificado de curso do motorista",
+      "O CIV e o CIPP (certificados de inspeção do veículo e do equipamento)",
+      "O comprovante de pagamento do pedágio"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "Para o transporte a granel exige-se o CIV (Certificado de Inspeção Veicular) e o CIPP (Certificado de Inspeção para o Transporte de Produtos Perigosos), além da declaração de carga do expedidor.",
+    "isFree": false
   }
 ]
