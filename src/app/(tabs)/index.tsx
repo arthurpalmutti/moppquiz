@@ -1,59 +1,159 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { usePaywall } from '@/components/PaywallProvider';
 import { PrimaryButton } from '@/components/PrimaryButton';
-import { getErros, getHistorico } from '@/lib/storage';
-import type { ResultadoSimulado } from '@/types';
+import { loadPlacas, loadQuestoes } from '@/lib/quiz';
+import { calcularProntidao } from '@/lib/readiness';
+import type { FaixaProntidao } from '@/lib/readiness';
+import {
+  getErros,
+  getGuiasLidos,
+  getHistorico,
+  getPlacasMemorizadas,
+} from '@/lib/storage';
+import type { Materia } from '@/types';
 
-type Estatisticas = {
-  totalSimulados: number;
-  ultimo: ResultadoSimulado | null;
-  erros: number;
-};
+// Total de módulos do Guia Rápido (fixo pela especificação).
+const TOTAL_GUIAS = 5;
 
-const ESTADO_INICIAL: Estatisticas = {
-  totalSimulados: 0,
-  ultimo: null,
-  erros: 0,
-};
-
-function CartaoStat({
-  rotulo,
-  valor,
-}: {
+// Matérias exibidas na Home com rótulo e gating. Só direcao_defensiva é aberta;
+// as outras quatro são Pro (espelha Simulados e Guia).
+const MATERIAS: {
+  valor: Materia;
   rotulo: string;
-  valor: string;
-}) {
-  return (
-    <View className="flex-1 gap-1 rounded-2xl bg-surface-muted p-4">
-      <Text className="text-2xl font-bold text-ink">{valor}</Text>
-      <Text className="text-sm text-ink-muted">{rotulo}</Text>
-    </View>
-  );
+  pro: boolean;
+}[] = [
+  { valor: 'legislacao', rotulo: 'Legislação', pro: true },
+  { valor: 'direcao_defensiva', rotulo: 'Direção Defensiva', pro: false },
+  { valor: 'primeiros_socorros', rotulo: 'Primeiros Socorros', pro: true },
+  { valor: 'meio_ambiente', rotulo: 'Meio Ambiente', pro: true },
+  { valor: 'produtos_perigosos', rotulo: 'Produtos Perigosos', pro: true },
+];
+
+type DadosHome = {
+  // Resultado da prontidão.
+  prontidao: ReturnType<typeof calcularProntidao>;
+  // Erros persistidos a revisar.
+  erros: number;
+  // Placas memorizadas / total de placas.
+  placasMemorizadas: number;
+  totalPlacas: number;
+  // Guias lidos / total.
+  guiasLidos: number;
+  // Acerto por matéria em [0,1] e contagem de questões respondidas por matéria.
+  porMateria: Record<Materia, { acerto: number; respondidas: number; total: number }>;
+};
+
+function estadoInicial(): DadosHome {
+  const questoes = loadQuestoes();
+  const placas = loadPlacas();
+  const porMateria = {} as DadosHome['porMateria'];
+  for (const m of MATERIAS) {
+    const total = questoes.filter((q) => q.materia === m.valor).length;
+    porMateria[m.valor] = { acerto: 0, respondidas: 0, total };
+  }
+  return {
+    prontidao: calcularProntidao({
+      historico: [],
+      questoesCorretasUnicas: [],
+      totalQuestoes: questoes.length,
+      placasMemorizadas: 0,
+      totalPlacas: placas.length,
+      guiasLidos: 0,
+    }),
+    erros: 0,
+    placasMemorizadas: 0,
+    totalPlacas: placas.length,
+    guiasLidos: 0,
+    porMateria,
+  };
 }
 
-export default function InicioScreen() {
-  const [stats, setStats] = useState<Estatisticas>(ESTADO_INICIAL);
+// Cor da barra de prontidão por faixa.
+const COR_BARRA: Record<FaixaProntidao, string> = {
+  baixa: 'bg-brand-light',
+  media: 'bg-amber-500',
+  alta: 'bg-success',
+};
 
-  // Recarrega as estatísticas sempre que a tela recebe foco (após simulados).
+export default function InicioScreen() {
+  const { isPro, abrirPaywall } = usePaywall();
+  const [dados, setDados] = useState<DadosHome>(estadoInicial);
+
+  // Recarrega tudo sempre que a tela recebe foco (após simulados/placas/guia).
   useFocusEffect(
     useCallback(() => {
       let ativo = true;
       void (async () => {
-        const [historico, erros] = await Promise.all([
-          getHistorico(),
-          getErros(),
-        ]);
+        const [historico, erros, placasMemorizadas, guiasLidos] =
+          await Promise.all([
+            getHistorico(),
+            getErros(),
+            getPlacasMemorizadas(),
+            getGuiasLidos(),
+          ]);
         if (!ativo) {
           return;
         }
-        setStats({
-          totalSimulados: historico.length,
-          ultimo: historico.length > 0 ? historico[historico.length - 1] : null,
+
+        const questoes = loadQuestoes();
+        const placas = loadPlacas();
+        const porMateriaId = new Map(questoes.map((q) => [q.id, q.materia]));
+
+        // Ids distintos acertados em algum momento + acerto por matéria.
+        const corretasUnicas = new Set<string>();
+        const statMateria = {} as DadosHome['porMateria'];
+        for (const m of MATERIAS) {
+          const total = questoes.filter((q) => q.materia === m.valor).length;
+          statMateria[m.valor] = { acerto: 0, respondidas: 0, total };
+        }
+        const acc = {} as Record<Materia, { acertos: number; total: number }>;
+        for (const m of MATERIAS) {
+          acc[m.valor] = { acertos: 0, total: 0 };
+        }
+        for (const resultado of historico) {
+          for (const r of resultado.respostas) {
+            const materia = porMateriaId.get(r.questaoId);
+            if (materia && acc[materia]) {
+              acc[materia].total += 1;
+              if (r.correta) {
+                acc[materia].acertos += 1;
+              }
+            }
+            if (r.correta) {
+              corretasUnicas.add(r.questaoId);
+            }
+          }
+        }
+        for (const m of MATERIAS) {
+          const a = acc[m.valor];
+          statMateria[m.valor] = {
+            acerto: a.total > 0 ? a.acertos / a.total : 0,
+            respondidas: a.total,
+            total: statMateria[m.valor].total,
+          };
+        }
+
+        const prontidao = calcularProntidao({
+          historico,
+          questoesCorretasUnicas: [...corretasUnicas],
+          totalQuestoes: questoes.length,
+          placasMemorizadas: placasMemorizadas.length,
+          totalPlacas: placas.length,
+          guiasLidos: guiasLidos.length,
+        });
+
+        setDados({
+          prontidao,
           erros: erros.length,
+          placasMemorizadas: placasMemorizadas.length,
+          totalPlacas: placas.length,
+          guiasLidos: guiasLidos.length,
+          porMateria: statMateria,
         });
       })();
       return () => {
@@ -62,50 +162,201 @@ export default function InicioScreen() {
     }, []),
   );
 
-  const ultimoPercentual =
-    stats.ultimo && stats.ultimo.total > 0
-      ? Math.round((stats.ultimo.acertos / stats.ultimo.total) * 100)
-      : null;
+  const { prontidao } = dados;
+
+  const abrirRevisarErros = () => {
+    if (isPro) {
+      router.push('/quiz/revisao_erros');
+      return;
+    }
+    abrirPaywall('revisao_erros');
+  };
+
+  const abrirMateria = (m: (typeof MATERIAS)[number]) => {
+    if (m.pro && !isPro) {
+      abrirPaywall(m.valor === 'produtos_perigosos' ? 'produtos_perigosos' : 'materia');
+      return;
+    }
+    router.push(`/quiz/materia?materia=${m.valor}`);
+  };
 
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-surface">
       <ScrollView
         className="flex-1 bg-surface"
-        contentContainerClassName="gap-6 px-5 py-6"
-        contentContainerStyle={{ paddingBottom: 24 }}
+        contentContainerClassName="gap-5 px-5 py-6"
+        contentContainerStyle={{ paddingBottom: 28 }}
       >
         <View className="gap-1">
           <Text className="text-3xl font-bold text-ink">Simulado MOPP</Text>
           <Text className="text-base text-ink-muted">
-            Estude para a prova do MOPP de forma rápida e offline.
+            Seu preparo para a prova, rápido e 100% offline.
           </Text>
         </View>
 
-        <View className="flex-row gap-3">
-          <CartaoStat
-            rotulo="Simulados feitos"
-            valor={String(stats.totalSimulados)}
-          />
-          <CartaoStat
-            rotulo="Último resultado"
-            valor={ultimoPercentual !== null ? `${ultimoPercentual}%` : '—'}
-          />
-          <CartaoStat rotulo="Erros a revisar" valor={String(stats.erros)} />
+        {/* (1) Cartão de Prontidão. */}
+        <View className="gap-3 rounded-2xl bg-surface-muted p-5">
+          <View className="flex-row items-end justify-between">
+            <Text className="text-base font-bold text-ink">
+              Prontidão para a prova
+            </Text>
+            <Text className="text-3xl font-bold text-ink">
+              {prontidao.percentual}%
+            </Text>
+          </View>
+          <View className="h-3 overflow-hidden rounded-full bg-surface-border">
+            <View
+              className={`h-full rounded-full ${COR_BARRA[prontidao.faixa]}`}
+              style={{ width: `${Math.max(prontidao.percentual, 2)}%` }}
+            />
+          </View>
+          <Text className="text-sm text-ink-muted">
+            {prontidao.proximoPasso}
+          </Text>
         </View>
 
+        {/* (2) CTA principal: Simulado Rápido. */}
+        <PrimaryButton
+          rotulo="Iniciar Simulado Rápido (10 questões)"
+          icone={<Ionicons name="flash" color="#FFFFFF" size={22} />}
+          onPress={() => router.push('/quiz/rapido')}
+        />
+
+        {/* (3) Cartão Revisar Erros. */}
+        {dados.erros > 0 ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Treinar só meus erros"
+            onPress={abrirRevisarErros}
+            className="min-h-[56px] gap-3 rounded-2xl border-2 border-danger bg-danger/10 p-5 active:opacity-80"
+          >
+            <View className="flex-row items-center gap-3">
+              <Ionicons name="alert-circle" color="#DC2626" size={24} />
+              <Text className="flex-1 text-base font-bold text-danger">
+                Você tem {dados.erros} erro{dados.erros > 1 ? 's' : ''} para
+                revisar
+              </Text>
+            </View>
+            <View className="flex-row items-center justify-between">
+              <Text className="text-base font-bold text-ink">
+                Treinar só meus erros
+              </Text>
+              {!isPro ? (
+                <View className="rounded-full bg-brand-light px-3 py-1">
+                  <Text className="text-xs font-bold text-white">PRO</Text>
+                </View>
+              ) : (
+                <Ionicons name="chevron-forward" color="#475569" size={22} />
+              )}
+            </View>
+          </Pressable>
+        ) : (
+          <View className="flex-row items-center gap-3 rounded-2xl border-2 border-success/40 bg-success/10 p-5">
+            <Ionicons name="checkmark-circle" color="#16A34A" size={24} />
+            <Text className="flex-1 text-base font-semibold text-ink">
+              Nenhum erro pendente. Faça um simulado para treinar mais.
+            </Text>
+          </View>
+        )}
+
+        {/* (4) Matérias com mini-progresso. */}
         <View className="gap-3">
-          <PrimaryButton
-            rotulo="Iniciar Simulado Rápido"
-            icone={<Ionicons name="flash" color="#FFFFFF" size={22} />}
-            onPress={() => router.push('/quiz/rapido')}
-          />
-          <PrimaryButton
-            rotulo="Ver Placas"
-            variante="secundario"
-            icone={<Ionicons name="warning" color="#1D4ED8" size={22} />}
-            onPress={() => router.push('/placas')}
-          />
+          <Text className="text-xl font-bold text-ink">Matérias</Text>
+          {MATERIAS.map((m) => {
+            const stat = dados.porMateria[m.valor];
+            const bloqueada = m.pro && !isPro;
+            const pct = Math.round(stat.acerto * 100);
+            return (
+              <Pressable
+                key={m.valor}
+                accessibilityRole="button"
+                accessibilityLabel={m.rotulo}
+                onPress={() => abrirMateria(m)}
+                className="min-h-[56px] gap-2 rounded-2xl border-2 border-surface-border bg-surface px-5 py-4 active:bg-surface-muted"
+              >
+                <View className="flex-row items-center justify-between">
+                  <Text className="text-base font-semibold text-ink">
+                    {m.rotulo}
+                  </Text>
+                  <View className="flex-row items-center gap-2">
+                    {bloqueada ? (
+                      <>
+                        <Ionicons
+                          name="lock-closed"
+                          color="#475569"
+                          size={18}
+                        />
+                        <View className="rounded-full bg-brand-light px-3 py-1">
+                          <Text className="text-xs font-bold text-white">
+                            PRO
+                          </Text>
+                        </View>
+                      </>
+                    ) : (
+                      <Text className="text-sm text-ink-muted">
+                        {stat.respondidas > 0 ? `${pct}%` : '—'} ·{' '}
+                        {stat.total} questões
+                      </Text>
+                    )}
+                  </View>
+                </View>
+                {!bloqueada ? (
+                  <View className="h-2 overflow-hidden rounded-full bg-surface-border">
+                    <View
+                      className="h-full rounded-full bg-brand"
+                      style={{ width: `${Math.max(pct, 2)}%` }}
+                    />
+                  </View>
+                ) : null}
+              </Pressable>
+            );
+          })}
         </View>
+
+        {/* (5) Atalhos em 2 colunas: Placas e Guia. */}
+        <View className="flex-row gap-3">
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Placas ONU"
+            onPress={() => router.push('/placas')}
+            className="min-h-[56px] flex-1 gap-1 rounded-2xl border-2 border-surface-border bg-surface p-4 active:bg-surface-muted"
+          >
+            <Ionicons name="warning" color="#1D4ED8" size={24} />
+            <Text className="text-base font-bold text-ink">Placas ONU</Text>
+            <Text className="text-sm text-ink-muted">
+              {dados.placasMemorizadas}/{dados.totalPlacas} memorizadas
+            </Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Guia Rápido"
+            onPress={() => router.push('/guia')}
+            className="min-h-[56px] flex-1 gap-1 rounded-2xl border-2 border-surface-border bg-surface p-4 active:bg-surface-muted"
+          >
+            <Ionicons name="book" color="#1D4ED8" size={24} />
+            <Text className="text-base font-bold text-ink">Guia Rápido</Text>
+            <Text className="text-sm text-ink-muted">
+              {dados.guiasLidos}/{TOTAL_GUIAS} lidos
+            </Text>
+          </Pressable>
+        </View>
+
+        {/* (6) Banner PRO discreto quando !isPro. */}
+        {!isPro ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Liberar acesso completo"
+            onPress={() => abrirPaywall('default')}
+            className="flex-row items-center gap-3 rounded-2xl bg-surface-muted p-4 active:opacity-80"
+          >
+            <Ionicons name="star" color="#1D4ED8" size={22} />
+            <Text className="flex-1 text-sm font-semibold text-ink">
+              Libere tudo no MOPP Completo — R$ 29,90 (pagamento único, sem
+              mensalidade)
+            </Text>
+            <Ionicons name="chevron-forward" color="#475569" size={20} />
+          </Pressable>
+        ) : null}
       </ScrollView>
     </SafeAreaView>
   );

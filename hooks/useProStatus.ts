@@ -31,6 +31,13 @@ type ProStatus = {
   comprarPasse90dias: () => Promise<void>;
   /** Restaura compras anteriores. Retorna true se o Pro foi liberado. */
   restaurar: () => Promise<boolean>;
+  /**
+   * Helper APENAS de desenvolvimento: define o status Pro local. Só tem efeito
+   * sob o fallback de dev (sem chave de API ou em __DEV__); em produção é um
+   * no-op. Grava a flag @mopp/pro_dev e atualiza o estado em memória para que a
+   * UI reflita a mudança imediatamente.
+   */
+  definirProDev: (valor: boolean) => Promise<void>;
 };
 
 /**
@@ -161,5 +168,17 @@ export function useProStatus(): ProStatus {
     return pro;
   }, [configurarSeNecessario, entitlementAtivo, lerFlagDev]);
 
-  return { isPro, loading, comprarPasse90dias, restaurar };
+  const definirProDev = useCallback(
+    async (valor: boolean): Promise<void> => {
+      // Fora do fallback de dev não mexemos em entitlements reais.
+      if (!usarFallbackDev()) {
+        return;
+      }
+      await gravarFlagDev(valor);
+      setIsPro(valor);
+    },
+    [gravarFlagDev],
+  );
+
+  return { isPro, loading, comprarPasse90dias, restaurar, definirProDev };
 }

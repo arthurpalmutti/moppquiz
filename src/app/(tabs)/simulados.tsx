@@ -5,6 +5,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { usePaywall } from '@/components/PaywallProvider';
+import type { PaywallContext } from '@/components/PaywallProvider';
 import { contarQuestoesRapido, loadQuestoes } from '@/lib/quiz';
 import { getFullExamsUsed } from '@/lib/storage';
 import type { Materia } from '@/types';
@@ -17,7 +18,7 @@ const MATERIAS: {
   rotulo: string;
   pro: boolean;
   // Contexto passado a abrirPaywall quando a matéria está bloqueada.
-  contextoPaywall: string;
+  contextoPaywall: PaywallContext;
 }[] = [
   { valor: 'legislacao', rotulo: 'Legislação', pro: true, contextoPaywall: 'materia' },
   {
