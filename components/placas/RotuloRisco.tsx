@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import { Image } from 'react-native';
 import {
   Circle,
   ClipPath,
@@ -11,6 +12,8 @@ import {
   Svg,
   Text as SvgText,
 } from 'react-native-svg';
+
+import { PLACA_IMAGENS } from '@/components/placas/rotuloImagens';
 
 type RotuloRiscoProps = {
   /** Classe/subclasse da placa (ex.: '1', '2.1', '4.3', '6.1', '9'). */
@@ -48,6 +51,21 @@ const PRETO = '#000000';
 export function RotuloRisco({ classe, subclasse, tamanho = 160 }: RotuloRiscoProps) {
   const chave = subclasse ?? classe;
   const S = tamanho;
+
+  // Se houver um PNG oficial registrado para esta classe, renderiza a imagem
+  // (resizeMode "contain") e sai. Caso contrário, cai no fallback em SVG.
+  const fonte = PLACA_IMAGENS[chave];
+  if (fonte !== undefined) {
+    return (
+      <Image
+        source={fonte}
+        resizeMode="contain"
+        style={{ width: S, height: S }}
+        accessibilityIgnoresInvertColors
+      />
+    );
+  }
+
   const C = S / 2; // centro
 
   // Vértices do losango (quadrado girado 45°), com pequena margem para a borda.
@@ -66,9 +84,11 @@ export function RotuloRisco({ classe, subclasse, tamanho = 160 }: RotuloRiscoPro
   const mi = S * 0.1;
   const innerPts = `${C},${mi} ${S - mi},${C} ${C},${S - mi} ${mi},${C}`;
 
-  // Posição do número da classe (vértice inferior).
-  const numeroY = S * 0.86;
-  const numeroSize = S * 0.14;
+  // Posição do número da classe (dentro da moldura interna, acima do vértice
+  // inferior). numeroY é a baseline do texto; mantido acima de (S - mi) para
+  // que o número nunca cruze a borda externa.
+  const numeroSize = S * 0.12;
+  const numeroY = S - mi - S * 0.045;
 
   // Cor do número e do pictograma, conforme o contraste do fundo inferior.
   const info = CLASSES[chave] ?? CLASSES.default;
@@ -76,6 +96,14 @@ export function RotuloRisco({ classe, subclasse, tamanho = 160 }: RotuloRiscoPro
 
   return (
     <Svg width={S} height={S} viewBox={`0 0 ${S} ${S}`}>
+      <Defs>
+        {/* Clip compartilhado: tudo que for recortado por este losango interno
+            (fundos bicolores, listras e pictogramas) jamais vaza da borda. */}
+        <ClipPath id="losangoFill">
+          <Polygon points={innerPts} />
+        </ClipPath>
+      </Defs>
+
       {/* Fundo do losango (sólido ou bicolor), recortado pelo contorno. */}
       <Fundo info={info} C={C} top={top} right={right} bottom={bottom} left={left} />
 
@@ -96,10 +124,10 @@ export function RotuloRisco({ classe, subclasse, tamanho = 160 }: RotuloRiscoPro
         strokeLinejoin="round"
       />
 
-      {/* Pictograma na metade superior. */}
-      <G>{info.pictograma(S)}</G>
+      {/* Pictograma na metade superior, recortado pelo losango interno. */}
+      <G clipPath="url(#losangoFill)">{info.pictograma(S)}</G>
 
-      {/* Número da classe/subclasse no vértice inferior. */}
+      {/* Número da classe/subclasse, dentro da moldura interna. */}
       <SvgText
         x={C}
         y={numeroY}
@@ -161,8 +189,9 @@ function Fundo({
 
   if (info.padrao === 'listras') {
     // Classe 9: metade superior com 7 listras verticais pretas; metade inferior
-    // branca. As listras são recortadas pelo próprio triângulo superior do
-    // losango usando um ClipPath, para não vazarem fora do contorno.
+    // branca. Tudo é recortado pelo losango interno (losangoFill) para não
+    // vazar fora do contorno; as listras ficam ainda recortadas ao triângulo
+    // superior.
     const nListras = 7;
     const topoPts = `${left.x},${C} ${top.x},${top.y} ${right.x},${C}`;
     const faixa = (right.x - left.x) / (nListras * 2 - 1);
@@ -174,7 +203,7 @@ function Fundo({
       );
     }
     return (
-      <>
+      <G clipPath="url(#losangoFill)">
         <Polygon points={losangoPts} fill={BRANCO} />
         <Defs>
           <ClipPath id="topo9">
@@ -182,19 +211,20 @@ function Fundo({
           </ClipPath>
         </Defs>
         <G clipPath="url(#topo9)">{listras}</G>
-      </>
+      </G>
     );
   }
 
   if (info.corTopo && info.corBase) {
-    // Bicolor: triângulo superior e inferior do losango.
+    // Bicolor: triângulo superior e inferior do losango, recortados pelo
+    // losango interno para que as cores não ultrapassem a borda.
     const topoPts = `${left.x},${C} ${top.x},${top.y} ${right.x},${C}`;
     const basePts = `${left.x},${C} ${bottom.x},${bottom.y} ${right.x},${C}`;
     return (
-      <>
+      <G clipPath="url(#losangoFill)">
         <Polygon points={topoPts} fill={info.corTopo} />
         <Polygon points={basePts} fill={info.corBase} />
-      </>
+      </G>
     );
   }
 
@@ -467,22 +497,22 @@ const CLASSES: Record<string, FundoInfo> = {
   },
 };
 
-// Listras verticais finas na metade superior (usado na classe 4.1).
+// Listras verticais vermelhas (classe 4.1 — fundo branco com listras).
+// Desenhadas cobrindo todo o losango; o recorte "losangoFill" (aplicado no
+// grupo do pictograma, em RotuloRisco) garante que não vazem da borda.
 function ListrasVerticais({ S, cor }: { S: number; cor: string }): ReactElement {
   const listras: ReactElement[] = [];
-  const n = 6;
-  const largura = S * 0.03;
-  const inicio = S * 0.32;
+  const n = 7;
+  const passo = S / (n * 2); // listra + espaço de mesma largura
   for (let i = 0; i < n; i++) {
     listras.push(
       <Rect
         key={i}
-        x={inicio + i * largura * 2}
-        y={S * 0.16}
-        width={largura}
-        height={S * 0.28}
+        x={passo + i * passo * 2}
+        y={0}
+        width={passo}
+        height={S}
         fill={cor}
-        opacity={0.7}
       />,
     );
   }

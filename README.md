@@ -63,7 +63,31 @@ hooks/                # useProStatus (RevenueCat + fallback de dev)
 lib/                  # storage, quiz (seleção/pontuação), purchases (ids)
 types/                # interfaces
 assets/data/          # questoes.json, placas.json
+assets/images/placas/ # PNGs oficiais dos rótulos de risco (opcional; ver abaixo)
 ```
+
+### Placas de risco (imagens oficiais)
+
+Os rótulos de risco (losangos ABNT NBR 7500) são desenhados em **SVG/vetor**
+por `components/placas/RotuloRisco.tsx`, então o app funciona sem nenhuma
+imagem. É possível, opcionalmente, substituir o losango por um **PNG oficial**
+por classe:
+
+- Local dos arquivos: `assets/images/placas/`.
+- Nomes exatos (15 arquivos): `classe_1.png`, `classe_2_1.png`,
+  `classe_2_2.png`, `classe_2_3.png`, `classe_3.png`, `classe_4_1.png`,
+  `classe_4_2.png`, `classe_4_3.png`, `classe_5_1.png`, `classe_5_2.png`,
+  `classe_6_1.png`, `classe_6_2.png`, `classe_7.png`, `classe_8.png`,
+  `classe_9.png` (a classe `4.1` vira `classe_4_1.png`, etc.).
+- Recomendado: PNG quadrado ~512x512, fundo transparente ou branco, exibido
+  com `resizeMode="contain"`.
+
+Para ativar: coloque os PNGs no diretório e **descomente** as linhas
+`require(...)` correspondentes em `components/placas/rotuloImagens.ts`. O
+React Native exige caminhos literais estáticos no `require()` de imagens, e um
+`require()` de arquivo inexistente quebra o bundler — por isso o mapa começa
+vazio e, enquanto não houver PNG, o app renderiza o fallback em SVG corrigido.
+Detalhes em `assets/images/placas/README.md`.
 
 ## Freemium e fallback de desenvolvimento
 
