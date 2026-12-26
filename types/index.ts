@@ -20,7 +20,16 @@ export interface Questao {
   explicacao: string;
   // Conteúdo gratuito (true) ou exclusivo da versão Pro (false).
   isFree: boolean;
+  // Placa opcional exibida junto da questão (ver QuestaoVisual).
+  visual?: QuestaoVisual;
 }
+
+// Elemento visual de uma questão: ou um rótulo de risco (por classe) ou um
+// painel de segurança ONU (número de risco + número ONU). União discriminada
+// por `tipo`.
+export type QuestaoVisual =
+  | { tipo: 'rotulo'; classe: string }
+  | { tipo: 'painel'; numeroRisco: string; numeroOnu: string };
 
 // Discriminador do tipo de placa.
 // 'rotulo' => rótulo de risco por classe (losango da classe/subclasse).

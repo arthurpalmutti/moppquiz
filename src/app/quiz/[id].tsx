@@ -5,6 +5,7 @@ import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '@/components/PrimaryButton';
+import { QuestaoVisualCard } from '@/components/QuestaoVisualCard';
 import { QuestionCard } from '@/components/QuestionCard';
 import { usePaywall } from '@/components/PaywallProvider';
 import { loadQuestoes, materiaTemAmostra, selecionarQuestoes } from '@/lib/quiz';
@@ -274,6 +275,8 @@ export default function QuizScreen() {
             </Text>
           </View>
         </View>
+
+        {questao.visual ? <QuestaoVisualCard visual={questao.visual} /> : null}
 
         <QuestionCard
           questao={questao}

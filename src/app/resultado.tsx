@@ -11,6 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '@/components/PrimaryButton';
+import { QuestaoVisualCard } from '@/components/QuestaoVisualCard';
 import { usePaywall } from '@/components/PaywallProvider';
 import { loadQuestoes } from '@/lib/quiz';
 import { getHistorico } from '@/lib/storage';
@@ -231,6 +232,10 @@ export default function ResultadoScreen() {
                       key={resposta.questaoId}
                       className="gap-3 rounded-2xl border-2 border-surface-border bg-surface p-4"
                     >
+                      {questao.visual ? (
+                        <QuestaoVisualCard visual={questao.visual} compacto />
+                      ) : null}
+
                       <View className="flex-row items-start gap-2">
                         <Text className="text-sm font-bold text-ink-muted">
                           {idx + 1}.
