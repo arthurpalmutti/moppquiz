@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import { useCallback, useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { usePaywall } from '@/components/PaywallProvider';
 import { limparHistorico } from '@/lib/storage';
@@ -92,67 +93,72 @@ export default function AjustesScreen() {
   const versao = Constants.expoConfig?.version ?? '1.0.0';
 
   return (
-    <ScrollView
-      className="flex-1 bg-surface"
-      contentContainerClassName="gap-6 px-5 py-6"
-    >
-      <View className="gap-1">
-        <Text className="text-2xl font-bold text-ink">Ajustes</Text>
-        <Text className="text-base text-ink-muted">
-          Gerencie sua assinatura e preferências.
-        </Text>
-      </View>
-
-      <View
-        className={`flex-row items-center gap-4 rounded-2xl p-5 ${
-          ehPro ? 'bg-success' : 'bg-surface-muted'
-        }`}
+    <SafeAreaView edges={['top']} className="flex-1 bg-surface">
+      <ScrollView
+        className="flex-1 bg-surface"
+        contentContainerClassName="gap-6 px-5 py-6"
+        contentContainerStyle={{ paddingBottom: 24 }}
       >
-        <Ionicons
-          name={ehPro ? 'star' : 'star-outline'}
-          color={ehPro ? '#FFFFFF' : '#1D4ED8'}
-          size={28}
-        />
-        <View className="flex-1 gap-0.5">
-          <Text
-            className={`text-lg font-bold ${ehPro ? 'text-white' : 'text-ink'}`}
-          >
-            {ehPro ? 'Versão Pro ativa' : 'Versão gratuita'}
-          </Text>
-          <Text className={`text-sm ${ehPro ? 'text-white' : 'text-ink-muted'}`}>
-            {ehPro
-              ? 'Você tem acesso a todos os simulados e matérias.'
-              : 'Assine o Pro para liberar todos os simulados.'}
+        <View className="gap-1">
+          <Text className="text-2xl font-bold text-ink">Ajustes</Text>
+          <Text className="text-base text-ink-muted">
+            Gerencie sua assinatura e preferências.
           </Text>
         </View>
-      </View>
 
-      <View className="gap-3">
-        <LinhaAjuste
-          icone="refresh"
-          titulo="Restaurar compra"
-          descricao={
-            restaurando
-              ? 'Restaurando...'
-              : 'Recupere uma assinatura já adquirida.'
-          }
-          onPress={() => {
-            void restaurarCompra();
-          }}
-        />
-        <LinhaAjuste
-          icone="trash"
-          titulo="Limpar histórico"
-          descricao="Apaga os simulados realizados e os erros a revisar."
-          onPress={confirmarLimpeza}
-          perigo
-        />
-      </View>
+        <View
+          className={`flex-row items-center gap-4 rounded-2xl p-5 ${
+            ehPro ? 'bg-success' : 'bg-surface-muted'
+          }`}
+        >
+          <Ionicons
+            name={ehPro ? 'star' : 'star-outline'}
+            color={ehPro ? '#FFFFFF' : '#1D4ED8'}
+            size={28}
+          />
+          <View className="flex-1 gap-0.5">
+            <Text
+              className={`text-lg font-bold ${ehPro ? 'text-white' : 'text-ink'}`}
+            >
+              {ehPro ? 'Versão Pro ativa' : 'Versão gratuita'}
+            </Text>
+            <Text
+              className={`text-sm ${ehPro ? 'text-white' : 'text-ink-muted'}`}
+            >
+              {ehPro
+                ? 'Você tem acesso a todos os simulados e matérias.'
+                : 'Assine o Pro para liberar todos os simulados.'}
+            </Text>
+          </View>
+        </View>
 
-      <View className="items-center pt-4">
-        <Text className="text-sm text-ink-muted">Simulado MOPP</Text>
-        <Text className="text-sm text-ink-muted">Versão {versao}</Text>
-      </View>
-    </ScrollView>
+        <View className="gap-3">
+          <LinhaAjuste
+            icone="refresh"
+            titulo="Restaurar compra"
+            descricao={
+              restaurando
+                ? 'Restaurando...'
+                : 'Recupere uma assinatura já adquirida.'
+            }
+            onPress={() => {
+              void restaurarCompra();
+            }}
+          />
+          <LinhaAjuste
+            icone="trash"
+            titulo="Limpar histórico"
+            descricao="Apaga os simulados realizados e os erros a revisar."
+            onPress={confirmarLimpeza}
+            perigo
+          />
+        </View>
+
+        <View className="items-center pt-4">
+          <Text className="text-sm text-ink-muted">Simulado MOPP</Text>
+          <Text className="text-sm text-ink-muted">Versão {versao}</Text>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }

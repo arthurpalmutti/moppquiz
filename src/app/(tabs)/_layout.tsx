@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const COR_ATIVA = '#1D4ED8'; // brand
 const COR_INATIVA = '#475569'; // ink.muted
@@ -16,14 +17,23 @@ function IconeTab({ nome, cor, tamanho }: IconeAba) {
 }
 
 export default function TabsLayout() {
+  const insets = useSafeAreaInsets();
+  // Respeita a área segura inferior (barra de gestos no iOS, barra de navegação
+  // no Android) para que ícones e textos das abas não fiquem cortados.
+  const paddingBottom = Math.max(insets.bottom, 8);
+
   return (
     <Tabs
       screenOptions={{
-        headerShown: true,
+        headerShown: false,
         tabBarActiveTintColor: COR_ATIVA,
         tabBarInactiveTintColor: COR_INATIVA,
         tabBarLabelStyle: { fontSize: 14, fontWeight: '600' },
-        tabBarStyle: { height: 64, paddingBottom: 8, paddingTop: 6 },
+        tabBarStyle: {
+          height: 64 + paddingBottom,
+          paddingBottom,
+          paddingTop: 6,
+        },
         tabBarIconStyle: { marginTop: 2 },
       }}
     >

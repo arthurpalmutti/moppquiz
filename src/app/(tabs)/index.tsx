@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { getErros, getHistorico } from '@/lib/storage';
@@ -67,42 +68,45 @@ export default function InicioScreen() {
       : null;
 
   return (
-    <ScrollView
-      className="flex-1 bg-surface"
-      contentContainerClassName="gap-6 px-5 py-6"
-    >
-      <View className="gap-1">
-        <Text className="text-3xl font-bold text-ink">Simulado MOPP</Text>
-        <Text className="text-base text-ink-muted">
-          Estude para a prova do MOPP de forma rápida e offline.
-        </Text>
-      </View>
+    <SafeAreaView edges={['top']} className="flex-1 bg-surface">
+      <ScrollView
+        className="flex-1 bg-surface"
+        contentContainerClassName="gap-6 px-5 py-6"
+        contentContainerStyle={{ paddingBottom: 24 }}
+      >
+        <View className="gap-1">
+          <Text className="text-3xl font-bold text-ink">Simulado MOPP</Text>
+          <Text className="text-base text-ink-muted">
+            Estude para a prova do MOPP de forma rápida e offline.
+          </Text>
+        </View>
 
-      <View className="flex-row gap-3">
-        <CartaoStat
-          rotulo="Simulados feitos"
-          valor={String(stats.totalSimulados)}
-        />
-        <CartaoStat
-          rotulo="Último resultado"
-          valor={ultimoPercentual !== null ? `${ultimoPercentual}%` : '—'}
-        />
-        <CartaoStat rotulo="Erros a revisar" valor={String(stats.erros)} />
-      </View>
+        <View className="flex-row gap-3">
+          <CartaoStat
+            rotulo="Simulados feitos"
+            valor={String(stats.totalSimulados)}
+          />
+          <CartaoStat
+            rotulo="Último resultado"
+            valor={ultimoPercentual !== null ? `${ultimoPercentual}%` : '—'}
+          />
+          <CartaoStat rotulo="Erros a revisar" valor={String(stats.erros)} />
+        </View>
 
-      <View className="gap-3">
-        <PrimaryButton
-          rotulo="Iniciar Simulado Rápido"
-          icone={<Ionicons name="flash" color="#FFFFFF" size={22} />}
-          onPress={() => router.push('/quiz/rapido')}
-        />
-        <PrimaryButton
-          rotulo="Ver Placas"
-          variante="secundario"
-          icone={<Ionicons name="warning" color="#1D4ED8" size={22} />}
-          onPress={() => router.push('/placas')}
-        />
-      </View>
-    </ScrollView>
+        <View className="gap-3">
+          <PrimaryButton
+            rotulo="Iniciar Simulado Rápido"
+            icone={<Ionicons name="flash" color="#FFFFFF" size={22} />}
+            onPress={() => router.push('/quiz/rapido')}
+          />
+          <PrimaryButton
+            rotulo="Ver Placas"
+            variante="secundario"
+            icone={<Ionicons name="warning" color="#1D4ED8" size={22} />}
+            onPress={() => router.push('/placas')}
+          />
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }

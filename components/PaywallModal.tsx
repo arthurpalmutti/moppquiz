@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { Alert, Modal, Pressable, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { PRODUTO_NOME, PRODUTO_PRECO } from '@/lib/purchases';
@@ -85,7 +86,10 @@ export function PaywallModal({
       onRequestClose={aoFechar}
     >
       <View className="flex-1 justify-end bg-black/50">
-        <View className="gap-5 rounded-t-3xl bg-surface px-5 pb-8 pt-5">
+        <SafeAreaView
+          edges={['bottom']}
+          className="gap-5 rounded-t-3xl bg-surface px-5 pb-8 pt-5"
+        >
           <View className="flex-row items-center justify-between">
             <Text className="text-2xl font-bold text-ink">Assine o Pro</Text>
             <Pressable
@@ -128,7 +132,7 @@ export function PaywallModal({
               desabilitado={processando}
             />
           </View>
-        </View>
+        </SafeAreaView>
       </View>
     </Modal>
   );
