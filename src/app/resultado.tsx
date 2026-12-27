@@ -69,6 +69,9 @@ export default function ResultadoScreen() {
   const { colors } = useTheme();
   const [carregando, setCarregando] = useState(true);
   const [resultado, setResultado] = useState<ResultadoSimulado | null>(null);
+  // Quantidade total de simulados no histórico (inclui o recém-concluído, que
+  // já foi persistido antes da navegação). Alimenta a condição do nudge §3.3.
+  const [historicoTotal, setHistoricoTotal] = useState(0);
   // Lista de questões erradas começa recolhida para não empurrar as ações.
   const [listaAberta, setListaAberta] = useState(false);
 
@@ -92,6 +95,7 @@ export default function ResultadoScreen() {
       const encontrado = historico.find((r) => r.id === id) ?? null;
       if (ativo) {
         setResultado(encontrado);
+        setHistoricoTotal(historico.length);
         setCarregando(false);
       }
     })();
@@ -166,6 +170,19 @@ export default function ResultadoScreen() {
   const tamanhoAmostra = materiaAmostra
     ? tamanhoAmostraMateria(materiaAmostra, loadQuestoes())
     : 0;
+
+  // §3.3 — Nudge anti-repetição no Treino Rápido. Números derivados do banco:
+  // totalFree = questões isFree (28); totalPagas = restante (222). Dinâmicos
+  // para acompanhar a expansão do banco sem edição manual.
+  const totalQuestoes = loadQuestoes().length;
+  const totalFree = loadQuestoes().filter((q) => q.isFree).length;
+  const totalPagas = totalQuestoes - totalFree;
+
+  // Exibe o nudge slim só quando o usuário gratuito acabou um Treino Rápido e
+  // já tem pelo menos 2 simulados no histórico (contando o recém-concluído,
+  // que é persistido antes da navegação para cá).
+  const mostrarNudgeRapido =
+    !isPro && resultado.modo === 'rapido' && historicoTotal >= 2;
 
   return (
     <SafeAreaView
@@ -419,6 +436,38 @@ export default function ResultadoScreen() {
                 })
               : null}
           </View>
+        ) : null}
+
+        {/* §3.3 — Nudge anti-repetição: cartão slim e discreto (borda fina,
+            sem destaque de acento), não bloqueia o resultado. Fica logo acima
+            dos botões finais. O cartão inteiro é tocável -> paywall 'default'.
+            Distinto em tamanho e texto do cartão de conversão genérico lá em
+            cima, para não repetir o mesmo CTA em dose dupla. */}
+        {mostrarNudgeRapido ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Liberar Acesso Completo para parar de ver perguntas repetidas"
+            onPress={() => abrirPaywall('default')}
+            className="flex-row items-center gap-3 rounded-xl border px-4 py-3 active:opacity-90"
+            style={{
+              backgroundColor: colors.surface,
+              borderColor: colors.border,
+            }}
+          >
+            <Ionicons
+              name="sync-circle-outline"
+              color={colors.textSecondary}
+              size={22}
+            />
+            <Text
+              className="flex-1 text-sm leading-5"
+              style={{ color: colors.textSecondary }}
+            >
+              Você está treinando só nas {totalFree} perguntas grátis (faltam{' '}
+              {totalPagas} que podem cair na prova). Libere o Acesso Completo
+              para parar de ver perguntas repetidas.
+            </Text>
+          </Pressable>
         ) : null}
 
         <View className="gap-3 pt-2">
