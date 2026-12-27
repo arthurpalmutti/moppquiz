@@ -166,5 +166,677 @@
     "corretaIndex": 0,
     "explicacao": "Mesmo com sinal verde, o condutor defensivo reduz e confere o cruzamento, pois outro veículo pode avançar o sinal.",
     "isFree": true
+  },
+  {
+    "id": "dir-e01",
+    "materia": "direcao_defensiva",
+    "enunciado": "A direção defensiva preventiva se diferencia da corretiva porque:",
+    "alternativas": [
+      "A corretiva evita o acidente e a preventiva só reage depois dele",
+      "As duas significam exatamente a mesma coisa",
+      "A preventiva só vale para veículos leves",
+      "A preventiva antecipa o risco e evita o acidente, enquanto a corretiva é a reação de última hora para reduzir o dano"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "Dirigir de forma preventiva é antecipar o perigo e evitá-lo; a direção corretiva é a manobra de emergência feita quando o risco já se instalou.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e02",
+    "materia": "direcao_defensiva",
+    "enunciado": "Causar um acidente por falta de perícia ao manobrar a carreta, sem experiência suficiente para a manobra, caracteriza:",
+    "alternativas": [
+      "Imprudência",
+      "Negligência",
+      "Imperícia",
+      "Caso fortuito"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "Imperícia é a falta de aptidão ou técnica para a tarefa; imprudência é agir sem cautela e negligência é deixar de tomar um cuidado devido.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e03",
+    "materia": "direcao_defensiva",
+    "enunciado": "Deixar de revisar os freios antes de uma viagem longa, mesmo sabendo que estavam falhando, é exemplo de:",
+    "alternativas": [
+      "Negligência",
+      "Imperícia",
+      "Caso de força maior",
+      "Direção defensiva"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Negligência é omitir um cuidado que se devia tomar, como ignorar uma falha conhecida nos freios antes de viajar.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e04",
+    "materia": "direcao_defensiva",
+    "enunciado": "Entre os cinco elementos da direção defensiva, qual permite ao condutor imaginar o que pode acontecer à frente antes que ocorra?",
+    "alternativas": [
+      "A habilidade",
+      "O conhecimento",
+      "A previsão",
+      "A decisão"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A previsão é o elemento que antecipa situações de risco; os outros são conhecimento, atenção, decisão e habilidade.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e05",
+    "materia": "direcao_defensiva",
+    "enunciado": "Por ter o centro de gravidade mais alto, um caminhão ou carreta em uma curva feita rápido demais corre maior risco de:",
+    "alternativas": [
+      "Afundar a dianteira",
+      "Acelerar sozinho",
+      "Perder os faróis",
+      "Tombar lateralmente"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "O centro de gravidade é o ponto de equilíbrio do peso; quanto mais alto e com carga, maior a tendência de o veículo tombar na curva.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e06",
+    "materia": "direcao_defensiva",
+    "enunciado": "Em um tanque parcialmente cheio e sem quebra-ondas, a frenagem ou a curva podem ser afetadas pelo chamado \"efeito onda\". Esse efeito é:",
+    "alternativas": [
+      "O ruído do líquido batendo na tampa",
+      "A vibração do motor em marcha lenta",
+      "O reflexo da luz na superfície do líquido",
+      "A oscilação do líquido dentro do tanque, que empurra o veículo e desequilibra a frenagem"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "O efeito onda (surge) é o deslocamento da massa líquida dentro do tanque meio vazio; essa onda empurra o veículo e pode desestabilizar a frenagem e as curvas.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e07",
+    "materia": "direcao_defensiva",
+    "enunciado": "Uma frenagem brusca em curva ou piso molhado com uma carreta pode provocar o \"efeito L\" (canivete). Esse fenômeno é:",
+    "alternativas": [
+      "O semirreboque \"dobrar\" sobre o cavalo mecânico formando um ângulo, como um canivete que se fecha",
+      "A queda de pressão nos pneus dianteiros",
+      "O superaquecimento do motor em subidas",
+      "A perda das luzes de freio"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O efeito L, ou canivete (jackknifing), ocorre quando o semirreboque gira e dobra sobre o cavalo mecânico; frenagens suaves e distância ajudam a evitá-lo.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e08",
+    "materia": "direcao_defensiva",
+    "enunciado": "O ponto cego de um caminhão articulado é mais extenso que o de um carro. Uma das áreas mais perigosas é:",
+    "alternativas": [
+      "O teto da cabine",
+      "O painel de instrumentos",
+      "O tanque de combustível",
+      "A lateral direita junto ao semirreboque, onde o condutor pouco enxerga"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "O ponto cego é a região que os espelhos não alcançam; na carreta ele é grande na lateral direita, na frente da cabine e atrás do semirreboque.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e09",
+    "materia": "direcao_defensiva",
+    "enunciado": "Ao fazer uma curva fechada à direita com a carreta, o condutor costuma abrir a trajetória para a esquerda antes porque:",
+    "alternativas": [
+      "Economiza combustível",
+      "O eixo traseiro do semirreboque \"corta\" a curva por dentro (arrasto), podendo atingir a guia ou outro veículo",
+      "Isso aumenta a velocidade na saída",
+      "Evita o uso do freio motor"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O eixo traseiro do reboque descreve um raio menor que a cabine (arrasto); por isso é preciso abrir a curva para o rodado traseiro não invadir a parte interna.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e10",
+    "materia": "direcao_defensiva",
+    "enunciado": "Em descidas longas de serra, qual recurso ajuda a segurar a velocidade sem depender só do freio de serviço?",
+    "alternativas": [
+      "O freio de estacionamento acionado parcialmente",
+      "O pisca-alerta ligado",
+      "O freio motor, complementado pelo retarder quando houver",
+      "A buzina intermitente"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O freio motor usa a compressão do motor para frear; com o retarder (freio auxiliar) ele segura o veículo na descida e poupa o freio de serviço.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e11",
+    "materia": "direcao_defensiva",
+    "enunciado": "O uso contínuo e excessivo do freio de serviço em uma descida pode causar \"fading\". Isso significa que:",
+    "alternativas": [
+      "O freio trava permanentemente as rodas",
+      "O freio perde eficiência por superaquecimento e quase não responde mais",
+      "O pedal fica duro e seguro",
+      "Os pneus esfriam rapidamente"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Fading é a perda de eficiência do freio pelo calor: tanto uso aquece as lonas e discos, e a frenagem some aos poucos. Por isso se usa o freio motor na serra.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e12",
+    "materia": "direcao_defensiva",
+    "enunciado": "Descer uma serra em \"banguela\" (ponto morto ou embreagem pisada) é:",
+    "alternativas": [
+      "Proibido e perigoso, pois tira o freio motor e sobrecarrega o freio de serviço",
+      "Recomendado para economizar combustível",
+      "Obrigatório em caminhões com retarder",
+      "Indiferente para a segurança"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Em banguela o veículo perde o freio motor e desce só com o freio de serviço, que superaquece e falha; a prática é proibida e muito perigosa.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e13",
+    "materia": "direcao_defensiva",
+    "enunciado": "Antes de iniciar uma viagem com um caminhão de freios a ar, o condutor deve:",
+    "alternativas": [
+      "Esvaziar totalmente o tanque de combustível",
+      "Retirar os espelhos retrovisores",
+      "Checar a pressão de ar do sistema e drenar a água dos reservatórios (balões) de ar",
+      "Desligar as luzes de freio"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O freio a ar só funciona com pressão suficiente; checar o manômetro e drenar a água acumulada nos balões evita falha de freio na estrada.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e14",
+    "materia": "direcao_defensiva",
+    "enunciado": "A aquaplanagem (hidroplanagem) acontece quando:",
+    "alternativas": [
+      "Os pneus perdem contato com o solo por uma camada de água, deixando o veículo deslizar sem controle",
+      "O motor aquece por falta de água no radiador",
+      "A chuva embaça apenas o para-brisa",
+      "O freio congela em dias frios"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Aquaplanagem é quando uma lâmina de água se forma entre o pneu e a pista e o veículo \"flutua\", perdendo aderência e direção.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e15",
+    "materia": "direcao_defensiva",
+    "enunciado": "Ao perceber que o veículo começou a aquaplanar, a reação correta é:",
+    "alternativas": [
+      "Frear com força e girar bruscamente o volante",
+      "Acelerar para \"furar\" a poça",
+      "Puxar o freio de estacionamento",
+      "Tirar o pé do acelerador e manter o volante firme, sem frear bruscamente, até recuperar a aderência"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "Na aquaplanagem deve-se aliviar o acelerador e segurar o volante sem frear de repente; frenagem ou esterço brusco agravam a perda de controle.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e16",
+    "materia": "direcao_defensiva",
+    "enunciado": "Pneus \"carecas\" (sem sulcos) aumentam o risco de aquaplanagem porque:",
+    "alternativas": [
+      "Pesam mais que os pneus novos",
+      "Não conseguem escoar a água da pista, favorecendo a formação da lâmina sob o pneu",
+      "Fazem mais barulho",
+      "Esquentam menos na estrada"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Os sulcos do pneu escoam a água; sem eles a água não sai e forma a lâmina que provoca a aquaplanagem. Pneu carioca deve ser substituído.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e17",
+    "materia": "direcao_defensiva",
+    "enunciado": "Ao atravessar uma faixa de fumaça densa de queimada na rodovia, o condutor deve:",
+    "alternativas": [
+      "Acelerar para sair rápido da fumaça",
+      "Usar o farol alto para enxergar melhor",
+      "Seguir colado no veículo da frente",
+      "Reduzir a velocidade, ligar o farol baixo e, se a visibilidade for nula, parar em local seguro longe da pista"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "Na fumaça a visibilidade some; reduzir, usar farol baixo e, se preciso, parar fora da pista evita colisões em cadeia.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e18",
+    "materia": "direcao_defensiva",
+    "enunciado": "À noite, ao ser ofuscado pelo farol alto de um veículo em sentido contrário, o condutor deve:",
+    "alternativas": [
+      "Acender também o farol alto para revidar",
+      "Fechar os olhos por um instante",
+      "Desviar o olhar para a borda direita da pista e reduzir a velocidade até a visão normalizar",
+      "Acelerar para passar logo pelo veículo"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O ofuscamento cega por alguns segundos; olhar para a faixa direita e reduzir a velocidade mantém a trajetória até os olhos se readaptarem.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e19",
+    "materia": "direcao_defensiva",
+    "enunciado": "Ventos laterais fortes afetam mais um caminhão com baú ou sider vazio porque:",
+    "alternativas": [
+      "O peso do motor diminui",
+      "Os pneus esquentam demais",
+      "O farol perde alcance",
+      "A grande superfície lateral funciona como uma vela e o veículo leve é empurrado para o lado"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A lateral alta e plana do baú pega vento como uma vela; vazio e leve, o veículo é empurrado, exigindo redução de velocidade e firmeza no volante.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e20",
+    "materia": "direcao_defensiva",
+    "enunciado": "Ao avistar uma mancha de óleo ou brita solta espalhada na pista, o condutor deve:",
+    "alternativas": [
+      "Reduzir com antecedência, evitar manobras bruscas e atravessar o trecho em linha reta e devagar",
+      "Frear com força em cima da mancha",
+      "Acelerar para passar rápido",
+      "Buzinar e mudar de faixa bruscamente"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Óleo e brita reduzem a aderência; reduzir antes e passar sem frear ou esterçar de repente evita derrapagem.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e21",
+    "materia": "direcao_defensiva",
+    "enunciado": "O degrau (desnível) entre a pista e o acostamento é perigoso para o caminhão porque, ao retornar à pista:",
+    "alternativas": [
+      "O pneu pode \"enganchar\" na borda e provocar perda de controle se o retorno for brusco",
+      "O motor desliga automaticamente",
+      "A buzina para de funcionar",
+      "O combustível vaza"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Com desnível, voltar à pista em ângulo fechado faz o pneu bater na borda e desgovernar; o retorno deve ser suave, reduzindo antes a velocidade.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e22",
+    "materia": "direcao_defensiva",
+    "enunciado": "O \"microsono\" ao volante é especialmente perigoso para o caminhoneiro porque:",
+    "alternativas": [
+      "Aumenta o consumo de combustível",
+      "Só acontece em veículos leves",
+      "Melhora o tempo de reação",
+      "São segundos de sono involuntário em que o condutor perde totalmente o controle sem perceber"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "O microsono são cochilos de poucos segundos; o condutor \"apaga\" sem notar e percorre metros sem controle. A solução é parar e descansar.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e23",
+    "materia": "direcao_defensiva",
+    "enunciado": "O uso de \"rebite\" (anfetaminas) para afastar o sono em viagens longas é perigoso porque:",
+    "alternativas": [
+      "Deixa o motorista mais calmo e lento",
+      "Melhora a visão noturna",
+      "Não tem qualquer efeito sobre a direção",
+      "Mascara a fadiga e provoca agitação, alucinações e queda brusca da atenção, aumentando o risco de acidente"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "O rebite esconde o cansaço mas não elimina a fadiga; causa agressividade, alucinação e colapso de atenção, sendo proibido e muito perigoso.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e24",
+    "materia": "direcao_defensiva",
+    "enunciado": "Um condutor que toma um remédio cujo rótulo adverte que pode causar sonolência deve:",
+    "alternativas": [
+      "Dobrar a dose para passar o efeito mais rápido",
+      "Dirigir normalmente, pois remédio não afeta a direção",
+      "Evitar dirigir enquanto houver o efeito e consultar o médico sobre alternativas",
+      "Tomar o remédio sempre antes de dirigir"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "Medicamentos que dão sono reduzem a atenção e o tempo de reação como o álcool; é preciso evitar dirigir sob o efeito deles.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e25",
+    "materia": "direcao_defensiva",
+    "enunciado": "A \"regra dos segundos\" para medir a distância de seguimento, aplicada a veículos pesados, recomenda:",
+    "alternativas": [
+      "Manter sempre exatamente 1 segundo do veículo da frente",
+      "Ampliar o intervalo de tempo em relação ao veículo da frente, pois o pesado precisa de mais espaço para parar",
+      "Colar no veículo da frente para aproveitar o vácuo",
+      "Ignorar a distância em pista seca"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "A regra dos segundos mede o tempo até passar pelo mesmo ponto do veículo da frente; no pesado esse intervalo deve ser maior, pois a distância de parada é longa.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e26",
+    "materia": "direcao_defensiva",
+    "enunciado": "A distância total de parada de um veículo é formada pela soma de:",
+    "alternativas": [
+      "Distância de reação (enquanto o condutor percebe e age) mais a distância de frenagem (enquanto o veículo freia até parar)",
+      "Apenas a distância percorrida com o freio acionado",
+      "A largura da pista mais a do acostamento",
+      "O comprimento do veículo mais o da carga"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "A parada total soma a distância de reação (tempo até o pé ir ao freio) com a distância de frenagem; no pesado as duas são maiores.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e27",
+    "materia": "direcao_defensiva",
+    "enunciado": "O tempo de reação do condutor é o intervalo entre:",
+    "alternativas": [
+      "O momento de ligar e o de desligar o motor",
+      "Duas trocas de marcha",
+      "Perceber o perigo e começar efetivamente a agir (frear ou desviar)",
+      "A partida e a chegada da viagem"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O tempo de reação é o que o condutor leva entre ver o risco e começar a frear; álcool, sono e distração aumentam esse tempo.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e28",
+    "materia": "direcao_defensiva",
+    "enunciado": "Uma postura ergonômica correta ao dirigir longas horas ajuda a prevenir:",
+    "alternativas": [
+      "O desgaste dos pneus",
+      "Dores na coluna, fadiga muscular e perda de atenção ao longo da jornada",
+      "O superaquecimento do motor",
+      "A descarga da bateria"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Banco e volante bem ajustados reduzem dores e cansaço; a fadiga física tira a atenção e aumenta o risco de acidente na longa jornada.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e29",
+    "materia": "direcao_defensiva",
+    "enunciado": "A amarração (peação) correta da carga é importante na direção defensiva porque:",
+    "alternativas": [
+      "Deixa o veículo mais bonito",
+      "Reduz o consumo de combustível em até a metade",
+      "Impede que a carga se desloque em curvas e frenagens, mantendo a estabilidade do veículo",
+      "Dispensa a revisão dos freios"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "Carga mal peada desloca-se em curvas e freadas, muda o centro de gravidade e pode causar tombamento; a amarração firme mantém a estabilidade.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e30",
+    "materia": "direcao_defensiva",
+    "enunciado": "A manutenção preventiva do veículo, em vez da corretiva, consiste em:",
+    "alternativas": [
+      "Consertar apenas quando a peça quebra na estrada",
+      "Dirigir sem revisão para economizar",
+      "Trocar o veículo a cada viagem",
+      "Revisar e trocar itens no prazo certo para evitar falhas antes que elas aconteçam"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A manutenção preventiva antecipa a falha com revisões programadas; a corretiva só repara depois do defeito, quando o risco já ocorreu.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e31",
+    "materia": "direcao_defensiva",
+    "enunciado": "Calibrar os pneus na pressão recomendada é um cuidado defensivo porque a pressão errada:",
+    "alternativas": [
+      "Melhora sempre a aderência",
+      "Não interfere na segurança",
+      "Aumenta o desgaste irregular, o risco de estouro e piora a frenagem e a estabilidade",
+      "Reduz o peso da carga"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "Pneu murcho ou cheio demais desgasta errado, esquenta e pode estourar, além de piorar frenagem e dirigibilidade; a calibragem correta previne tudo isso.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e32",
+    "materia": "direcao_defensiva",
+    "enunciado": "Para evitar a colisão traseira (bater em quem está à frente), o cuidado mais eficaz é:",
+    "alternativas": [
+      "Manter distância de seguimento adequada e atenção ao fluxo à frente",
+      "Dirigir sempre colado no veículo da frente",
+      "Olhar só para o retrovisor",
+      "Buzinar continuamente"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "A colisão traseira ocorre por falta de espaço e atenção; manter a distância de seguimento dá tempo de frear com segurança.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e33",
+    "materia": "direcao_defensiva",
+    "enunciado": "Para reduzir o risco de ser atingido por trás (colisão na traseira do caminhão), o condutor deve:",
+    "alternativas": [
+      "Frear sempre de forma brusca",
+      "Manter as luzes de freio e lanternas funcionando e sinalizar a redução com antecedência",
+      "Andar sem lanternas à noite",
+      "Trafegar no acostamento"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Luzes em bom estado e a sinalização antecipada da frenagem avisam quem vem atrás, reduzindo a colisão na traseira do caminhão.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e34",
+    "materia": "direcao_defensiva",
+    "enunciado": "Ao se aproximar de um cruzamento movimentado, a conduta defensiva para evitar colisão é:",
+    "alternativas": [
+      "Acelerar para passar antes dos outros",
+      "Fechar a passagem com o caminhão",
+      "Confiar que todos vão parar",
+      "Reduzir a velocidade, cobrir o freio e observar os veículos que podem cruzar ou avançar"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "Cruzamentos concentram trajetórias que se cruzam; reduzir e observar permite reagir a quem avança o sinal ou surge de uma via lateral.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e35",
+    "materia": "direcao_defensiva",
+    "enunciado": "Na convivência com motociclistas, um cuidado defensivo essencial do caminhoneiro é:",
+    "alternativas": [
+      "Checar o ponto cego e sinalizar com antecedência antes de mudar de faixa, pois a moto some facilmente da visão",
+      "Acelerar para que a moto fique para trás",
+      "Abrir a porta sem olhar",
+      "Trafegar sobre a faixa dividindo o espaço da moto"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "A moto é pequena e some no ponto cego; conferir os espelhos e a lateral e sinalizar antes de mudar de faixa evita atropelar o motociclista.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e36",
+    "materia": "direcao_defensiva",
+    "enunciado": "Ao ultrapassar um ciclista em rodovia, o condutor de caminhão deve:",
+    "alternativas": [
+      "Passar o mais rente possível para não sair da faixa",
+      "Buzinar colado para assustar e afastar",
+      "Reduzir a velocidade e deixar pelo menos 1,5 m de distância lateral ao passar",
+      "Ultrapassar em alta velocidade sem reduzir"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O ciclista é vulnerável e sofre com o deslocamento de ar do caminhão; reduzir e manter ao menos 1,5 m de folga lateral é a conduta segura.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e37",
+    "materia": "direcao_defensiva",
+    "enunciado": "Ao se aproximar de uma faixa de pedestres onde há pessoas aguardando, o condutor deve:",
+    "alternativas": [
+      "Reduzir e parar para dar a preferência ao pedestre",
+      "Buzinar para o pedestre correr",
+      "Acelerar para passar antes deles",
+      "Seguir sem alterar a velocidade"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O pedestre tem prioridade na faixa; o condutor defensivo reduz e para, lembrando que o caminhão precisa de mais espaço para frear.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e38",
+    "materia": "direcao_defensiva",
+    "enunciado": "O álcool, mesmo em pequena quantidade, prejudica a direção porque:",
+    "alternativas": [
+      "Aumenta a força muscular do condutor",
+      "Reduz os reflexos, aumenta o tempo de reação e dá falsa sensação de segurança",
+      "Melhora a visão noturna",
+      "Não interfere na condução de pesados"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O álcool diminui os reflexos, retarda a reação e dá excesso de confiança; dirigir alcoolizado é infração grave e causa acidentes.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e39",
+    "materia": "direcao_defensiva",
+    "enunciado": "Durante o dia chuvoso com pista escorregadia, a melhor forma de reduzir a velocidade de um caminhão carregado é:",
+    "alternativas": [
+      "Frear de uma só vez no último instante",
+      "Reduzir aos poucos e com antecedência, combinando freio motor e frenagem leve",
+      "Puxar o freio de mão em movimento",
+      "Desligar o motor para perder velocidade"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Em piso escorregadio a frenagem antecipada e suave, com apoio do freio motor, evita o travamento das rodas e a derrapagem do pesado.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e40",
+    "materia": "direcao_defensiva",
+    "enunciado": "Ao trafegar atrás de outro caminhão em uma subida lenta, a conduta defensiva é:",
+    "alternativas": [
+      "Colar na traseira para pressionar a ultrapassagem",
+      "Ultrapassar em qualquer ponto, mesmo sem visibilidade",
+      "Manter distância segura e só ultrapassar com visibilidade e espaço suficientes",
+      "Buzinar sem parar até ele acelerar"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A ultrapassagem de pesados exige longa distância livre; manter o espaço e esperar visibilidade segura evita a colisão frontal.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e41",
+    "materia": "direcao_defensiva",
+    "enunciado": "A \"atenção\" como elemento da direção defensiva significa principalmente:",
+    "alternativas": [
+      "Manter o foco no trânsito e no entorno, sem distrações, durante toda a condução",
+      "Decorar todas as placas de memória",
+      "Dirigir sempre com o rádio ligado",
+      "Olhar apenas para o painel"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "A atenção é manter o foco constante na via e no entorno; qualquer distração reduz a percepção dos riscos à frente.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e42",
+    "materia": "direcao_defensiva",
+    "enunciado": "Em uma rodovia com neblina e pista molhada ao mesmo tempo, o condutor de carreta deve priorizar:",
+    "alternativas": [
+      "Manter a velocidade de cruzeiro normal",
+      "Reduzir bastante a velocidade, aumentar a distância de seguimento e usar farol baixo",
+      "Ligar o farol alto e acelerar",
+      "Trafegar no acostamento com pisca-alerta"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Neblina reduz a visão e a pista molhada reduz a aderência; velocidade baixa, mais distância e farol baixo compensam as duas condições adversas.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e43",
+    "materia": "direcao_defensiva",
+    "enunciado": "Quando a carga está muito alta e mal distribuída, o risco de tombamento na curva aumenta porque:",
+    "alternativas": [
+      "O motor perde potência",
+      "O centro de gravidade sobe e desequilibra o conjunto na curva",
+      "Os faróis desalinham",
+      "O combustível evapora mais rápido"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Carga alta eleva o centro de gravidade, o ponto de equilíbrio do peso; isso favorece o tombamento na curva, exigindo velocidade ainda menor.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e44",
+    "materia": "direcao_defensiva",
+    "enunciado": "Transportar um tanque com produto líquido \"pela metade\" é mais perigoso que cheio ou vazio porque:",
+    "alternativas": [
+      "Pesa mais que o tanque cheio",
+      "O painel de segurança deixa de valer",
+      "O motor consome menos combustível",
+      "A sobra de espaço permite o efeito onda, com o líquido balançando e desestabilizando o veículo"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "No tanque meio cheio o líquido balança (efeito onda/surge) e empurra o veículo em freadas e curvas; cheio ou vazio esse movimento é bem menor.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e45",
+    "materia": "direcao_defensiva",
+    "enunciado": "A \"decisão\", como elemento da direção defensiva, consiste em:",
+    "alternativas": [
+      "Escolher a tempo a ação mais segura diante de um risco previsto",
+      "Dirigir sempre na mesma velocidade",
+      "Deixar que o outro condutor decida por você",
+      "Nunca mudar de faixa"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "A decisão é optar rapidamente pela manobra mais segura quando o risco surge; depende de conhecimento, atenção e previsão para ser acertada.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e46",
+    "materia": "direcao_defensiva",
+    "enunciado": "Em uma frenagem de emergência com uma carreta em reta e pista seca, para reduzir o risco de canivete o condutor deve:",
+    "alternativas": [
+      "Frear travando as rodas e girar o volante",
+      "Aplicar o freio de forma firme e progressiva, mantendo o conjunto alinhado, sem travar as rodas",
+      "Puxar o freio de mão com força",
+      "Soltar o volante e fechar os olhos"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Frenagem progressiva e alinhada evita que o semirreboque dobre sobre o cavalo (efeito L/canivete); travar as rodas aumenta esse risco.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e47",
+    "materia": "direcao_defensiva",
+    "enunciado": "Ao sentir que o freio de serviço \"não responde mais\" em uma longa descida por superaquecimento, o condutor deve:",
+    "alternativas": [
+      "Continuar bombeando o pedal e acelerar",
+      "Colocar em banguela para esfriar o freio",
+      "Reduzir marchas usando o freio motor e, se houver, a área de escape (rampa de fuga) para parar com segurança",
+      "Desligar o motor imediatamente"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A perda do freio por calor é o fading; reduzir marchas para usar o freio motor e buscar a rampa de escape é a saída segura, nunca a banguela.",
+    "isFree": false
+  },
+  {
+    "id": "dir-e48",
+    "materia": "direcao_defensiva",
+    "enunciado": "O \"conhecimento\", como elemento da direção defensiva, refere-se a:",
+    "alternativas": [
+      "Saber apenas o caminho até o destino",
+      "Conhecer o veículo, as leis de trânsito e as condições de risco para dirigir com segurança",
+      "Decorar a placa do próprio caminhão",
+      "Saber o preço do combustível"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O conhecimento reúne saber sobre o veículo, a legislação e os riscos da via; é a base para prever, decidir e agir com segurança.",
+    "isFree": false
   }
 ]
