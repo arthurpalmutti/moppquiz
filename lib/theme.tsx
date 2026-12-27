@@ -5,9 +5,15 @@
 // nativewind via `colorScheme.set(...)`, de modo que as classes `dark:` e o
 // hook `useColorScheme()` do nativewind concordem com o estado daqui.
 //
+// Esta é a fonte única de verdade de cor do app. `useTheme()` expõe um objeto
+// `colors: Colors` tipado (um token ausente é erro de compilação) além dos
+// campos legados `tema`/`alternar`/`definir` — mantidos para que as telas que
+// ainda usam a API antiga continuem compilando até a migração do dark: sweep.
+//
 // O chrome nativo (header do Stack, tabBar das Tabs, StatusBar) não usa
 // className — usa objetos de estilo em JS. Para isso, `coresTema(tema)`
-// devolve as cores por tema que esses componentes consomem.
+// devolve as cores por tema que esses componentes consomem; ela é derivada de
+// `colorsDe(tema)` para não duplicar valores hex.
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colorScheme } from 'nativewind';
@@ -19,15 +25,124 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { Appearance } from 'react-native';
 
 export type Tema = 'light' | 'dark';
 
 // Chave namespaced, coerente com lib/storage.ts.
 const CHAVE_TEMA = '@mopp/theme';
 
-// Cores do chrome nativo por tema. Espelham os tokens da paleta v5 (seção 2.2)
-// definidos em tailwind.config.js, para que o header/tabBar/statusbar fiquem
-// visualmente alinhados com as telas estilizadas por className.
+// ---------------------------------------------------------------------------
+// Paleta tipada (fonte única de verdade de cor do app).
+//
+// `ColorToken` é a união de todos os tokens semânticos de cor. `Colors` é um
+// Record sobre essa união, de modo que referenciar um token inexistente — ou
+// esquecer de definir um — é erro de compilação (tsc). `statusBar` fica fora do
+// Record por ter um tipo próprio ('light' | 'dark').
+// ---------------------------------------------------------------------------
+export type ColorToken =
+  | 'bg'
+  | 'surface'
+  | 'surfaceMuted'
+  | 'border'
+  | 'text'
+  | 'textSecondary'
+  | 'textMuted'
+  | 'accent'
+  | 'accentOnDark'
+  | 'heroBg'
+  | 'tabBg'
+  | 'tabBorder'
+  | 'headerBg'
+  | 'headerText'
+  | 'headerTint'
+  | 'tabInactive'
+  | 'tabActive'
+  | 'badgeBg'
+  | 'success'
+  | 'successBg'
+  | 'warn'
+  | 'warnBg'
+  | 'danger'
+  | 'dangerBg'
+  | 'dangerBorder';
+
+export type Colors = Record<ColorToken, string> & {
+  // Estilo da StatusBar ('light' em fundo escuro, 'dark' em fundo claro).
+  statusBar: 'light' | 'dark';
+};
+
+// Tema claro. Valores conforme a paleta v5 (seção 2.2) e o uso real das telas.
+const CORES_LIGHT: Colors = Object.freeze({
+  bg: '#F1F5F9',
+  surface: '#FFFFFF',
+  surfaceMuted: '#F1F5F9',
+  border: '#E2E8F0',
+  text: '#0F172A',
+  textSecondary: '#475569',
+  textMuted: '#475569',
+  accent: '#EA580C',
+  accentOnDark: '#F97316',
+  heroBg: '#0F172A', // grafite do hero, sempre escuro
+  // Chrome nativo e derivados.
+  tabBg: '#FFFFFF', // = surface
+  tabBorder: '#E2E8F0', // = border
+  headerBg: '#FFFFFF', // = surface
+  headerText: '#0F172A', // = text
+  headerTint: '#475569', // = textSecondary
+  tabInactive: '#475569', // = textSecondary
+  tabActive: '#EA580C', // = accent
+  badgeBg: '#F1F5F9', // = surfaceMuted
+  // Semânticos + seus fundos suaves.
+  success: '#16A34A',
+  successBg: '#DCFCE7',
+  warn: '#D97706',
+  warnBg: '#FEF3C7',
+  danger: '#DC2626',
+  dangerBg: '#FEE2E2',
+  dangerBorder: '#FECACA',
+  statusBar: 'dark',
+});
+
+// Tema escuro.
+const CORES_DARK: Colors = Object.freeze({
+  bg: '#0B1120',
+  surface: '#1E293B',
+  surfaceMuted: '#0B1120',
+  border: '#334155',
+  text: '#F8FAFC',
+  textSecondary: '#94A3B8',
+  textMuted: '#94A3B8',
+  accent: '#F97316',
+  accentOnDark: '#F97316',
+  heroBg: '#0F172A', // grafite do hero, sempre escuro (igual ao claro)
+  // Chrome nativo e derivados.
+  tabBg: '#1E293B', // = surface
+  tabBorder: '#334155', // = border
+  headerBg: '#1E293B', // = surface
+  headerText: '#F8FAFC', // = text
+  headerTint: '#94A3B8', // = textSecondary
+  tabInactive: '#94A3B8', // = textSecondary
+  tabActive: '#F97316', // = accent
+  badgeBg: '#0B1120', // = surfaceMuted
+  // Semânticos + seus fundos suaves.
+  success: '#22C55E',
+  successBg: '#064E3B',
+  warn: '#F59E0B',
+  warnBg: '#451A03',
+  danger: '#EF4444',
+  dangerBg: '#450A0A',
+  dangerBorder: '#7F1D1D',
+  statusBar: 'light',
+});
+
+// Devolve a paleta tipada do tema informado.
+export function colorsDe(tema: Tema): Colors {
+  return tema === 'dark' ? CORES_DARK : CORES_LIGHT;
+}
+
+// Cores do chrome nativo por tema. Derivadas de `colorsDe(tema)` para não
+// duplicar valores hex; o header/tabBar/statusbar consomem esse formato.
 export type CoresTema = {
   // Fundo do header do Stack e da tabBar.
   headerBackground: string;
@@ -44,25 +159,15 @@ export type CoresTema = {
 };
 
 export function coresTema(tema: Tema): CoresTema {
-  if (tema === 'dark') {
-    return {
-      headerBackground: '#1E293B', // card-dark
-      tabBarBackground: '#1E293B', // card-dark
-      border: '#334155', // cardBorder-dark
-      headerTint: '#F8FAFC', // ink-darkmode
-      tabInactive: '#94A3B8', // inkMuted-dark
-      tabActive: '#F97316', // mopp-hi (laranja alta ênfase)
-      statusBar: 'light',
-    };
-  }
+  const c = colorsDe(tema);
   return {
-    headerBackground: '#FFFFFF', // card
-    tabBarBackground: '#FFFFFF', // card
-    border: '#E2E8F0', // cardBorder
-    headerTint: '#0F172A', // ink
-    tabInactive: '#475569', // inkMuted
-    tabActive: '#EA580C', // mopp (laranja MOPP)
-    statusBar: 'dark',
+    headerBackground: c.headerBg,
+    tabBarBackground: c.tabBg,
+    border: c.tabBorder,
+    headerTint: c.headerText,
+    tabInactive: c.tabInactive,
+    tabActive: c.tabActive,
+    statusBar: c.statusBar,
   };
 }
 
@@ -72,6 +177,15 @@ type ContextoTema = {
   alternar: () => void;
   // Define explicitamente um tema, persiste e aplica no nativewind.
   definir: (v: Tema) => void;
+  // --- API nova (fonte única de verdade para o dark: sweep do FEAT-002) ---
+  // Nome em inglês equivalente a `tema`.
+  theme: Tema;
+  // Conveniência: tema === 'dark'.
+  isDark: boolean;
+  // Alias de `alternar`.
+  toggleTheme: () => void;
+  // Paleta tipada do tema atual (recalculada ao alternar).
+  colors: Colors;
 };
 
 const TemaContext = createContext<ContextoTema | null>(null);
@@ -82,6 +196,20 @@ function aplicarColorScheme(tema: Tema): void {
     colorScheme.set(tema);
   } catch {
     // Em ambientes sem o runtime do nativewind (ex.: alguns testes), ignora.
+  }
+}
+
+// Força o esquema de cor nativo (diálogos/alertas do SO acompanham o tema).
+// Verificado em RN 0.88 (Expo SDK 58): Appearance.setColorScheme aceita
+// 'light' | 'dark'. Guardado em try/catch + typeof para plataformas onde o
+// módulo nativo não existe (não deve lançar nunca).
+function aplicarAppearance(tema: Tema): void {
+  try {
+    if (typeof Appearance?.setColorScheme === 'function') {
+      Appearance.setColorScheme(tema);
+    }
+  } catch {
+    // Silencioso de propósito: é apenas para o chrome de diálogos nativos.
   }
 }
 
@@ -101,6 +229,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     aplicarColorScheme('light');
+    aplicarAppearance('light');
     let ativo = true;
     (async () => {
       try {
@@ -111,6 +240,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         }
         setTema(proximo);
         aplicarColorScheme(proximo);
+        aplicarAppearance(proximo);
       } catch {
         // Leitura tolerante: mantém o padrão 'light'.
       }
@@ -124,12 +254,19 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const definir = (v: Tema) => {
       setTema(v);
       aplicarColorScheme(v);
+      aplicarAppearance(v);
       void persistir(v);
     };
+    const alternar = () => definir(tema === 'dark' ? 'light' : 'dark');
     return {
       tema,
       definir,
-      alternar: () => definir(tema === 'dark' ? 'light' : 'dark'),
+      alternar,
+      // API nova, derivada do mesmo estado.
+      theme: tema,
+      isDark: tema === 'dark',
+      toggleTheme: alternar,
+      colors: colorsDe(tema),
     };
   }, [tema]);
 
