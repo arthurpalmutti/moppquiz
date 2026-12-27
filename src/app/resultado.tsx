@@ -288,9 +288,12 @@ export default function ResultadoScreen() {
               }
             />
           </View>
-        ) : !isPro ? (
+        ) : !isPro && !mostrarNudgeRapido ? (
           /* Cartão de conversão genérico: só para quem não é Pro, abaixo do
-             placar e sem bloquear a visualização do resultado. */
+             placar e sem bloquear a visualização do resultado. Suprimido quando
+             o nudge §3.3 do Treino Rápido aparece (mostrarNudgeRapido), para
+             não empilhar dois CTAs quase idênticos para o mesmo paywall; nesse
+             caso o nudge slim lá embaixo é o único CTA de conversão. */
           <View
             className="gap-3 rounded-2xl border-2 p-5"
             style={{
@@ -441,8 +444,9 @@ export default function ResultadoScreen() {
         {/* §3.3 — Nudge anti-repetição: cartão slim e discreto (borda fina,
             sem destaque de acento), não bloqueia o resultado. Fica logo acima
             dos botões finais. O cartão inteiro é tocável -> paywall 'default'.
-            Distinto em tamanho e texto do cartão de conversão genérico lá em
-            cima, para não repetir o mesmo CTA em dose dupla. */}
+            Quando este nudge aparece, o cartão de conversão genérico lá em cima
+            é suprimido (ver condição !mostrarNudgeRapido), então este é o único
+            CTA de conversão na tela — nunca em dose dupla. */}
         {mostrarNudgeRapido ? (
           <Pressable
             accessibilityRole="button"
