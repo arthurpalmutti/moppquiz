@@ -15,8 +15,12 @@ export const ENTITLEMENT_PRO = 'pro';
 export const OFFERING_PADRAO = 'default';
 
 /**
- * Identificador do pacote (package) dentro da oferta padrão que corresponde
- * ao "Passe 90 dias". Quando a oferta não é encontrada, o hook cai no
+ * CHAVE DE STORE (não é texto de usuário). Identificador do pacote (package)
+ * dentro da oferta padrão no RevenueCat/loja, espelhado em app.json ->
+ * extra.revenuecat.package ('passe_90_dias'). O nome do identificador é
+ * herdado da configuração da loja e NÃO deve aparecer em nenhuma string
+ * visível ao usuário — a oferta ao usuário é pagamento único definitivo
+ * (ver PRODUTO_DESCRICAO). Quando a oferta não é encontrada, o hook cai no
  * primeiro pacote disponível (availablePackages[0]).
  */
 export const PACKAGE_PASSE_90_DIAS = 'passe_90_dias';
@@ -25,14 +29,15 @@ export const PACKAGE_PASSE_90_DIAS = 'passe_90_dias';
 export const PRODUTO_NOME = 'MOPP Completo';
 
 /** Preço de referência exibido no paywall (pt-BR). */
-export const PRODUTO_PRECO = 'R$ 29,90';
+export const PRODUTO_PRECO = 'R$ 19,90';
 
 /**
- * Descrição da natureza da compra (pt-BR). É um PAGAMENTO ÚNICO que libera o
- * acesso por 90 dias, SEM renovação automática — não é assinatura/mensalidade.
+ * Descrição da natureza da compra (pt-BR). É um PAGAMENTO ÚNICO e DEFINITIVO:
+ * libera o acesso completo para sempre, SEM mensalidade e SEM cobrança
+ * automática — não é assinatura/renovação.
  */
 export const PRODUTO_DESCRICAO =
-  'Pagamento único · Acesso completo por 90 dias, sem renovação automática';
+  'Pagamento único · Acesso completo definitivo, sem mensalidade e sem cobrança automática';
 
 /** Selo curto de destaque: deixa claro que não há mensalidade. */
 export const PRODUTO_SELO = 'SEM MENSALIDADE';

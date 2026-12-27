@@ -3,7 +3,7 @@
 // toca em AsyncStorage nem em imports com efeito colateral. Isso a torna fácil
 // de testar e previsível.
 
-import type { Historico } from '@/types';
+import type { Historico, Materia, Questao } from '@/types';
 
 // Pesos de cada dimensão da prontidão (somam 1).
 const PESO_QUESTOES = 0.6;
@@ -43,7 +43,7 @@ export interface ProntidaoInput {
 export interface ProntidaoResultado {
   // Percentual geral de prontidão, de 0 a 100 (inteiro).
   percentual: number;
-  // Faixa textual: <40 baixa, 40-69 media, >=70 alta.
+  // Faixa textual: <40 baixa, 40-66 media, >=67 alta.
   faixa: FaixaProntidao;
   // Mensagem motivacional apontando o ponto mais fraco.
   proximoPasso: string;
@@ -115,7 +115,7 @@ export function calcularProntidao(
   let faixa: FaixaProntidao;
   if (percentual < 40) {
     faixa = 'baixa';
-  } else if (percentual < 70) {
+  } else if (percentual < 67) {
     faixa = 'media';
   } else {
     faixa = 'alta';
@@ -156,4 +156,72 @@ function montarProximoPasso(
     default:
       return 'Faça mais simulados: a meta é 20 de 30 acertos (67%); mire 70%+ para ir tranquilo.';
   }
+}
+
+// Cobertura real de um módulo: quantas questões ÚNICAS foram dominadas sobre o
+// total do módulo no banco completo.
+export interface CoberturaModulo {
+  // Questões únicas do módulo cujo ÚLTIMO resultado foi acerto (numerador).
+  dominadas: number;
+  // Total de questões do módulo no banco completo (denominador). Sempre o
+  // total real da matéria, independente de isFree/isPro.
+  total: number;
+}
+
+/**
+ * Ids das questões cujo ÚLTIMO resultado registrado foi acerto.
+ *
+ * Varre o histórico em ordem cronológica (cada simulado é anexado ao fim e
+ * suas respostas ficam em ordem) e guarda, por id de questão, apenas o último
+ * resultado conhecido. Assim uma questão errada e depois acertada conta como
+ * dominada; acertada e depois errada, não. A matéria da questão é sempre
+ * resolvida pelo banco atual (nunca pelo slug gravado no histórico), tolerando
+ * históricos anteriores a remodelos de matéria.
+ */
+export function idsComUltimoAcerto(historico: Historico): Set<string> {
+  const ultimoResultado = new Map<string, boolean>();
+  for (const resultado of historico) {
+    for (const r of resultado.respostas) {
+      ultimoResultado.set(r.questaoId, r.correta);
+    }
+  }
+  const dominadas = new Set<string>();
+  for (const [id, correta] of ultimoResultado) {
+    if (correta) {
+      dominadas.add(id);
+    }
+  }
+  return dominadas;
+}
+
+/**
+ * Cobertura por matéria a partir do histórico e do banco COMPLETO de questões.
+ *
+ * Para cada matéria:
+ * - total   = questões daquela matéria no banco completo (QUESTOES filtrado por
+ *   matéria). Nunca depende de isFree/isPro.
+ * - dominadas = questões únicas daquela matéria cujo último resultado foi
+ *   acerto (interseção dos ids dominados com os ids do módulo no banco).
+ *
+ * Como o denominador vem sempre do banco completo, acertar poucas questões
+ * (ex.: 3 de 59) resulta em cobertura baixa (5%), nunca 100%. Alternar entre
+ * Completo e Grátis (isPro) não muda o denominador: `todasQuestoes` deve ser
+ * sempre o banco completo (loadQuestoes()).
+ */
+export function coberturaPorMateria(
+  historico: Historico,
+  todasQuestoes: Questao[],
+  materias: readonly Materia[],
+): Record<Materia, CoberturaModulo> {
+  const dominadasIds = idsComUltimoAcerto(historico);
+  const resultado = {} as Record<Materia, CoberturaModulo>;
+  for (const materia of materias) {
+    const doModulo = todasQuestoes.filter((q) => q.materia === materia);
+    const dominadas = doModulo.reduce(
+      (acc, q) => acc + (dominadasIds.has(q.id) ? 1 : 0),
+      0,
+    );
+    resultado[materia] = { dominadas, total: doModulo.length };
+  }
+  return resultado;
 }

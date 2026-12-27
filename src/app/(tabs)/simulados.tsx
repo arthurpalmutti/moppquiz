@@ -5,10 +5,14 @@ import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ModuloCard } from '@/components/ModuloCard';
 import { usePaywall } from '@/components/PaywallProvider';
 import type { PaywallContext } from '@/components/PaywallProvider';
 import { contarQuestoesRapido, loadQuestoes } from '@/lib/quiz';
-import { getFullExamsUsed } from '@/lib/storage';
+import { coberturaPorMateria } from '@/lib/readiness';
+import type { CoberturaModulo } from '@/lib/readiness';
+import { useTheme } from '@/lib/theme';
+import { getFullExamsUsed, getHistorico } from '@/lib/storage';
 import type { Materia } from '@/types';
 
 // Rótulos em pt-BR dos 4 módulos oficiais e o contexto de paywall de cada um.
@@ -47,35 +51,45 @@ const MATERIAS: {
   },
 ];
 
+const MATERIAS_SLUGS = MATERIAS.map((m) => m.valor);
+
 type CartaoModo = {
   titulo: string;
   descricao: string;
   icone: ComponentProps<typeof Ionicons>['name'];
 };
 
-function SeloPro() {
+// Selo discreto 'COMPLETO' (nunca 'PRO') exibido no cartão Prova Completa
+// para o usuário gratuito. A varredura completa PRO->COMPLETO é a FEAT-003.
+// Lê o tema diretamente para acompanhar o toggle (sempre sob ThemeProvider).
+function SeloCompleto() {
+  const { colors } = useTheme();
   return (
-    <View className="rounded-full bg-brand-light px-3 py-1">
-      <Text className="text-xs font-bold text-white">PRO</Text>
-    </View>
-  );
-}
-
-// Tag discreta "3 grátis" exibida nas 4 matérias Pro para o usuário gratuito:
-// sinaliza a amostra de degustação sem bloquear o acesso.
-function TagAmostra() {
-  return (
-    <View className="rounded-full bg-success/10 px-3 py-1">
-      <Text className="text-xs font-bold text-success">3 grátis</Text>
+    <View
+      className="rounded-full px-3 py-1"
+      style={{ backgroundColor: `${colors.warn}26` }}
+    >
+      <Text className="text-xs font-bold" style={{ color: colors.warn }}>
+        COMPLETO
+      </Text>
     </View>
   );
 }
 
 export default function SimuladosScreen() {
   const { abrirPaywall, isPro } = usePaywall();
+  const { colors } = useTheme();
+  const corChevron = colors.textSecondary;
 
   // Quantidade real do Rápido para este usuário (acervo gratuito quando !isPro).
   const qtdRapido = contarQuestoesRapido(loadQuestoes(), isPro);
+
+  // Cobertura real por matéria (dominadas / total do módulo no banco COMPLETO)
+  // para popular os ModuloCards. loadQuestoes() nunca filtra por isFree/isPro,
+  // então o denominador é sempre o total real do módulo, independente de isPro.
+  const [porMateria, setPorMateria] = useState<
+    Record<Materia, CoberturaModulo>
+  >(() => coberturaPorMateria([], loadQuestoes(), MATERIAS_SLUGS));
 
   // Se a prova completa gratuita já foi usada (usuário sem Pro). Relido a cada
   // foco para refletir o estado logo após finalizar uma prova completa.
@@ -86,6 +100,14 @@ export default function SimuladosScreen() {
       void getFullExamsUsed().then((usados) => {
         if (ativo) {
           setCompletoGratisUsado(usados >= 1);
+        }
+      });
+      // Recarrega a cobertura por matéria a cada foco (após um simulado).
+      void getHistorico().then((historico) => {
+        if (ativo) {
+          setPorMateria(
+            coberturaPorMateria(historico, loadQuestoes(), MATERIAS_SLUGS),
+          );
         }
       });
       return () => {
@@ -142,23 +164,42 @@ export default function SimuladosScreen() {
   };
 
   return (
-    <SafeAreaView edges={['top']} className="flex-1 bg-surface">
+    <SafeAreaView
+      edges={['top']}
+      className="flex-1"
+      style={{ backgroundColor: colors.bg }}
+    >
       <ScrollView
-        className="flex-1 bg-surface"
+        className="flex-1"
+        style={{ backgroundColor: colors.bg }}
         contentContainerClassName="gap-6 px-5 py-6"
         contentContainerStyle={{ paddingBottom: 28 }}
       >
         <View className="gap-1">
-          <Text className="text-2xl font-bold text-ink">Simulados</Text>
-          <Text className="text-base text-ink-muted">
+          <Text
+            className="text-2xl font-bold"
+            style={{ color: colors.text }}
+          >
+            Simulados
+          </Text>
+          <Text className="text-base" style={{ color: colors.textSecondary }}>
             Escolha um modo para começar a treinar.
           </Text>
         </View>
 
         {!isPro ? (
-          <View className="flex-row items-center gap-3 rounded-2xl bg-surface-muted p-4">
-            <Ionicons name="star-outline" color="#1D4ED8" size={22} />
-            <Text className="flex-1 text-sm text-ink-muted">
+          <View
+            className="flex-row items-center gap-3 rounded-2xl border p-4"
+            style={{
+              backgroundColor: colors.surface,
+              borderColor: colors.border,
+            }}
+          >
+            <Ionicons name="star-outline" color={colors.accent} size={22} />
+            <Text
+              className="flex-1 text-sm"
+              style={{ color: colors.textSecondary }}
+            >
               Experimente uma amostra grátis de cada matéria. Libere o acesso
               completo para treinar todas as questões comentadas.
             </Text>
@@ -170,20 +211,30 @@ export default function SimuladosScreen() {
             accessibilityRole="button"
             accessibilityLabel={rapido.titulo}
             onPress={abrirRapido}
-            className="min-h-[56px] flex-row items-center gap-4 rounded-2xl border-2 border-surface-border bg-surface p-5 active:bg-surface-muted"
+            className="min-h-[56px] flex-row items-center gap-4 rounded-2xl border p-5 active:opacity-80"
+            style={{
+              backgroundColor: colors.surface,
+              borderColor: colors.border,
+            }}
           >
-            <View className="h-12 w-12 items-center justify-center rounded-full bg-brand">
+            <View
+              className="h-12 w-12 items-center justify-center rounded-full"
+              style={{ backgroundColor: colors.accent }}
+            >
               <Ionicons name={rapido.icone} color="#FFFFFF" size={24} />
             </View>
             <View className="flex-1 gap-1">
-              <Text className="text-lg font-bold text-ink">
+              <Text
+                className="text-lg font-bold"
+                style={{ color: colors.text }}
+              >
                 {rapido.titulo}
               </Text>
-              <Text className="text-sm text-ink-muted">
+              <Text className="text-sm" style={{ color: colors.textSecondary }}>
                 {rapido.descricao}
               </Text>
             </View>
-            <Ionicons name="chevron-forward" color="#475569" size={22} />
+            <Ionicons name="chevron-forward" color={corChevron} size={22} />
           </Pressable>
 
           <Pressable
@@ -192,45 +243,62 @@ export default function SimuladosScreen() {
             onPress={() => {
               void abrirCompleto();
             }}
-            className="min-h-[56px] flex-row items-center gap-4 rounded-2xl border-2 border-surface-border bg-surface p-5 active:bg-surface-muted"
+            className="min-h-[56px] flex-row items-center gap-4 rounded-2xl border p-5 active:opacity-80"
+            style={{
+              backgroundColor: colors.surface,
+              borderColor: colors.border,
+            }}
           >
-            <View className="h-12 w-12 items-center justify-center rounded-full bg-brand">
+            <View
+              className="h-12 w-12 items-center justify-center rounded-full"
+              style={{ backgroundColor: colors.accent }}
+            >
               <Ionicons name={completo.icone} color="#FFFFFF" size={24} />
             </View>
             <View className="flex-1 gap-1">
               <View className="flex-row items-center gap-2">
-                <Text className="text-lg font-bold text-ink">
+                <Text
+                  className="text-lg font-bold"
+                  style={{ color: colors.text }}
+                >
                   {completo.titulo}
                 </Text>
-                {!isPro ? <SeloPro /> : null}
+                {!isPro ? <SeloCompleto /> : null}
               </View>
-              <Text className="text-sm text-ink-muted">
+              <Text className="text-sm" style={{ color: colors.textSecondary }}>
                 {completo.descricao}
               </Text>
             </View>
-            <Ionicons name="chevron-forward" color="#475569" size={22} />
+            <Ionicons name="chevron-forward" color={corChevron} size={22} />
           </Pressable>
         </View>
 
         <View className="gap-3">
-          <Text className="text-xl font-bold text-ink">Por Matéria</Text>
-          {MATERIAS.map((materia) => (
-            <Pressable
-              key={materia.valor}
-              accessibilityRole="button"
-              accessibilityLabel={materia.rotulo}
-              onPress={() => abrirMateria(materia)}
-              className="min-h-[56px] flex-row items-center justify-between rounded-2xl border-2 border-surface-border bg-surface px-5 py-4 active:bg-surface-muted"
-            >
-              <Text className="text-base font-semibold text-ink">
-                {materia.rotulo}
-              </Text>
-              <View className="flex-row items-center gap-2">
-                {materia.pro && !isPro ? <TagAmostra /> : null}
-                <Ionicons name="chevron-forward" color="#475569" size={22} />
-              </View>
-            </Pressable>
-          ))}
+          <Text className="text-xl font-bold" style={{ color: colors.text }}>
+            Por Matéria
+          </Text>
+          {MATERIAS.map((materia) => {
+            // Tag discreta: direcao_defensiva livre ('Grátis'); as 4 matérias
+            // Pro mostram a amostra de 3 quando !isPro; sem tag quando isPro.
+            const tag = isPro
+              ? undefined
+              : materia.pro
+                ? '3 grátis'
+                : 'Grátis';
+            const cobertura = porMateria[materia.valor];
+            return (
+              <ModuloCard
+                key={materia.valor}
+                materia={materia.valor}
+                titulo={materia.rotulo}
+                subtitulo="Toque para treinar"
+                dominadas={cobertura.dominadas}
+                total={cobertura.total}
+                tag={tag}
+                onPress={() => abrirMateria(materia)}
+              />
+            );
+          })}
         </View>
       </ScrollView>
     </SafeAreaView>

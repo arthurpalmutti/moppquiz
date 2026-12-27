@@ -32,7 +32,10 @@ type PaywallContextValue = {
   isPro: boolean;
   /** Carregando o status Pro inicial. */
   loading: boolean;
-  /** Inicia a compra do "Passe 90 dias". */
+  /**
+   * Inicia a compra do acesso completo (pagamento único). O sufixo do nome
+   * vem do pacote de loja ('passe_90_dias'); não é texto exibido ao usuário.
+   */
   comprarPasse90dias: () => Promise<void>;
   /** Restaura compras anteriores. Retorna true se liberou o acesso. */
   restaurar: () => Promise<boolean>;

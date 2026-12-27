@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -12,10 +12,19 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { QuestaoVisualCard } from '@/components/QuestaoVisualCard';
+import type { ShareCardRef } from '@/components/share/types';
+import { StatusAprovadoCard } from '@/components/share/StatusAprovadoCard';
 import { usePaywall } from '@/components/PaywallProvider';
 import { aprovadoNoSimulado, loadQuestoes } from '@/lib/quiz';
+import { useCompartilharImagem } from '@/lib/share';
 import { getHistorico } from '@/lib/storage';
-import type { Materia, Questao, ResultadoSimulado } from '@/types';
+import { useTheme } from '@/lib/theme';
+import type {
+  Materia,
+  ModoSimulado,
+  Questao,
+  ResultadoSimulado,
+} from '@/types';
 
 // Letras indicadoras das alternativas.
 const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -32,16 +41,36 @@ const ROTULO_MATERIA: Record<Materia, string> = {
 const DICA_APROVACAO =
   'Aprovação oficial: 20 de 30 acertos (67%). Busque 70%+ para ir tranquilo.';
 
+// Rótulo do modo para o card "Postar no Status". Em 'materia' o nome do módulo
+// é usado (via ROTULO_MATERIA); nos demais, um nome fixo do modo.
+const ROTULO_MODO: Record<Exclude<ModoSimulado, 'materia'>, string> = {
+  rapido: 'Simulado Rápido',
+  completo: 'Prova Completa',
+  revisao_erros: 'Revisão de Erros',
+};
+
+function rotuloDoModo(modo: ModoSimulado, materia?: Materia): string {
+  if (modo === 'materia' && materia) {
+    return ROTULO_MATERIA[materia];
+  }
+  return ROTULO_MODO[modo as Exclude<ModoSimulado, 'materia'>] ?? 'Simulado MOPP';
+}
+
 export default function ResultadoScreen() {
   const { id, amostraMateria } = useLocalSearchParams<{
     id: string;
     amostraMateria?: string;
   }>();
   const { abrirPaywall, isPro } = usePaywall();
+  const { colors } = useTheme();
   const [carregando, setCarregando] = useState(true);
   const [resultado, setResultado] = useState<ResultadoSimulado | null>(null);
   // Lista de questões erradas começa recolhida para não empurrar as ações.
   const [listaAberta, setListaAberta] = useState(false);
+
+  // Compartilhamento do card de aprovação (Status). Alvo de captura fora da tela.
+  const statusRef = useRef<ShareCardRef>(null);
+  const { compartilhando, compartilhar } = useCompartilharImagem();
 
   // Mapa de questões por id para montar a revisão com enunciado e explicação.
   const questoesPorId = useMemo(() => {
@@ -78,9 +107,10 @@ export default function ResultadoScreen() {
     return (
       <SafeAreaView
         edges={['bottom']}
-        className="flex-1 items-center justify-center bg-surface"
+        className="flex-1 items-center justify-center"
+        style={{ backgroundColor: colors.bg }}
       >
-        <ActivityIndicator size="large" color="#1D4ED8" />
+        <ActivityIndicator size="large" color={colors.accent} />
       </SafeAreaView>
     );
   }
@@ -89,9 +119,13 @@ export default function ResultadoScreen() {
     return (
       <SafeAreaView
         edges={['bottom']}
-        className="flex-1 items-center justify-center bg-surface px-6"
+        className="flex-1 items-center justify-center px-6"
+        style={{ backgroundColor: colors.bg }}
       >
-        <Text className="text-center text-lg text-ink-muted">
+        <Text
+          className="text-center text-lg"
+          style={{ color: colors.textSecondary }}
+        >
           Não foi possível carregar o resultado.
         </Text>
         <View className="mt-6 w-full">
@@ -124,46 +158,95 @@ export default function ResultadoScreen() {
     : 0;
 
   return (
-    <SafeAreaView edges={['bottom']} className="flex-1 bg-surface">
+    <SafeAreaView
+      edges={['bottom']}
+      className="flex-1"
+      style={{ backgroundColor: colors.bg }}
+    >
       <ScrollView
         contentContainerClassName="gap-5 px-5 py-6"
         contentContainerStyle={{ paddingTop: 16, paddingBottom: 24 }}
       >
         {/* Placar + badge do critério oficial (20 de 30 ~67%). */}
         <View
-          className={`items-center gap-2 rounded-2xl p-6 ${
-            aprovado ? 'bg-success' : 'bg-danger'
-          }`}
+          className="items-center gap-2 rounded-2xl p-6"
+          style={{
+            backgroundColor: aprovado ? colors.success : colors.danger,
+          }}
         >
           <Text className="text-5xl font-bold text-white">{percentual}%</Text>
           <Text className="text-base text-white">
             {resultado.acertos} de {resultado.total} acertos
           </Text>
-          <Text className="mt-1 text-center text-base font-semibold text-white">
+          {/* Badge da seção 5.3: verde (aprovado) x âmbar/vermelho (reprovado). */}
+          <View className="mt-2 rounded-full bg-white/20 px-4 py-1">
+            <Text className="text-sm font-bold uppercase tracking-wide text-white">
+              {aprovado ? 'No nível de aprovação!' : 'Abaixo do mínimo da prova'}
+            </Text>
+          </View>
+          <Text className="mt-1 text-center text-base leading-6 text-white">
             {aprovado
-              ? 'Aprovado neste simulado!'
-              : 'Faltou pouco! A prova do MOPP aprova com 20 de 30 acertos (67%).'}
+              ? 'Bom resultado! Continue treinando os 4 módulos e a sinalização ONU para ir seguro no dia da prova.'
+              : `Cuidado: a prova do DETRAN enche disso aqui de pegadinha. Você errou ${qtdErros} ${
+                  qtdErros === 1 ? 'questão' : 'questões'
+                } — revise seus erros para não reprovar.`}
           </Text>
         </View>
 
         {/* Dica do critério oficial de aprovação. */}
-        <View className="rounded-2xl border border-surface-border bg-surface-muted px-4 py-3">
-          <Text className="text-sm leading-5 text-ink-muted">
+        <View
+          className="rounded-2xl border px-4 py-3"
+          style={{
+            backgroundColor: colors.surface,
+            borderColor: colors.border,
+          }}
+        >
+          <Text
+            className="text-sm leading-5"
+            style={{ color: colors.textSecondary }}
+          >
             {DICA_APROVACAO}
           </Text>
         </View>
 
+        {/* Postar no Status: só quando aprovado. Compartilha o StatusAprovadoCard. */}
+        {aprovado ? (
+          <PrimaryButton
+            rotulo={compartilhando ? 'Gerando imagem…' : 'Postar no Status'}
+            icone={
+              compartilhando ? (
+                <ActivityIndicator size="small" color="#FFFFFF" />
+              ) : (
+                <Ionicons name="share-social" color="#FFFFFF" size={22} />
+              )
+            }
+            desabilitado={compartilhando}
+            onPress={() =>
+              compartilhar(statusRef, { dialogTitle: 'Postar no Status' })
+            }
+          />
+        ) : null}
+
         {/* Cartão contextual da amostra grátis de matéria: tem prioridade sobre
             o cartão genérico (não empilha dois cartões de conversão). */}
         {materiaAmostra ? (
-          <View className="gap-3 rounded-2xl border-2 border-brand-light bg-surface-muted p-5">
-            <Text className="text-base leading-6 text-ink">
-              Você completou a amostra grátis de {ROTULO_MATERIA[materiaAmostra]}{' '}
-              (3 de {totalDaMateria}). Libere as outras questões comentadas
-              para dominar esse tema.
+          <View
+            className="gap-3 rounded-2xl border-2 p-5"
+            style={{
+              backgroundColor: colors.surface,
+              borderColor: colors.accent,
+            }}
+          >
+            <Text
+              className="text-base leading-6"
+              style={{ color: colors.text }}
+            >
+              Você testou só 3 de {totalDaMateria} perguntas deste módulo. A
+              prova cobra o conteúdo inteiro — libere o Acesso Completo para não
+              arriscar reprovar.
             </Text>
             <PrimaryButton
-              rotulo="Liberar Acesso Completo — R$ 29,90"
+              rotulo="Liberar Acesso Completo — R$ 19,90"
               onPress={() =>
                 abrirPaywall(
                   materiaAmostra === 'produtos_perigosos'
@@ -176,8 +259,17 @@ export default function ResultadoScreen() {
         ) : !isPro ? (
           /* Cartão de conversão genérico: só para quem não é Pro, abaixo do
              placar e sem bloquear a visualização do resultado. */
-          <View className="gap-3 rounded-2xl border-2 border-brand-light bg-surface-muted p-5">
-            <Text className="text-base leading-6 text-ink">
+          <View
+            className="gap-3 rounded-2xl border-2 p-5"
+            style={{
+              backgroundColor: colors.surface,
+              borderColor: colors.accent,
+            }}
+          >
+            <Text
+              className="text-base leading-6"
+              style={{ color: colors.text }}
+            >
               {aprovado
                 ? 'Ótimo começo! Agora teste no banco completo com todas as 4 matérias e placas ONU para garantir sua aprovação.'
                 : `Você errou ${qtdErros} ${
@@ -185,7 +277,7 @@ export default function ResultadoScreen() {
                   }. Libere o modo Revisar Erros, todas as questões comentadas e as placas ONU para passar de primeira.`}
             </Text>
             <PrimaryButton
-              rotulo="Liberar Acesso Completo — R$ 29,90"
+              rotulo="Liberar Acesso Completo — R$ 19,90"
               onPress={() => abrirPaywall('default')}
             />
           </View>
@@ -198,7 +290,7 @@ export default function ResultadoScreen() {
               qtdErros === 1 ? 'questão que errei' : 'questões que errei'
             }`}
             variante="secundario"
-            icone={<Ionicons name="refresh" color="#1D4ED8" size={22} />}
+            icone={<Ionicons name="refresh" color={colors.accent} size={22} />}
             onPress={() => {
               if (!isPro) {
                 abrirPaywall('revisao_erros');
@@ -216,14 +308,21 @@ export default function ResultadoScreen() {
               accessibilityRole="button"
               accessibilityLabel="Ver questões que errei"
               onPress={() => setListaAberta((v) => !v)}
-              className="min-h-[52px] flex-row items-center justify-between rounded-2xl border-2 border-surface-border bg-surface px-5 py-4 active:bg-surface-muted"
+              className="min-h-[52px] flex-row items-center justify-between rounded-2xl border-2 px-5 py-4 active:opacity-90"
+              style={{
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              }}
             >
-              <Text className="text-base font-bold text-ink">
+              <Text
+                className="text-base font-bold"
+                style={{ color: colors.text }}
+              >
                 Questões que errei ({qtdErros})
               </Text>
               <Ionicons
                 name={listaAberta ? 'chevron-up' : 'chevron-down'}
-                color="#475569"
+                color={colors.textSecondary}
                 size={22}
               />
             </Pressable>
@@ -241,29 +340,45 @@ export default function ResultadoScreen() {
                   return (
                     <View
                       key={resposta.questaoId}
-                      className="gap-3 rounded-2xl border-2 border-surface-border bg-surface p-4"
+                      className="gap-3 rounded-2xl border-2 p-4"
+                      style={{
+                        backgroundColor: colors.surface,
+                        borderColor: colors.border,
+                      }}
                     >
                       {questao.visual ? (
                         <QuestaoVisualCard visual={questao.visual} compacto />
                       ) : null}
 
                       <View className="flex-row items-start gap-2">
-                        <Text className="text-sm font-bold text-ink-muted">
+                        <Text
+                          className="text-sm font-bold"
+                          style={{ color: colors.textSecondary }}
+                        >
                           {idx + 1}.
                         </Text>
-                        <Text className="flex-1 text-base font-semibold text-ink">
+                        <Text
+                          className="flex-1 text-base font-semibold"
+                          style={{ color: colors.text }}
+                        >
                           {questao.enunciado}
                         </Text>
                       </View>
 
-                      <View className="rounded-xl bg-danger px-3 py-2">
+                      <View
+                        className="rounded-xl px-3 py-2"
+                        style={{ backgroundColor: colors.danger }}
+                      >
                         <Text className="text-sm font-semibold text-white">
                           Sua resposta: {LETRAS[resposta.escolhaIndex] ?? '?'}
                           {escolhaTexto ? ` — ${escolhaTexto}` : ''}
                         </Text>
                       </View>
 
-                      <View className="rounded-xl bg-success px-3 py-2">
+                      <View
+                        className="rounded-xl px-3 py-2"
+                        style={{ backgroundColor: colors.success }}
+                      >
                         <Text className="text-sm font-semibold text-white">
                           Gabarito: {LETRAS[questao.corretaIndex] ?? '?'}
                           {gabaritoTexto ? ` — ${gabaritoTexto}` : ''}
@@ -271,10 +386,16 @@ export default function ResultadoScreen() {
                       </View>
 
                       <View className="gap-1">
-                        <Text className="text-sm font-bold text-ink">
+                        <Text
+                          className="text-sm font-bold"
+                          style={{ color: colors.text }}
+                        >
                           Explicação
                         </Text>
-                        <Text className="text-sm leading-5 text-ink-muted">
+                        <Text
+                          className="text-sm leading-5"
+                          style={{ color: colors.textSecondary }}
+                        >
                           {questao.explicacao}
                         </Text>
                       </View>
@@ -293,6 +414,22 @@ export default function ResultadoScreen() {
           />
         </View>
       </ScrollView>
+
+      {/* Alvo de captura fora da tela (não visível), só quando aprovado. */}
+      {aprovado ? (
+        <View
+          style={{ position: 'absolute', left: -9999, top: 0 }}
+          pointerEvents="none"
+        >
+          <StatusAprovadoCard
+            ref={statusRef}
+            acertos={resultado.acertos}
+            total={resultado.total}
+            percentual={percentual}
+            modo={rotuloDoModo(resultado.modo, resultado.materia)}
+          />
+        </View>
+      ) : null}
     </SafeAreaView>
   );
 }

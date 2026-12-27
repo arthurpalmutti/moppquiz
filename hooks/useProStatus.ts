@@ -27,7 +27,10 @@ type ProStatus = {
   isPro: boolean;
   /** Carregando o estado inicial (configuração / leitura de entitlements). */
   loading: boolean;
-  /** Inicia a compra do "Passe 90 dias". */
+  /**
+   * Inicia a compra do acesso completo (pagamento único). O sufixo do nome
+   * vem do pacote de loja ('passe_90_dias'); não é texto exibido ao usuário.
+   */
   comprarPasse90dias: () => Promise<void>;
   /** Restaura compras anteriores. Retorna true se o Pro foi liberado. */
   restaurar: () => Promise<boolean>;
@@ -146,7 +149,7 @@ export function useProStatus(): ProStatus {
         (p) => p.identifier === obterPackageId(),
       ) ?? oferta.availablePackages[0];
     if (!pacote) {
-      throw new Error('Pacote "Passe 90 dias" indisponível.');
+      throw new Error('Pacote de acesso completo indisponível.');
     }
 
     const { customerInfo } = await Purchases.purchasePackage(pacote);

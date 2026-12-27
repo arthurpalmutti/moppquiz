@@ -1,13 +1,23 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { QuestaoVisualCard } from '@/components/QuestaoVisualCard';
 import { QuestionCard } from '@/components/QuestionCard';
+import { QuestaoShareCard } from '@/components/share/QuestaoShareCard';
+import type { ShareCardRef } from '@/components/share/types';
 import { usePaywall } from '@/components/PaywallProvider';
+import { useCompartilharImagem } from '@/lib/share';
+import { useTheme } from '@/lib/theme';
 import { loadQuestoes, materiaTemAmostra, selecionarQuestoes } from '@/lib/quiz';
 import {
   getErros,
@@ -41,6 +51,7 @@ function normalizarModo(id: string | undefined): ModoSimulado {
 export default function QuizScreen() {
   const params = useLocalSearchParams<{ id: string; materia?: string }>();
   const { abrirPaywall, isPro } = usePaywall();
+  const { colors } = useTheme();
 
   const modo = normalizarModo(params.id);
   const materia = params.materia as Materia | undefined;
@@ -91,6 +102,11 @@ export default function QuizScreen() {
     };
   }, [modo, materia, somenteGratis, amostraMateria]);
 
+  // Compartilhamento da questão (WhatsApp). O alvo de captura fica fora da tela
+  // e existe para TODA questão (texto e visual).
+  const questaoRef = useRef<ShareCardRef>(null);
+  const { compartilhando, compartilhar } = useCompartilharImagem();
+
   const questao = questoes[indice];
   const total = questoes.length;
   const ultima = indice === total - 1;
@@ -99,9 +115,10 @@ export default function QuizScreen() {
     return (
       <SafeAreaView
         edges={['bottom']}
-        className="flex-1 items-center justify-center bg-surface"
+        className="flex-1 items-center justify-center"
+        style={{ backgroundColor: colors.bg }}
       >
-        <ActivityIndicator size="large" color="#1D4ED8" />
+        <ActivityIndicator size="large" color={colors.accent} />
       </SafeAreaView>
     );
   }
@@ -111,13 +128,24 @@ export default function QuizScreen() {
     return (
       <SafeAreaView
         edges={['bottom']}
-        className="flex-1 items-center justify-center gap-4 bg-surface px-6"
+        className="flex-1 items-center justify-center gap-4 px-6"
+        style={{ backgroundColor: colors.bg }}
       >
-        <Ionicons name="checkmark-done-circle" color="#16A34A" size={48} />
-        <Text className="text-center text-xl font-bold text-ink">
+        <Ionicons
+          name="checkmark-done-circle"
+          color={colors.success}
+          size={48}
+        />
+        <Text
+          className="text-center text-xl font-bold"
+          style={{ color: colors.text }}
+        >
           Nenhum erro para revisar
         </Text>
-        <Text className="text-center text-base text-ink-muted">
+        <Text
+          className="text-center text-base"
+          style={{ color: colors.textSecondary }}
+        >
           Você não tem questões erradas pendentes. Faça um simulado para treinar
           e revisar seus erros aqui.
         </Text>
@@ -145,13 +173,20 @@ export default function QuizScreen() {
     return (
       <SafeAreaView
         edges={['bottom']}
-        className="flex-1 items-center justify-center gap-4 bg-surface px-6"
+        className="flex-1 items-center justify-center gap-4 px-6"
+        style={{ backgroundColor: colors.bg }}
       >
-        <Ionicons name="lock-closed" color="#475569" size={40} />
-        <Text className="text-center text-xl font-bold text-ink">
-          Questão exclusiva do Pro
+        <Ionicons name="lock-closed" color={colors.textSecondary} size={40} />
+        <Text
+          className="text-center text-xl font-bold"
+          style={{ color: colors.text }}
+        >
+          Questão do Acesso Completo
         </Text>
-        <Text className="text-center text-base text-ink-muted">
+        <Text
+          className="text-center text-base"
+          style={{ color: colors.textSecondary }}
+        >
           Libere o acesso completo para ver todas as questões dos simulados.
         </Text>
         <View className="w-full max-w-xs gap-3">
@@ -173,9 +208,13 @@ export default function QuizScreen() {
     return (
       <SafeAreaView
         edges={['bottom']}
-        className="flex-1 items-center justify-center bg-surface px-6"
+        className="flex-1 items-center justify-center px-6"
+        style={{ backgroundColor: colors.bg }}
       >
-        <Text className="text-center text-lg text-ink-muted">
+        <Text
+          className="text-center text-lg"
+          style={{ color: colors.textSecondary }}
+        >
           Nenhuma questão disponível para este modo.
         </Text>
         <View className="mt-6 w-full max-w-xs">
@@ -260,23 +299,63 @@ export default function QuizScreen() {
   const respondida = escolhaIndex !== null;
 
   return (
-    <SafeAreaView edges={['bottom']} className="flex-1 bg-surface">
+    <SafeAreaView
+      edges={['bottom']}
+      className="flex-1"
+      style={{ backgroundColor: colors.bg }}
+    >
       <ScrollView
         contentContainerClassName="gap-5 px-5 py-6"
         contentContainerStyle={{ paddingTop: 16, paddingBottom: 24 }}
       >
         <View className="flex-row items-center justify-between gap-3">
-          <Text className="text-sm font-semibold text-ink-muted">
+          <Text
+            className="text-sm font-semibold"
+            style={{ color: colors.textSecondary }}
+          >
             Questão {indice + 1} de {total}
           </Text>
-          <View className="rounded-full bg-surface-muted px-3 py-1">
-            <Text className="text-xs font-bold text-ink-muted">
+          <View
+            className="rounded-full px-3 py-1"
+            style={{ backgroundColor: colors.surface }}
+          >
+            <Text
+              className="text-xs font-bold"
+              style={{ color: colors.textSecondary }}
+            >
               {ROTULO_MATERIA[questao.materia]}
             </Text>
           </View>
         </View>
 
         {questao.visual ? <QuestaoVisualCard visual={questao.visual} /> : null}
+
+        {/* Enviar no WhatsApp: discreto, em TODA questão (texto e visual).
+            Compartilha enunciado + alternativas SEM revelar a resposta. */}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Enviar no WhatsApp"
+          disabled={compartilhando}
+          onPress={() =>
+            compartilhar(questaoRef, {
+              dialogTitle: 'Enviar no WhatsApp',
+            })
+          }
+          className="min-h-[44px] flex-row items-center justify-center gap-2 rounded-xl border px-4 py-2 active:opacity-90"
+          style={{
+            backgroundColor: colors.surface,
+            borderColor: colors.border,
+          }}
+        >
+          {compartilhando ? (
+            <ActivityIndicator size="small" color={colors.accent} />
+          ) : (
+            <Ionicons name="logo-whatsapp" color="#16A34A" size={18} />
+          )}
+          <Text className="text-sm font-bold" style={{ color: colors.text }}>
+            {compartilhando ? 'Gerando imagem…' : 'Enviar no WhatsApp'}
+          </Text>
+        </Pressable>
 
         <QuestionCard
           questao={questao}
@@ -285,7 +364,25 @@ export default function QuizScreen() {
         />
       </ScrollView>
 
-      <View className="border-t border-surface-border bg-surface px-5 py-4">
+      {/* Alvo de captura fora da tela (não visível ao usuário), em alta
+          fidelidade. Existe para a questão atual (texto ou visual). */}
+      <View
+        style={{ position: 'absolute', left: -9999, top: 0 }}
+        pointerEvents="none"
+      >
+        <QuestaoShareCard
+          ref={questaoRef}
+          enunciado={questao.enunciado}
+          alternativas={questao.alternativas}
+          modulo={ROTULO_MATERIA[questao.materia]}
+          visual={questao.visual}
+        />
+      </View>
+
+      <View
+        className="border-t px-5 py-4"
+        style={{ backgroundColor: colors.surface, borderTopColor: colors.border }}
+      >
         <PrimaryButton
           rotulo={ultima ? 'Ver resultado' : 'Próxima'}
           onPress={avancar}

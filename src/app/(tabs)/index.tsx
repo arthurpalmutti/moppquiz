@@ -4,11 +4,13 @@ import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ModuloCard } from '@/components/ModuloCard';
 import { usePaywall } from '@/components/PaywallProvider';
-import { PrimaryButton } from '@/components/PrimaryButton';
+import { FONTE_SUBTITULO, FONTE_TITULO } from '@/src/app/_layout';
 import { loadPlacas, loadQuestoes } from '@/lib/quiz';
-import { calcularProntidao } from '@/lib/readiness';
-import type { FaixaProntidao } from '@/lib/readiness';
+import { calcularProntidao, coberturaPorMateria } from '@/lib/readiness';
+import type { CoberturaModulo } from '@/lib/readiness';
+import { useTheme, type Colors } from '@/lib/theme';
 import {
   getErros,
   getGuiasLidos,
@@ -51,18 +53,17 @@ type DadosHome = {
   totalPlacas: number;
   // Guias lidos / total.
   guiasLidos: number;
-  // Acerto por matéria em [0,1] e contagem de questões respondidas por matéria.
-  porMateria: Record<Materia, { acerto: number; respondidas: number; total: number }>;
+  // Cobertura real por matéria: questões únicas dominadas (último resultado =
+  // acerto) sobre o total da matéria no banco completo.
+  porMateria: Record<Materia, CoberturaModulo>;
 };
+
+const MATERIAS_SLUGS = MATERIAS.map((m) => m.valor);
 
 function estadoInicial(): DadosHome {
   const questoes = loadQuestoes();
   const placas = loadPlacas();
-  const porMateria = {} as DadosHome['porMateria'];
-  for (const m of MATERIAS) {
-    const total = questoes.filter((q) => q.materia === m.valor).length;
-    porMateria[m.valor] = { acerto: 0, respondidas: 0, total };
-  }
+  const porMateria = coberturaPorMateria([], questoes, MATERIAS_SLUGS);
   return {
     prontidao: calcularProntidao({
       historico: [],
@@ -80,15 +81,48 @@ function estadoInicial(): DadosHome {
   };
 }
 
-// Cor da barra de prontidão por faixa.
-const COR_BARRA: Record<FaixaProntidao, string> = {
-  baixa: 'bg-brand-light',
-  media: 'bg-amber-500',
-  alta: 'bg-success',
+// Badge de status da prontidão por faixa de corte do spec (0-39 / 40-66 / 67+).
+// Esses cortes 40/67 são os mesmos das faixas de lib/readiness.ts; aqui
+// mapeamos SOMENTE o texto do badge pelos limiares do spec.
+type BadgeProntidao = {
+  rotulo: string;
+  // Cores já resolvidas (texto e fundo suave) para o tema atual.
+  texto: string;
+  fundo: string;
 };
+
+// Devolve texto + fundo suave (~15% do semântico) a partir das cores do tema.
+// Mantém os limiares 40/67 do spec inalterados.
+function badgeProntidao(
+  percentual: number,
+  colors: Colors,
+  isDark: boolean,
+): BadgeProntidao {
+  const alpha = isDark ? '26' : '26'; // ~15% em hex (0x26 = 38/255).
+  if (percentual < 40) {
+    return {
+      rotulo: 'Risco alto de reprovação',
+      texto: colors.danger,
+      fundo: `${colors.danger}${alpha}`,
+    };
+  }
+  if (percentual < 67) {
+    return {
+      rotulo: 'Abaixo do mínimo da prova',
+      texto: colors.warn,
+      fundo: `${colors.warn}${alpha}`,
+    };
+  }
+  return {
+    rotulo: 'No nível de aprovação',
+    texto: colors.success,
+    fundo: `${colors.success}${alpha}`,
+  };
+}
 
 export default function InicioScreen() {
   const { isPro, abrirPaywall } = usePaywall();
+  const { colors, isDark, toggleTheme } = useTheme();
   const [dados, setDados] = useState<DadosHome>(estadoInicial);
 
   // Recarrega tudo sempre que a tela recebe foco (após simulados/placas/guia).
@@ -109,49 +143,28 @@ export default function InicioScreen() {
 
         const questoes = loadQuestoes();
         const placas = loadPlacas();
-        const porMateriaId = new Map(questoes.map((q) => [q.id, q.materia]));
 
-        // Ids distintos acertados em algum momento + acerto por matéria.
+        // Ids distintos acertados em ALGUM momento (cobertura usada só pela
+        // prontidão geral — ver lib/readiness.ts).
         const corretasUnicas = new Set<string>();
-        const statMateria = {} as DadosHome['porMateria'];
-        for (const m of MATERIAS) {
-          const total = questoes.filter((q) => q.materia === m.valor).length;
-          statMateria[m.valor] = { acerto: 0, respondidas: 0, total };
-        }
-        const acc = {} as Record<Materia, { acertos: number; total: number }>;
-        for (const m of MATERIAS) {
-          acc[m.valor] = { acertos: 0, total: 0 };
-        }
         for (const resultado of historico) {
           for (const r of resultado.respostas) {
-            // Tolerância a histórico anterior ao remodelo v4: a matéria é
-            // SEMPRE resolvida pelo banco atual (porMateriaId), nunca pela
-            // matéria gravada no ResultadoSimulado — que pode carregar um slug
-            // antigo ('meio_ambiente'/'primeiros_socorros'). Ids migrados
-            // apontam para o novo slug automaticamente; ids que não existem
-            // mais no banco retornam undefined e são ignorados. O
-            // `acc[materia]` extra garante que nenhum slug fora das MATERIAS
-            // atuais indexe o acumulador Record<Materia,...>.
-            const materia = porMateriaId.get(r.questaoId);
-            if (materia && acc[materia]) {
-              acc[materia].total += 1;
-              if (r.correta) {
-                acc[materia].acertos += 1;
-              }
-            }
             if (r.correta) {
               corretasUnicas.add(r.questaoId);
             }
           }
         }
-        for (const m of MATERIAS) {
-          const a = acc[m.valor];
-          statMateria[m.valor] = {
-            acerto: a.total > 0 ? a.acertos / a.total : 0,
-            respondidas: a.total,
-            total: statMateria[m.valor].total,
-          };
-        }
+
+        // Cobertura real por matéria para os ModuloCards: questões ÚNICAS cujo
+        // ÚLTIMO resultado foi acerto / total da matéria no banco COMPLETO
+        // (loadQuestoes() nunca filtra por isFree/isPro, então o denominador é
+        // sempre o total real do módulo). A matéria é resolvida pelo banco
+        // atual, tolerando históricos anteriores a remodelos de matéria.
+        const statMateria = coberturaPorMateria(
+          historico,
+          questoes,
+          MATERIAS_SLUGS,
+        );
 
         const prontidao = calcularProntidao({
           historico,
@@ -178,6 +191,7 @@ export default function InicioScreen() {
   );
 
   const { prontidao } = dados;
+  const badge = badgeProntidao(prontidao.percentual, colors, isDark);
 
   const abrirRevisarErros = () => {
     if (isPro) {
@@ -194,181 +208,295 @@ export default function InicioScreen() {
   };
 
   return (
-    <SafeAreaView edges={['top']} className="flex-1 bg-surface">
+    <View className="flex-1 bg-grafite">
       <ScrollView
-        className="flex-1 bg-surface"
-        contentContainerClassName="gap-5 px-5 py-6"
+        className="flex-1"
+        style={{ backgroundColor: colors.bg }}
         contentContainerStyle={{ paddingBottom: 28 }}
       >
-        <View className="gap-1">
-          <Text className="text-3xl font-bold text-ink">Simulado MOPP</Text>
-          <Text className="text-base text-ink-muted">
-            Seu preparo para a prova, rápido e 100% offline. Meta: 20 de 30
-            acertos (67%); mire 70%+.
-          </Text>
-          <View className="mt-1 self-start rounded-full bg-surface-muted px-3 py-1">
-            <Text className="text-xs font-semibold text-ink-muted">
-              Atualizado · Res. CONTRAN 1.020/2025
-            </Text>
-          </View>
-        </View>
+        {/* HERO grafite (sempre escuro, mesmo no modo claro), integrado ao
+            topo via SafeAreaView edges=['top']. */}
+        <SafeAreaView edges={['top']} className="bg-grafite">
+          <View className="gap-4 rounded-b-3xl bg-grafite px-5 pb-6 pt-2">
+            {/* Linha superior: marca + toggle Sol/Lua. */}
+            <View className="flex-row items-center justify-between">
+              <Text
+                style={{ fontFamily: FONTE_TITULO }}
+                className="text-2xl text-white"
+              >
+                SIMULADO MOPP
+              </Text>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={isDark ? 'Modo Dia' : 'Modo Noite'}
+                onPress={toggleTheme}
+                className="h-11 w-11 items-center justify-center rounded-full bg-white/10 active:opacity-70"
+              >
+                <Ionicons
+                  name={isDark ? 'sunny' : 'moon'}
+                  color="#F8FAFC"
+                  size={22}
+                />
+              </Pressable>
+            </View>
 
-        {/* (1) Cartão de Prontidão. */}
-        <View className="gap-3 rounded-2xl bg-surface-muted p-5">
-          <View className="flex-row items-end justify-between">
-            <Text className="text-base font-bold text-ink">
-              Prontidão para a prova
+            <Text className="text-sm leading-5 text-slate-300">
+              A prova do DETRAN exige 20 acertos em 30. Treine sem internet para
+              não cair em pegadinha.
             </Text>
-            <Text className="text-3xl font-bold text-ink">
-              {prontidao.percentual}%
-            </Text>
-          </View>
-          <View className="h-3 overflow-hidden rounded-full bg-surface-border">
-            <View
-              className={`h-full rounded-full ${COR_BARRA[prontidao.faixa]}`}
-              style={{ width: `${Math.max(prontidao.percentual, 2)}%` }}
-            />
-          </View>
-          <Text className="text-sm text-ink-muted">
-            {prontidao.proximoPasso}
-          </Text>
-        </View>
 
-        {/* (2) CTA principal: Simulado Rápido. */}
-        <PrimaryButton
-          rotulo="Iniciar Simulado Rápido (10 questões)"
-          icone={<Ionicons name="flash" color="#FFFFFF" size={22} />}
-          onPress={() => router.push('/quiz/rapido')}
-        />
+            <View className="self-start rounded-full bg-white/10 px-3 py-1">
+              <Text className="text-xs font-semibold text-slate-200">
+                Atualizado · Res. CONTRAN 1.020/2025
+              </Text>
+            </View>
 
-        {/* (3) Cartão Revisar Erros. */}
-        {dados.erros > 0 ? (
+            {/* Bloco "Prontidão para a prova" elevado dentro do hero. */}
+            <View className="gap-3 rounded-2xl bg-white/5 p-4">
+              <View className="flex-row items-end justify-between">
+                <Text
+                  style={{ fontFamily: FONTE_SUBTITULO }}
+                  className="text-base text-white"
+                >
+                  Prontidão para a prova
+                </Text>
+                <Text
+                  style={{ fontFamily: FONTE_TITULO }}
+                  className="text-4xl text-white"
+                >
+                  {prontidao.percentual}%
+                </Text>
+              </View>
+
+              <View
+                className="self-start rounded-full px-3 py-1"
+                style={{ backgroundColor: badge.fundo }}
+              >
+                <Text
+                  className="text-xs font-bold"
+                  style={{ color: badge.texto }}
+                >
+                  {badge.rotulo}
+                </Text>
+              </View>
+
+              <View className="h-3 overflow-hidden rounded-full bg-white/15">
+                <View
+                  className="h-full rounded-full bg-mopp"
+                  style={{ width: `${Math.max(prontidao.percentual, 2)}%` }}
+                />
+              </View>
+
+              {prontidao.percentual < 67 ? (
+                <Text className="text-sm leading-5 text-slate-300">
+                  Você ainda não atingiu o nível seguro. Sinalização de perigo e
+                  incêndio são o que mais reprova — pratique para não ir no
+                  escuro.
+                </Text>
+              ) : null}
+            </View>
+          </View>
+        </SafeAreaView>
+
+        {/* Corpo da tela. */}
+        <View className="gap-5 px-5 pt-5">
+          {/* CTA principal: treino rápido. Laranja MOPP, minHeight 54. */}
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Treinar só meus erros"
-            onPress={abrirRevisarErros}
-            className="min-h-[56px] gap-3 rounded-2xl border-2 border-danger bg-danger/10 p-5 active:opacity-80"
+            accessibilityLabel="Começar treino rápido (10 perguntas)"
+            onPress={() => router.push('/quiz/rapido')}
+            style={{ minHeight: 54, backgroundColor: colors.accent }}
+            className="w-full flex-row items-center justify-center gap-2 rounded-2xl px-6 py-4 active:opacity-90"
           >
-            <View className="flex-row items-center gap-3">
-              <Ionicons name="alert-circle" color="#DC2626" size={24} />
-              <Text className="flex-1 text-base font-bold text-danger">
-                Você tem {dados.erros} erro{dados.erros > 1 ? 's' : ''} para
-                revisar
-              </Text>
-            </View>
-            <View className="flex-row items-center justify-between">
-              <Text className="text-base font-bold text-ink">
-                Treinar só meus erros
-              </Text>
-              {!isPro ? (
-                <View className="rounded-full bg-brand-light px-3 py-1">
-                  <Text className="text-xs font-bold text-white">PRO</Text>
-                </View>
-              ) : (
-                <Ionicons name="chevron-forward" color="#475569" size={22} />
-              )}
-            </View>
-          </Pressable>
-        ) : (
-          <View className="flex-row items-center gap-3 rounded-2xl border-2 border-success/40 bg-success/10 p-5">
-            <Ionicons name="checkmark-circle" color="#16A34A" size={24} />
-            <Text className="flex-1 text-base font-semibold text-ink">
-              Nenhum erro pendente. Faça um simulado para treinar mais.
+            <Ionicons name="flash" color="#FFFFFF" size={22} />
+            <Text className="text-center text-lg font-bold text-white">
+              Começar treino rápido (10 perguntas)
             </Text>
-          </View>
-        )}
+          </Pressable>
 
-        {/* (4) Matérias com mini-progresso. */}
-        <View className="gap-3">
-          <Text className="text-xl font-bold text-ink">Matérias</Text>
-          {MATERIAS.map((m) => {
-            const stat = dados.porMateria[m.valor];
-            // Amostra: as 4 matérias Pro mostram a tag "3 grátis" para o
-            // usuário gratuito (sem bloqueio). direcao_defensiva fica livre.
-            const mostraAmostra = m.pro && !isPro;
-            const pct = Math.round(stat.acerto * 100);
-            return (
-              <Pressable
-                key={m.valor}
-                accessibilityRole="button"
-                accessibilityLabel={m.rotulo}
-                onPress={() => abrirMateria(m)}
-                className="min-h-[56px] gap-2 rounded-2xl border-2 border-surface-border bg-surface px-5 py-4 active:bg-surface-muted"
-              >
-                <View className="flex-row items-center justify-between">
-                  <Text className="text-base font-semibold text-ink">
-                    {m.rotulo}
-                  </Text>
-                  <View className="flex-row items-center gap-2">
-                    {mostraAmostra ? (
-                      <View className="rounded-full bg-success/10 px-3 py-1">
-                        <Text className="text-xs font-bold text-success">
-                          3 grátis
-                        </Text>
-                      </View>
-                    ) : null}
-                    <Text className="text-sm text-ink-muted">
-                      {stat.respondidas > 0 ? `${pct}%` : '—'} ·{' '}
-                      {stat.total} questões
+          {/* Cartão de erros com barra de acento vermelha à esquerda. */}
+          {dados.erros > 0 ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Refazer só o que errei"
+              onPress={abrirRevisarErros}
+              className="gap-3 rounded-2xl border border-l-4 p-5 active:opacity-80"
+              style={{
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+                borderLeftColor: colors.danger,
+              }}
+            >
+              <View className="gap-1">
+                <Text
+                  className="text-base font-bold"
+                  style={{ color: colors.text }}
+                >
+                  {dados.erros} pergunta{dados.erros > 1 ? 's' : ''} que você
+                  errou
+                </Text>
+                <Text
+                  className="text-sm"
+                  style={{ color: colors.textSecondary }}
+                >
+                  Na prova, errar mais de 10 reprova. Refaça só seus erros até
+                  zerar.
+                </Text>
+              </View>
+              <View className="flex-row items-center justify-between gap-2">
+                <Text className="font-bold" style={{ color: colors.accent }}>
+                  Refazer só o que errei
+                </Text>
+                {!isPro ? (
+                  <View
+                    className="shrink-0 rounded-full px-3 py-1"
+                    style={{ backgroundColor: `${colors.warn}26` }}
+                  >
+                    <Text
+                      className="text-xs font-bold"
+                      style={{ color: colors.warn }}
+                    >
+                      COMPLETO
                     </Text>
                   </View>
-                </View>
-                <View className="h-2 overflow-hidden rounded-full bg-surface-border">
-                  <View
-                    className="h-full rounded-full bg-brand"
-                    style={{ width: `${Math.max(pct, 2)}%` }}
+                ) : (
+                  <Ionicons
+                    name="chevron-forward"
+                    color={colors.textSecondary}
+                    size={22}
                   />
-                </View>
-              </Pressable>
-            );
-          })}
-        </View>
+                )}
+              </View>
+            </Pressable>
+          ) : (
+            <View
+              className="flex-row items-center gap-3 rounded-2xl border p-5"
+              style={{
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              }}
+            >
+              <Ionicons
+                name="checkmark-circle"
+                color={colors.success}
+                size={24}
+              />
+              <Text
+                className="flex-1 text-base font-semibold"
+                style={{ color: colors.text }}
+              >
+                Nenhum erro pendente. Faça um simulado para treinar mais.
+              </Text>
+            </View>
+          )}
 
-        {/* (5) Atalhos em 2 colunas: Placas e Guia. */}
-        <View className="flex-row gap-3">
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Placas ONU"
-            onPress={() => router.push('/placas')}
-            className="min-h-[56px] flex-1 gap-1 rounded-2xl border-2 border-surface-border bg-surface p-4 active:bg-surface-muted"
-          >
-            <Ionicons name="warning" color="#1D4ED8" size={24} />
-            <Text className="text-base font-bold text-ink">Placas ONU</Text>
-            <Text className="text-sm text-ink-muted">
-              {dados.placasMemorizadas}/{dados.totalPlacas} memorizadas
+          {/* Módulos da prova: 4 ModuloCards. */}
+          <View className="gap-3">
+            <Text
+              style={{ fontFamily: FONTE_SUBTITULO, color: colors.text }}
+              className="text-xl"
+            >
+              Módulos da prova
             </Text>
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Guia Rápido"
-            onPress={() => router.push('/guia')}
-            className="min-h-[56px] flex-1 gap-1 rounded-2xl border-2 border-surface-border bg-surface p-4 active:bg-surface-muted"
-          >
-            <Ionicons name="book" color="#1D4ED8" size={24} />
-            <Text className="text-base font-bold text-ink">Guia Rápido</Text>
-            <Text className="text-sm text-ink-muted">
-              {dados.guiasLidos}/{TOTAL_GUIAS} lidos
-            </Text>
-          </Pressable>
-        </View>
+            {MATERIAS.map((m) => {
+              const stat = dados.porMateria[m.valor];
+              // Tag discreta: direcao_defensiva livre ('Grátis'); as 4 matérias
+              // Pro mostram 'amostra de 3' quando !isPro; sem tag quando isPro.
+              const tag = isPro
+                ? undefined
+                : m.pro
+                  ? '3 grátis'
+                  : 'Grátis';
+              return (
+                <ModuloCard
+                  key={m.valor}
+                  materia={m.valor}
+                  titulo={m.rotulo}
+                  subtitulo="Toque para treinar"
+                  dominadas={stat.dominadas}
+                  total={stat.total}
+                  tag={tag}
+                  onPress={() => abrirMateria(m)}
+                />
+              );
+            })}
+          </View>
 
-        {/* (6) Banner PRO discreto quando !isPro. */}
-        {!isPro ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Liberar acesso completo"
-            onPress={() => abrirPaywall('default')}
-            className="flex-row items-center gap-3 rounded-2xl bg-surface-muted p-4 active:opacity-80"
-          >
-            <Ionicons name="star" color="#1D4ED8" size={22} />
-            <Text className="flex-1 text-sm font-semibold text-ink">
-              Libere tudo no MOPP Completo — R$ 29,90 (pagamento único, sem
-              mensalidade)
-            </Text>
-            <Ionicons name="chevron-forward" color="#475569" size={20} />
-          </Pressable>
-        ) : null}
+          {/* Atalhos em 2 colunas: Sinalização e Guia Rápido. */}
+          <View className="flex-row gap-3">
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Sinalização"
+              onPress={() => router.push('/placas')}
+              className="min-h-[56px] flex-1 gap-1 rounded-2xl border p-4 active:opacity-80"
+              style={{
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              }}
+            >
+              <Ionicons name="warning" color={colors.accent} size={24} />
+              <Text
+                className="text-base font-bold"
+                style={{ color: colors.text }}
+              >
+                Sinalização
+              </Text>
+              <Text className="text-sm" style={{ color: colors.textSecondary }}>
+                {dados.placasMemorizadas}/{dados.totalPlacas} dominados
+              </Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Guia Rápido"
+              onPress={() => router.push('/guia')}
+              className="min-h-[56px] flex-1 gap-1 rounded-2xl border p-4 active:opacity-80"
+              style={{
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              }}
+            >
+              <Ionicons name="book" color={colors.accent} size={24} />
+              <Text
+                className="text-base font-bold"
+                style={{ color: colors.text }}
+              >
+                Guia Rápido
+              </Text>
+              <Text className="text-sm" style={{ color: colors.textSecondary }}>
+                {dados.guiasLidos}/{TOTAL_GUIAS} lidos
+              </Text>
+            </Pressable>
+          </View>
+
+          {/* Banner Acesso Completo discreto quando !isPro. */}
+          {!isPro ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Liberar acesso completo"
+              onPress={() => abrirPaywall('default')}
+              className="flex-row items-center gap-3 rounded-2xl border p-4 active:opacity-80"
+              style={{
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              }}
+            >
+              <Ionicons name="lock-open" color={colors.accent} size={22} />
+              <Text
+                className="flex-1 text-sm font-semibold"
+                style={{ color: colors.text }}
+              >
+                Não vá para a prova no escuro — Acesso Completo por R$ 19,90
+                (pagamento único · aceita PIX)
+              </Text>
+              <Ionicons
+                name="chevron-forward"
+                color={colors.textSecondary}
+                size={20}
+              />
+            </Pressable>
+          ) : null}
+        </View>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }

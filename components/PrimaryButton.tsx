@@ -1,6 +1,8 @@
 import { Pressable, Text } from 'react-native';
 import type { ReactNode } from 'react';
 
+import { useTheme } from '@/lib/theme';
+
 type Variante = 'primario' | 'secundario' | 'perigo';
 
 type PrimaryButtonProps = {
@@ -16,22 +18,10 @@ type PrimaryButtonProps = {
   icone?: ReactNode;
 };
 
-// Classes de fundo por variante. Alto contraste para uso ao ar livre.
-const FUNDO: Record<Variante, string> = {
-  primario: 'bg-brand active:bg-brand-dark',
-  secundario: 'bg-surface border-2 border-brand active:bg-surface-muted',
-  perigo: 'bg-danger active:bg-danger-dark',
-};
-
-const TEXTO: Record<Variante, string> = {
-  primario: 'text-white',
-  secundario: 'text-brand',
-  perigo: 'text-white',
-};
-
 /**
  * Botão grande e de alto contraste, com alvo de toque de pelo menos 56px
- * para facilitar o uso por motoristas. Todo texto em pt-BR.
+ * para facilitar o uso por motoristas. Todo texto em pt-BR. As cores vêm de
+ * useTheme() (re-renderiza ao alternar o tema).
  */
 export function PrimaryButton({
   rotulo,
@@ -40,6 +30,22 @@ export function PrimaryButton({
   desabilitado = false,
   icone,
 }: PrimaryButtonProps) {
+  const { colors } = useTheme();
+
+  // Fundo/borda/texto por variante, de alto contraste para uso ao ar livre.
+  const estiloContainer =
+    variante === 'primario'
+      ? { backgroundColor: colors.accent }
+      : variante === 'perigo'
+        ? { backgroundColor: colors.danger }
+        : {
+            backgroundColor: colors.surface,
+            borderWidth: 2,
+            borderColor: colors.accent,
+          };
+
+  const corTexto = variante === 'secundario' ? colors.accent : '#FFFFFF';
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -47,12 +53,16 @@ export function PrimaryButton({
       accessibilityState={{ disabled: desabilitado }}
       disabled={desabilitado}
       onPress={onPress}
-      className={`min-h-[56px] w-full flex-row items-center justify-center gap-2 rounded-2xl px-6 py-4 ${
-        FUNDO[variante]
-      } ${desabilitado ? 'opacity-50' : ''}`}
+      style={estiloContainer}
+      className={`min-h-[56px] w-full flex-row items-center justify-center gap-2 rounded-2xl px-6 py-4 active:opacity-90 ${
+        desabilitado ? 'opacity-50' : ''
+      }`}
     >
       {icone}
-      <Text className={`text-center text-lg font-bold ${TEXTO[variante]}`}>
+      <Text
+        className="text-center text-lg font-bold"
+        style={{ color: corTexto }}
+      >
         {rotulo}
       </Text>
     </Pressable>
