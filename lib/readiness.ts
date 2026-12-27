@@ -43,7 +43,7 @@ export interface ProntidaoInput {
 export interface ProntidaoResultado {
   // Percentual geral de prontidão, de 0 a 100 (inteiro).
   percentual: number;
-  // Faixa textual: <40 baixa, 40-69 media, >=70 alta.
+  // Faixa textual: <40 baixa, 40-66 media, >=67 alta.
   faixa: FaixaProntidao;
   // Mensagem motivacional apontando o ponto mais fraco.
   proximoPasso: string;
@@ -115,7 +115,7 @@ export function calcularProntidao(
   let faixa: FaixaProntidao;
   if (percentual < 40) {
     faixa = 'baixa';
-  } else if (percentual < 70) {
+  } else if (percentual < 67) {
     faixa = 'media';
   } else {
     faixa = 'alta';

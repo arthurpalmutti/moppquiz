@@ -82,8 +82,8 @@ function estadoInicial(): DadosHome {
 }
 
 // Badge de status da prontidão por faixa de corte do spec (0-39 / 40-66 / 67+).
-// Observação: esses cortes diferem das faixas de lib/readiness.ts de propósito;
-// aqui mapeamos SOMENTE o texto do badge pelos limiares do spec.
+// Esses cortes 40/67 são os mesmos das faixas de lib/readiness.ts; aqui
+// mapeamos SOMENTE o texto do badge pelos limiares do spec.
 type BadgeProntidao = {
   rotulo: string;
   // Cores já resolvidas (texto e fundo suave) para o tema atual.
