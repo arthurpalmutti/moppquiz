@@ -19,7 +19,7 @@ import { useCallback, useRef, useState } from 'react';
 import { Alert } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 
-import type { ShareCardRef } from '@/components/share/DesafioShareCard';
+import type { ShareCardRef } from '@/components/share/types';
 
 type OpcoesCompartilhar = {
   /** Título do diálogo nativo de compartilhamento. */

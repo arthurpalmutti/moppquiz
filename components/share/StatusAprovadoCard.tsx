@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import { Text, View } from 'react-native';
 
-import type { ShareCardRef } from '@/components/share/DesafioShareCard';
+import type { ShareCardRef } from '@/components/share/types';
 import { FONTE_SUBTITULO, FONTE_TITULO } from '@/src/app/_layout';
 
 type StatusAprovadoCardProps = {

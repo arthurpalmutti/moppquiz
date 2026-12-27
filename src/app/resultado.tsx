@@ -12,7 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { QuestaoVisualCard } from '@/components/QuestaoVisualCard';
-import type { ShareCardRef } from '@/components/share/DesafioShareCard';
+import type { ShareCardRef } from '@/components/share/types';
 import { StatusAprovadoCard } from '@/components/share/StatusAprovadoCard';
 import { usePaywall } from '@/components/PaywallProvider';
 import { aprovadoNoSimulado, loadQuestoes } from '@/lib/quiz';

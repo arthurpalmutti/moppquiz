@@ -4,12 +4,8 @@ import { ActivityIndicator, Animated, Pressable, Text, View } from 'react-native
 
 import { PainelSeguranca } from '@/components/placas/PainelSeguranca';
 import { RotuloRisco } from '@/components/placas/RotuloRisco';
-import {
-  DESAFIO_SINAIS_PADRAO,
-  DesafioShareCard,
-  type DesafioPlaca,
-  type ShareCardRef,
-} from '@/components/share/DesafioShareCard';
+import { SinalShareCard } from '@/components/share/SinalShareCard';
+import type { SharePlaca, ShareCardRef } from '@/components/share/types';
 import { useCompartilharImagem } from '@/lib/share';
 import { isPlacaMemorizada, togglePlacaMemorizada } from '@/lib/storage';
 import { useTheme } from '@/lib/theme';
@@ -63,14 +59,14 @@ export function Flashcard({
   const [memorizada, setMemorizada] = useState(false);
   const [opacidade] = useState(() => new Animated.Value(1));
 
-  // Compartilhamento do desafio (WhatsApp) a partir desta placa. O alvo de
+  // Compartilhamento do sinal (WhatsApp) a partir desta placa. O alvo de
   // captura fica fora da tela; só é montado em cartões desbloqueados.
-  const desafioRef = useRef<ShareCardRef>(null);
+  const sinalRef = useRef<ShareCardRef>(null);
   const { compartilhando, compartilhar } = useCompartilharImagem();
 
-  // Descritor da placa para o card de desafio: classe para 'rotulo',
+  // Descritor da placa para o card de sinal: classe para 'rotulo',
   // numeroRisco+numeroOnu para 'painel'. Nunca inclui nome/significado.
-  const desafioPlaca: DesafioPlaca =
+  const sinalPlaca: SharePlaca =
     placa.tipo === 'rotulo'
       ? { tipo: 'rotulo', classe: placa.classe }
       : {
@@ -281,15 +277,15 @@ export function Flashcard({
               </Text>
             </Pressable>
 
-            {/* Desafiar no WhatsApp: discreto, no verso. Compartilha só a placa
-                (sem nome/significado) com a frase genérica da aba Sinais. */}
+            {/* Enviar no WhatsApp: discreto, no verso. Compartilha só a placa
+                (sem nome/significado). */}
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Desafiar no WhatsApp"
+              accessibilityLabel="Enviar no WhatsApp"
               disabled={compartilhando}
               onPress={() =>
-                compartilhar(desafioRef, {
-                  dialogTitle: 'Desafiar no WhatsApp',
+                compartilhar(sinalRef, {
+                  dialogTitle: 'Enviar no WhatsApp',
                 })
               }
               className="mt-1 min-h-[44px] flex-row items-center justify-center gap-2 rounded-xl border px-4 py-2 active:opacity-90"
@@ -307,7 +303,7 @@ export function Flashcard({
                 className="text-sm font-bold"
                 style={{ color: colors.text }}
               >
-                {compartilhando ? 'Gerando imagem…' : 'Desafiar no WhatsApp'}
+                {compartilhando ? 'Gerando imagem…' : 'Enviar no WhatsApp'}
               </Text>
             </Pressable>
           </View>
@@ -348,11 +344,7 @@ export function Flashcard({
           style={{ position: 'absolute', left: -9999, top: 0 }}
           pointerEvents="none"
         >
-          <DesafioShareCard
-            ref={desafioRef}
-            placa={desafioPlaca}
-            desafio={DESAFIO_SINAIS_PADRAO}
-          />
+          <SinalShareCard ref={sinalRef} placa={sinalPlaca} />
         </View>
       ) : null}
     </Pressable>

@@ -13,12 +13,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { QuestaoVisualCard } from '@/components/QuestaoVisualCard';
 import { QuestionCard } from '@/components/QuestionCard';
-import {
-  DesafioShareCard,
-  DESAFIO_SINAIS_PADRAO,
-  type DesafioPlaca,
-  type ShareCardRef,
-} from '@/components/share/DesafioShareCard';
+import { QuestaoShareCard } from '@/components/share/QuestaoShareCard';
+import type { ShareCardRef } from '@/components/share/types';
 import { usePaywall } from '@/components/PaywallProvider';
 import { useCompartilharImagem } from '@/lib/share';
 import { useTheme } from '@/lib/theme';
@@ -106,9 +102,9 @@ export default function QuizScreen() {
     };
   }, [modo, materia, somenteGratis, amostraMateria]);
 
-  // Compartilhamento do desafio visual (WhatsApp). O alvo de captura fica fora
-  // da tela; o botão só aparece em questões com placa (questao.visual).
-  const desafioRef = useRef<ShareCardRef>(null);
+  // Compartilhamento da questão (WhatsApp). O alvo de captura fica fora da tela
+  // e existe para TODA questão (texto e visual).
+  const questaoRef = useRef<ShareCardRef>(null);
   const { compartilhando, compartilhar } = useCompartilharImagem();
 
   const questao = questoes[indice];
@@ -334,37 +330,32 @@ export default function QuizScreen() {
 
         {questao.visual ? <QuestaoVisualCard visual={questao.visual} /> : null}
 
-        {/* Desafiar no WhatsApp: discreto, só em questões visuais. Compartilha
-            a placa + o enunciado SEM revelar a resposta. */}
-        {questao.visual ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Desafiar no WhatsApp"
-            disabled={compartilhando}
-            onPress={() =>
-              compartilhar(desafioRef, {
-                dialogTitle: 'Desafiar no WhatsApp',
-              })
-            }
-            className="min-h-[44px] flex-row items-center justify-center gap-2 rounded-xl border px-4 py-2 active:opacity-90"
-            style={{
-              backgroundColor: colors.surface,
-              borderColor: colors.border,
-            }}
-          >
-            {compartilhando ? (
-              <ActivityIndicator size="small" color={colors.accent} />
-            ) : (
-              <Ionicons name="logo-whatsapp" color="#16A34A" size={18} />
-            )}
-            <Text
-              className="text-sm font-bold"
-              style={{ color: colors.text }}
-            >
-              {compartilhando ? 'Gerando imagem…' : 'Desafiar no WhatsApp'}
-            </Text>
-          </Pressable>
-        ) : null}
+        {/* Enviar no WhatsApp: discreto, em TODA questão (texto e visual).
+            Compartilha enunciado + alternativas SEM revelar a resposta. */}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Enviar no WhatsApp"
+          disabled={compartilhando}
+          onPress={() =>
+            compartilhar(questaoRef, {
+              dialogTitle: 'Enviar no WhatsApp',
+            })
+          }
+          className="min-h-[44px] flex-row items-center justify-center gap-2 rounded-xl border px-4 py-2 active:opacity-90"
+          style={{
+            backgroundColor: colors.surface,
+            borderColor: colors.border,
+          }}
+        >
+          {compartilhando ? (
+            <ActivityIndicator size="small" color={colors.accent} />
+          ) : (
+            <Ionicons name="logo-whatsapp" color="#16A34A" size={18} />
+          )}
+          <Text className="text-sm font-bold" style={{ color: colors.text }}>
+            {compartilhando ? 'Gerando imagem…' : 'Enviar no WhatsApp'}
+          </Text>
+        </Pressable>
 
         <QuestionCard
           questao={questao}
@@ -374,21 +365,19 @@ export default function QuizScreen() {
       </ScrollView>
 
       {/* Alvo de captura fora da tela (não visível ao usuário), em alta
-          fidelidade. Montado só quando há placa na questão. */}
-      {questao.visual ? (
-        <View
-          style={{ position: 'absolute', left: -9999, top: 0 }}
-          pointerEvents="none"
-        >
-          {/* Legenda genérica (nunca o enunciado): alguns enunciados visuais
-              citam o produto/gabarito e vazariam a resposta do desafio. */}
-          <DesafioShareCard
-            ref={desafioRef}
-            placa={questao.visual as DesafioPlaca}
-            desafio={DESAFIO_SINAIS_PADRAO}
-          />
-        </View>
-      ) : null}
+          fidelidade. Existe para a questão atual (texto ou visual). */}
+      <View
+        style={{ position: 'absolute', left: -9999, top: 0 }}
+        pointerEvents="none"
+      >
+        <QuestaoShareCard
+          ref={questaoRef}
+          enunciado={questao.enunciado}
+          alternativas={questao.alternativas}
+          modulo={ROTULO_MATERIA[questao.materia]}
+          visual={questao.visual}
+        />
+      </View>
 
       <View
         className="border-t px-5 py-4"

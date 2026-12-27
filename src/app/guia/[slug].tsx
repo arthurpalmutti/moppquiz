@@ -1,13 +1,22 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { useMemo, useRef, useState } from 'react';
+import {
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PainelSeguranca } from '@/components/placas/PainelSeguranca';
 import { usePaywall } from '@/components/PaywallProvider';
 import { PrimaryButton } from '@/components/PrimaryButton';
+import { GuiaShareCard } from '@/components/share/GuiaShareCard';
+import type { ShareCardRef } from '@/components/share/types';
 import { loadGuia } from '@/lib/quiz';
+import { useCompartilharImagem } from '@/lib/share';
 import { marcarGuiaLido } from '@/lib/storage';
 import { useTheme } from '@/lib/theme';
 import type { Materia } from '@/types';
@@ -80,6 +89,27 @@ export default function GuiaLeitorScreen() {
   );
 
   const [lido, setLido] = useState(false);
+
+  // Compartilhamento por card (WhatsApp). Cada card visível tem seu próprio
+  // alvo de captura fora da tela; os refs ficam num mapa por índice para não
+  // depender da quantidade de cards. O índice tocado guia o loading do botão.
+  const cardRefs = useRef<Record<number, ShareCardRef | null>>({});
+  const { compartilhando, compartilhar } = useCompartilharImagem();
+  const [indiceCompartilhando, setIndiceCompartilhando] = useState<number | null>(
+    null,
+  );
+
+  const compartilharCard = async (idx: number) => {
+    setIndiceCompartilhando(idx);
+    try {
+      await compartilhar(
+        { current: cardRefs.current[idx] ?? null },
+        { dialogTitle: 'Enviar no WhatsApp' },
+      );
+    } finally {
+      setIndiceCompartilhando(null);
+    }
+  };
 
   if (!modulo) {
     return <EstadoVazio />;
@@ -213,6 +243,54 @@ export default function GuiaLeitorScreen() {
                   </View>
                 </View>
               ) : null}
+
+              {/* Enviar no WhatsApp: discreto, no rodapé de cada card. */}
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Enviar no WhatsApp"
+                disabled={compartilhando}
+                onPress={() => compartilharCard(idx)}
+                className="min-h-[44px] flex-row items-center justify-center gap-2 rounded-xl border px-4 py-2 active:opacity-90"
+                style={{
+                  backgroundColor: colors.bg,
+                  borderColor: colors.border,
+                }}
+              >
+                {compartilhando && indiceCompartilhando === idx ? (
+                  <ActivityIndicator size="small" color={colors.accent} />
+                ) : (
+                  <Ionicons name="logo-whatsapp" color="#16A34A" size={18} />
+                )}
+                <Text
+                  className="text-sm font-bold"
+                  style={{ color: colors.text }}
+                >
+                  {compartilhando && indiceCompartilhando === idx
+                    ? 'Gerando imagem…'
+                    : 'Enviar no WhatsApp'}
+                </Text>
+              </Pressable>
+
+              {/* Alvo de captura fora da tela para este card. */}
+              <View
+                style={{ position: 'absolute', left: -9999, top: 0 }}
+                pointerEvents="none"
+              >
+                <GuiaShareCard
+                  ref={(instancia) => {
+                    cardRefs.current[idx] = instancia;
+                  }}
+                  titulo={card.titulo}
+                  bullets={card.bullets}
+                  macete={card.macete}
+                  modulo={modulo.titulo}
+                  painel={
+                    exemploNestecard
+                      ? { numeroRisco: '33', numeroOnu: '1203' }
+                      : undefined
+                  }
+                />
+              </View>
             </View>
           );
         })}
