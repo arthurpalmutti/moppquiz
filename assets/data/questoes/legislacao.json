@@ -348,5 +348,565 @@
     "corretaIndex": 2,
     "explicacao": "Para o transporte a granel exige-se o CIV (Certificado de Inspeção Veicular) e o CIPP (Certificado de Inspeção para o Transporte de Produtos Perigosos), além da declaração de carga do expedidor.",
     "isFree": false
+  },
+  {
+    "id": "leg-e01",
+    "materia": "legislacao",
+    "enunciado": "Para conduzir uma combinação de veículos com reboque ou semirreboque acima de 6.000 kg de peso bruto total, o condutor precisa da CNH na categoria:",
+    "alternativas": [
+      "A",
+      "B",
+      "D",
+      "E"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A categoria E habilita a conduzir combinações de veículos (unidade tratora e reboque/semirreboque) acima de 6.000 kg, comuns no transporte de carga pesada.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e02",
+    "materia": "legislacao",
+    "enunciado": "A categoria C da CNH habilita o condutor a dirigir, principalmente:",
+    "alternativas": [
+      "Veículos de carga com peso bruto total acima de 3.500 kg",
+      "Apenas motocicletas",
+      "Apenas automóveis de passeio",
+      "Ônibus de transporte coletivo de passageiros"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "A categoria C habilita a conduzir veículos de carga cujo peso bruto total ultrapassa 3.500 kg, como caminhões; o transporte coletivo de passageiros exige a categoria D.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e03",
+    "materia": "legislacao",
+    "enunciado": "O exame toxicológico periódico, exigido dos motoristas profissionais das categorias C, D e E, tem como finalidade:",
+    "alternativas": [
+      "Medir a acuidade visual do condutor",
+      "Detectar o uso de substâncias psicoativas que causam dependência",
+      "Avaliar a pressão arterial durante a viagem",
+      "Comprovar a conclusão do curso MOPP"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O exame toxicológico de larga janela detecta o uso de substâncias psicoativas (drogas) que causam dependência, verificando o consumo em um período retroativo de meses.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e04",
+    "materia": "legislacao",
+    "enunciado": "O condutor das categorias C, D ou E que deixar de realizar o exame toxicológico periódico dentro do prazo está sujeito a:",
+    "alternativas": [
+      "Apenas uma advertência verbal, sem penalidade",
+      "Perda automática e definitiva da CNH",
+      "Infração gravíssima, com multa e suspensão do direito de dirigir",
+      "Nenhuma consequência, pois o exame é facultativo"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "Não fazer o exame toxicológico no prazo é infração gravíssima, com multa e suspensão do direito de dirigir por três meses, conforme o Código de Trânsito Brasileiro (CTB).",
+    "isFree": false
+  },
+  {
+    "id": "leg-e05",
+    "materia": "legislacao",
+    "enunciado": "Onde não houver sinalização indicando limite, qual é a velocidade máxima para caminhões em uma rodovia de pista dupla?",
+    "alternativas": [
+      "110 km/h",
+      "60 km/h",
+      "40 km/h",
+      "90 km/h"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "Na ausência de placas, o CTB fixa em 90 km/h o limite para caminhões em rodovias de pista dupla; automóveis podem chegar a 110 km/h nessas vias.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e06",
+    "materia": "legislacao",
+    "enunciado": "Em uma rodovia de pista simples (uma faixa por sentido) sem sinalização de limite, a velocidade máxima para caminhões é de:",
+    "alternativas": [
+      "100 km/h",
+      "60 km/h",
+      "40 km/h",
+      "80 km/h"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "Em rodovias de pista simples, sem placas, o limite para caminhões é de 80 km/h; nas vias de pista dupla esse limite sobe para 90 km/h.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e07",
+    "materia": "legislacao",
+    "enunciado": "Em vias com mais de uma faixa de rolamento no mesmo sentido, o caminhão deve circular preferencialmente:",
+    "alternativas": [
+      "Pela faixa da direita, usando as demais apenas para ultrapassagem",
+      "Pela faixa central, em qualquer situação",
+      "Pela faixa da esquerda, para andar mais rápido",
+      "Por qualquer faixa, sem regra definida"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Veículos lentos e de maior porte devem trafegar pela faixa da direita, reservando as faixas à esquerda para a ultrapassagem.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e08",
+    "materia": "legislacao",
+    "enunciado": "Durante o dia, em pista simples de rodovia rural, o condutor de caminhão é obrigado a manter aceso:",
+    "alternativas": [
+      "O pisca-alerta ligado o tempo todo",
+      "Apenas a luz de freio",
+      "O farol baixo (luz de rodagem diurna ou farol baixo)",
+      "Somente a lanterna traseira"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "Em rodovias de pista simples, o CTB exige o farol baixo aceso mesmo de dia, aumentando a visibilidade e reduzindo o risco de colisões frontais.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e09",
+    "materia": "legislacao",
+    "enunciado": "Manusear o telefone celular segurando-o na mão enquanto dirige é classificado pelo CTB como infração:",
+    "alternativas": [
+      "Leve, apenas com advertência",
+      "Média, sem pontuação na CNH",
+      "Gravíssima, com multa e pontuação",
+      "Não é infração, desde que o veículo esteja em movimento lento"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "Dirigir segurando ou manuseando o celular é infração gravíssima, com multa e pontuação, por desviar a atenção do condutor.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e10",
+    "materia": "legislacao",
+    "enunciado": "Quanto ao uso do cinto de segurança no transporte de carga, é correto afirmar que:",
+    "alternativas": [
+      "É obrigatório para o condutor e todos os ocupantes da cabine",
+      "É exigido apenas em viagens acima de 100 km",
+      "É dispensável para o motorista profissional experiente",
+      "Só é obrigatório em vias urbanas"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O uso do cinto de segurança é obrigatório para o condutor e todos os ocupantes do veículo, em qualquer via e distância; não usá-lo é infração grave.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e11",
+    "materia": "legislacao",
+    "enunciado": "Pela Lei do Motorista (Lei 13.103/2015), o tempo máximo de direção ininterrupta antes de uma pausa obrigatória é de:",
+    "alternativas": [
+      "3 horas",
+      "5 horas e 30 minutos",
+      "8 horas",
+      "10 horas"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "A Lei 13.103/2015 permite, no máximo, 5 horas e 30 minutos de direção contínua, após as quais o condutor deve fazer uma pausa para descanso.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e12",
+    "materia": "legislacao",
+    "enunciado": "Ainda segundo a Lei do Motorista, após o tempo máximo de direção contínua o condutor deve parar para uma pausa de, no mínimo:",
+    "alternativas": [
+      "5 minutos",
+      "15 minutos",
+      "30 minutos",
+      "2 horas"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A pausa mínima para descanso após o período de direção contínua é de 30 minutos, podendo ser fracionada ao longo da jornada conforme a lei.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e13",
+    "materia": "legislacao",
+    "enunciado": "A Lei 13.103/2015 assegura ao motorista profissional um descanso entre jornadas (interjornada) de, no mínimo:",
+    "alternativas": [
+      "11 horas a cada período de 24 horas",
+      "4 horas a cada 24 horas",
+      "2 horas a cada 12 horas",
+      "24 horas por semana apenas"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O descanso interjornada deve ser de, no mínimo, 11 horas dentro de cada período de 24 horas, garantindo recuperação adequada do condutor.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e14",
+    "materia": "legislacao",
+    "enunciado": "A empresa que obriga o motorista a dirigir além dos limites de jornada previstos na Lei do Motorista:",
+    "alternativas": [
+      "Não comete irregularidade, pois os limites são apenas recomendações",
+      "Está sujeita a penalidades, por descumprir a legislação de tempo de direção e descanso",
+      "Fica isenta se pagar hora extra ao condutor",
+      "Só responde se houver acidente"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Os limites de jornada, pausas e descanso são obrigatórios; descumpri-los sujeita a empresa a penalidades administrativas, pois a lei visa combater a fadiga ao volante.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e15",
+    "materia": "legislacao",
+    "enunciado": "A medida administrativa de RETENÇÃO do veículo caracteriza-se por:",
+    "alternativas": [
+      "Levar o veículo ao depósito do órgão de trânsito",
+      "Permitir a regularização da irregularidade no local, liberando o veículo em seguida quando possível",
+      "Recolher definitivamente o documento do veículo",
+      "Transferir a propriedade do veículo ao Estado"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Na retenção, o veículo é parado para sanar uma irregularidade; corrigida a falha no local, ele é liberado, ao contrário da remoção, que o envia ao depósito.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e16",
+    "materia": "legislacao",
+    "enunciado": "A medida administrativa de REMOÇÃO do veículo consiste em:",
+    "alternativas": [
+      "Apenas advertir o condutor por escrito",
+      "Recolher o Certificado de Registro do veículo",
+      "Transportar o veículo ao depósito do órgão de trânsito",
+      "Suspender o direito de dirigir do condutor"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A remoção leva o veículo ao depósito do órgão de trânsito quando a irregularidade não pode ser corrigida no local, exigindo posterior regularização para liberação.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e17",
+    "materia": "legislacao",
+    "enunciado": "O recolhimento do documento de habilitação (CNH) é uma medida administrativa aplicada quando:",
+    "alternativas": [
+      "A CNH está vencida há mais de 30 dias ou foi suspensa/cassada",
+      "O condutor dirige dentro dos limites de velocidade",
+      "O veículo está com a documentação em dia",
+      "O condutor usa o cinto de segurança"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O recolhimento da CNH ocorre, entre outros casos, quando ela está vencida há mais de 30 dias ou quando o direito de dirigir foi suspenso ou cassado.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e18",
+    "materia": "legislacao",
+    "enunciado": "Dirigir sob influência de álcool, constatada por teste do bafômetro acima do limite legal, é infração:",
+    "alternativas": [
+      "Média, apenas com multa simples",
+      "Gravíssima, com multa multiplicada, suspensão do direito de dirigir e retenção do veículo",
+      "Leve, com advertência",
+      "Sem qualquer penalidade na primeira ocorrência"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Dirigir alcoolizado é infração gravíssima com multa multiplicada (dobrada na reincidência em 12 meses), suspensão do direito de dirigir e retenção do veículo.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e19",
+    "materia": "legislacao",
+    "enunciado": "O condutor que se recusa a fazer o teste do bafômetro quando solicitado pela fiscalização:",
+    "alternativas": [
+      "Fica isento de qualquer punição, por direito de não se incriminar",
+      "Recebe apenas uma orientação do agente",
+      "Comete infração gravíssima, com penalidades equivalentes às de dirigir embriagado",
+      "Pode continuar dirigindo normalmente"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A recusa ao teste é infração gravíssima com penalidades equivalentes às de embriaguez: multa multiplicada, suspensão do direito de dirigir e retenção do veículo.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e20",
+    "materia": "legislacao",
+    "enunciado": "Ultrapassar outro veículo pela contramão onde há faixa contínua (linha amarela simples) é infração:",
+    "alternativas": [
+      "Leve, sem pontuação",
+      "Média, apenas em vias urbanas",
+      "Permitida se não houver veículo em sentido contrário",
+      "Gravíssima, por invadir a faixa destinada ao sentido oposto"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A faixa contínua proíbe a ultrapassagem; cruzá-la para ultrapassar é infração gravíssima, pelo alto risco de colisão frontal.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e21",
+    "materia": "legislacao",
+    "enunciado": "Transitar ou parar o caminhão no acostamento, fora das hipóteses permitidas, é considerado infração:",
+    "alternativas": [
+      "Gravíssima",
+      "Leve",
+      "Apenas advertência",
+      "Não é infração em rodovias"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O acostamento é destinado a emergências; circular ou parar nele indevidamente é infração gravíssima, por colocar em risco quem usa essa área para socorro.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e22",
+    "materia": "legislacao",
+    "enunciado": "Para o condutor que exerce atividade remunerada ao volante (EAR), a suspensão do direito de dirigir ocorre ao atingir:",
+    "alternativas": [
+      "10 pontos em 12 meses",
+      "20 pontos em 12 meses",
+      "50 pontos em 12 meses",
+      "Nenhum limite de pontos se aplica a ele"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O condutor com atividade remunerada anotada na CNH (EAR) tem o teto de 20 pontos em 12 meses para a suspensão, independentemente de haver infrações gravíssimas.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e23",
+    "materia": "legislacao",
+    "enunciado": "Para o condutor SEM atividade remunerada, o limite de pontos que leva à suspensão do direito de dirigir varia conforme a gravidade das infrações e pode ser de:",
+    "alternativas": [
+      "Sempre 10 pontos",
+      "Sempre 50 pontos",
+      "20, 30 ou 40 pontos em 12 meses",
+      "Não há limite de pontos"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "Para quem não exerce atividade remunerada, o limite é de 20 pontos (com duas ou mais gravíssimas), 30 (com uma gravíssima) ou 40 pontos (sem gravíssima) em 12 meses.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e24",
+    "materia": "legislacao",
+    "enunciado": "A sigla EAR, que deve constar na CNH do motorista profissional de carga, significa:",
+    "alternativas": [
+      "Exercício de Atividade Remunerada",
+      "Equipamento de Alta Resistência",
+      "Exame Anual de Rodagem",
+      "Estrada de Alto Risco"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "EAR significa Exercício de Atividade Remunerada e indica, na CNH, que o condutor dirige profissionalmente, estando sujeito a regras próprias de pontuação.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e25",
+    "materia": "legislacao",
+    "enunciado": "A averbação do curso MOPP na CNH do condutor serve para:",
+    "alternativas": [
+      "Substituir a categoria de habilitação",
+      "Registrar oficialmente que ele está autorizado a transportar produtos perigosos",
+      "Dispensar a ficha de emergência da carga",
+      "Reduzir a pontuação de infrações"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "A averbação registra na CNH que o condutor concluiu o curso específico, comprovando a autorização para transportar produtos perigosos durante a fiscalização.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e26",
+    "materia": "legislacao",
+    "enunciado": "Pela Resolução ANTT 5.998/2022, o CIV (Certificado de Inspeção Veicular) atesta que:",
+    "alternativas": [
+      "O motorista concluiu o curso de direção defensiva",
+      "A carga está segurada contra roubo",
+      "O veículo foi inspecionado e está em condições de transportar produtos perigosos",
+      "O frete foi pago integralmente"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O CIV comprova que o veículo passou por inspeção técnica e reúne as condições de segurança exigidas para o transporte de produtos perigosos.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e27",
+    "materia": "legislacao",
+    "enunciado": "Ainda conforme a ANTT, o CIPP (Certificado de Inspeção para o Transporte de Produtos Perigosos) refere-se especificamente:",
+    "alternativas": [
+      "Ao equipamento, tanque ou embalagem que transporta o produto a granel",
+      "À carteira de habilitação do condutor",
+      "À nota fiscal da mercadoria",
+      "Ao seguro de vida do motorista"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O CIPP atesta a inspeção e a aprovação do equipamento ou tanque usado no transporte a granel, garantindo sua integridade para conter o produto perigoso.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e28",
+    "materia": "legislacao",
+    "enunciado": "Na declaração do expedidor (documento de transporte de produto perigoso), o número ONU tem a função de:",
+    "alternativas": [
+      "Indicar o preço do produto",
+      "Identificar internacionalmente a substância transportada",
+      "Informar a placa do veículo",
+      "Registrar o nome do motorista"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "O número ONU é um código de quatro dígitos que identifica internacionalmente a substância ou o artigo perigoso, facilitando a resposta em emergências.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e29",
+    "materia": "legislacao",
+    "enunciado": "Além do número ONU, a declaração do expedidor deve trazer o \"nome apropriado para embarque\", que é:",
+    "alternativas": [
+      "O nome comercial ou a marca do fabricante",
+      "O apelido usado pela transportadora",
+      "O nome do destinatário da carga",
+      "A designação técnica oficial do produto perigoso"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "O nome apropriado para embarque é a designação técnica oficial da substância, padronizada na regulamentação, evitando confusão com nomes comerciais.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e30",
+    "materia": "legislacao",
+    "enunciado": "Na documentação do produto perigoso, informar a classe/subclasse de risco e o grupo de embalagem serve para:",
+    "alternativas": [
+      "Definir o valor do seguro da carga",
+      "Indicar o grau de perigo e orientar o acondicionamento e a resposta a emergências",
+      "Escolher a cor do veículo",
+      "Determinar o salário do condutor"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "A classe/subclasse indica o tipo de risco e o grupo de embalagem indica o grau de perigo (alto, médio ou baixo), orientando o acondicionamento e as medidas de emergência.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e31",
+    "materia": "legislacao",
+    "enunciado": "Entre as responsabilidades definidas pela ANTT, cabe ao EXPEDIDOR da carga:",
+    "alternativas": [
+      "Classificar o produto, providenciar a documentação e a correta rotulagem antes do embarque",
+      "Dirigir o veículo durante toda a viagem",
+      "Fiscalizar o trânsito nas rodovias",
+      "Pagar as multas do condutor"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O expedidor é quem classifica o produto, fornece a ficha de emergência, a documentação e assegura a rotulagem e o acondicionamento adequados antes de entregar a carga.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e32",
+    "materia": "legislacao",
+    "enunciado": "Ainda sobre as responsabilidades da ANTT, cabe ao TRANSPORTADOR:",
+    "alternativas": [
+      "Emitir a nota fiscal de venda ao consumidor final",
+      "Classificar quimicamente o produto",
+      "Fornecer veículo adequado, equipamentos de segurança e condutor habilitado",
+      "Definir o preço do produto no mercado"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O transportador deve disponibilizar veículo em boas condições, equipamentos de emergência, sinalização e condutor devidamente habilitado e treinado (MOPP).",
+    "isFree": false
+  },
+  {
+    "id": "leg-e33",
+    "materia": "legislacao",
+    "enunciado": "Durante a viagem com produto perigoso, a responsabilidade pela sinalização correta, pela conservação dos documentos e pela condução segura é, principalmente, do:",
+    "alternativas": [
+      "Destinatário da carga",
+      "Condutor do veículo",
+      "Órgão ambiental",
+      "Pedestre na via"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Durante o transporte, cabe ao condutor manter a sinalização e a documentação em ordem e conduzir com segurança, cumprindo as regras da carga perigosa.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e34",
+    "materia": "legislacao",
+    "enunciado": "O estacionamento de veículo transportando produto perigoso próximo a hospitais, escolas e áreas densamente povoadas é:",
+    "alternativas": [
+      "Proibido, pelo risco em caso de vazamento ou incêndio",
+      "Permitido, desde que por menos de uma hora",
+      "Obrigatório, para facilitar o socorro",
+      "Livre, sem qualquer restrição"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "É proibido estacionar a carga perigosa perto de hospitais, escolas e aglomerações, pois um vazamento ou incêndio atingiria muitas pessoas vulneráveis.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e35",
+    "materia": "legislacao",
+    "enunciado": "É igualmente vedado estacionar ou permanecer parado com a carga perigosa dentro ou próximo de:",
+    "alternativas": [
+      "Postos de pesagem autorizados",
+      "Pátios próprios da transportadora",
+      "Áreas de descarga licenciadas",
+      "Túneis, pontes e viadutos"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "Túneis, pontes e viadutos são locais críticos: um acidente ali dificulta a fuga e o socorro e amplia os danos, por isso parar neles com produto perigoso é proibido.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e36",
+    "materia": "legislacao",
+    "enunciado": "Quando a legislação exige escolta e itinerário definido para determinadas cargas perigosas, o objetivo é:",
+    "alternativas": [
+      "Reduzir o valor do frete",
+      "Permitir maior velocidade ao comboio",
+      "Dispensar a ficha de emergência",
+      "Controlar o percurso e aumentar a segurança da população e do meio ambiente"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A escolta e o itinerário pré-definido permitem controlar o trajeto, evitar áreas sensíveis e agir rápido em emergências, protegendo pessoas e meio ambiente.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e37",
+    "materia": "legislacao",
+    "enunciado": "A emissão excessiva de fumaça preta pelo escapamento de um caminhão a diesel:",
+    "alternativas": [
+      "É permitida em veículos pesados",
+      "Indica apenas potência do motor, sem irregularidade",
+      "Só é problema em áreas rurais",
+      "Configura infração ambiental e de trânsito por poluição acima do limite"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A fumaça preta acima dos limites indica combustão deficiente e poluição; é infração de trânsito e ambiental, exigindo regulagem ou manutenção do motor.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e38",
+    "materia": "legislacao",
+    "enunciado": "O descarte irregular de embalagens e resíduos de produtos perigosos no meio ambiente pode gerar para o responsável:",
+    "alternativas": [
+      "Apenas uma advertência verbal",
+      "Nenhuma consequência, se a quantidade for pequena",
+      "Isenção, desde que avise a prefeitura depois",
+      "Responsabilização administrativa, civil e penal por dano ambiental"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "O descarte irregular caracteriza crime ambiental e pode gerar responsabilização nas esferas administrativa, civil e penal, além da obrigação de reparar o dano.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e39",
+    "materia": "legislacao",
+    "enunciado": "Em um acidente com vazamento que contamina o solo e um curso d'água, a responsabilidade pela recuperação ambiental:",
+    "alternativas": [
+      "É exclusiva do governo municipal",
+      "Não existe, pois foi um acidente",
+      "Recai sobre os responsáveis pela carga, que devem reparar o dano",
+      "Cabe apenas ao pedestre que avistou o vazamento"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A legislação ambiental adota a responsabilidade objetiva: quem causa o dano, incluindo transportador e demais responsáveis pela carga, deve repará-lo, mesmo sem culpa direta.",
+    "isFree": false
+  },
+  {
+    "id": "leg-e40",
+    "materia": "legislacao",
+    "enunciado": "Quanto ao número de questões da prova teórica oficial do DETRAN para o MOPP e ao mínimo para aprovação, é correto afirmar:",
+    "alternativas": [
+      "São 20 questões e basta acertar 10",
+      "São 50 questões e é preciso acertar 45",
+      "São 40 questões e é preciso acertar 30",
+      "São 30 questões e é preciso acertar no mínimo 20"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A prova oficial tem 30 questões e exige no mínimo 20 acertos para a aprovação, cerca de 67% de aproveitamento.",
+    "isFree": false
   }
 ]
