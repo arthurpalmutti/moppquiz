@@ -9,7 +9,7 @@ import { usePaywall } from '@/components/PaywallProvider';
 import { FONTE_SUBTITULO, FONTE_TITULO } from '@/src/app/_layout';
 import { loadPlacas, loadQuestoes } from '@/lib/quiz';
 import { calcularProntidao } from '@/lib/readiness';
-import { useTheme } from '@/lib/theme';
+import { useTheme, type Colors } from '@/lib/theme';
 import {
   getErros,
   getGuiasLidos,
@@ -86,36 +86,43 @@ function estadoInicial(): DadosHome {
 // aqui mapeamos SOMENTE o texto do badge pelos limiares do spec.
 type BadgeProntidao = {
   rotulo: string;
-  // Classe de cor de texto/fundo do badge.
+  // Cores já resolvidas (texto e fundo suave) para o tema atual.
   texto: string;
   fundo: string;
 };
 
-function badgeProntidao(percentual: number): BadgeProntidao {
+// Devolve texto + fundo suave (~15% do semântico) a partir das cores do tema.
+// Mantém os limiares 40/67 do spec inalterados.
+function badgeProntidao(
+  percentual: number,
+  colors: Colors,
+  isDark: boolean,
+): BadgeProntidao {
+  const alpha = isDark ? '26' : '26'; // ~15% em hex (0x26 = 38/255).
   if (percentual < 40) {
     return {
       rotulo: 'Risco alto de reprovação',
-      texto: 'text-risk dark:text-risk-dark',
-      fundo: 'bg-risk/15 dark:bg-risk-dark/15',
+      texto: colors.danger,
+      fundo: `${colors.danger}${alpha}`,
     };
   }
   if (percentual < 67) {
     return {
       rotulo: 'Abaixo do mínimo da prova',
-      texto: 'text-warn dark:text-warn-dark',
-      fundo: 'bg-warn/15 dark:bg-warn-dark/15',
+      texto: colors.warn,
+      fundo: `${colors.warn}${alpha}`,
     };
   }
   return {
     rotulo: 'No nível de aprovação',
-    texto: 'text-safe dark:text-safe-dark',
-    fundo: 'bg-safe/15 dark:bg-safe-dark/15',
+    texto: colors.success,
+    fundo: `${colors.success}${alpha}`,
   };
 }
 
 export default function InicioScreen() {
   const { isPro, abrirPaywall } = usePaywall();
-  const { tema, alternar } = useTheme();
+  const { colors, isDark, toggleTheme } = useTheme();
   const [dados, setDados] = useState<DadosHome>(estadoInicial);
 
   // Recarrega tudo sempre que a tela recebe foco (após simulados/placas/guia).
@@ -205,7 +212,7 @@ export default function InicioScreen() {
   );
 
   const { prontidao } = dados;
-  const badge = badgeProntidao(prontidao.percentual);
+  const badge = badgeProntidao(prontidao.percentual, colors, isDark);
 
   const abrirRevisarErros = () => {
     if (isPro) {
@@ -224,7 +231,8 @@ export default function InicioScreen() {
   return (
     <View className="flex-1 bg-grafite">
       <ScrollView
-        className="flex-1 bg-canvas dark:bg-canvas-dark"
+        className="flex-1"
+        style={{ backgroundColor: colors.bg }}
         contentContainerStyle={{ paddingBottom: 28 }}
       >
         {/* HERO grafite (sempre escuro, mesmo no modo claro), integrado ao
@@ -241,14 +249,12 @@ export default function InicioScreen() {
               </Text>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={
-                  tema === 'dark' ? 'Modo Dia' : 'Modo Noite'
-                }
-                onPress={alternar}
+                accessibilityLabel={isDark ? 'Modo Dia' : 'Modo Noite'}
+                onPress={toggleTheme}
                 className="h-11 w-11 items-center justify-center rounded-full bg-white/10 active:opacity-70"
               >
                 <Ionicons
-                  name={tema === 'dark' ? 'sunny' : 'moon'}
+                  name={isDark ? 'sunny' : 'moon'}
                   color="#F8FAFC"
                   size={22}
                 />
@@ -283,8 +289,14 @@ export default function InicioScreen() {
                 </Text>
               </View>
 
-              <View className={`self-start rounded-full px-3 py-1 ${badge.fundo}`}>
-                <Text className={`text-xs font-bold ${badge.texto}`}>
+              <View
+                className="self-start rounded-full px-3 py-1"
+                style={{ backgroundColor: badge.fundo }}
+              >
+                <Text
+                  className="text-xs font-bold"
+                  style={{ color: badge.texto }}
+                >
                   {badge.rotulo}
                 </Text>
               </View>
@@ -314,8 +326,8 @@ export default function InicioScreen() {
             accessibilityRole="button"
             accessibilityLabel="Começar treino rápido (10 perguntas)"
             onPress={() => router.push('/quiz/rapido')}
-            style={{ minHeight: 54 }}
-            className="w-full flex-row items-center justify-center gap-2 rounded-2xl bg-mopp px-6 py-4 active:opacity-90 dark:bg-mopp-hi"
+            style={{ minHeight: 54, backgroundColor: colors.accent }}
+            className="w-full flex-row items-center justify-center gap-2 rounded-2xl px-6 py-4 active:opacity-90"
           >
             <Ionicons name="flash" color="#FFFFFF" size={22} />
             <Text className="text-center text-lg font-bold text-white">
@@ -329,41 +341,71 @@ export default function InicioScreen() {
               accessibilityRole="button"
               accessibilityLabel="Refazer só o que errei"
               onPress={abrirRevisarErros}
-              className="gap-3 rounded-2xl border border-l-4 border-cardBorder border-l-risk bg-card p-5 active:opacity-80 dark:border-cardBorder-dark dark:border-l-risk-dark dark:bg-card-dark"
+              className="gap-3 rounded-2xl border border-l-4 p-5 active:opacity-80"
+              style={{
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+                borderLeftColor: colors.danger,
+              }}
             >
               <View className="gap-1">
-                <Text className="text-base font-bold text-ink dark:text-ink-darkmode">
+                <Text
+                  className="text-base font-bold"
+                  style={{ color: colors.text }}
+                >
                   {dados.erros} pergunta{dados.erros > 1 ? 's' : ''} que você
                   errou
                 </Text>
-                <Text className="text-sm text-inkMuted dark:text-inkMuted-dark">
+                <Text
+                  className="text-sm"
+                  style={{ color: colors.textSecondary }}
+                >
                   Na prova, errar mais de 10 reprova. Refaça só seus erros até
                   zerar.
                 </Text>
               </View>
               <View className="flex-row items-center justify-between gap-2">
-                <Text className="font-bold text-mopp dark:text-mopp-hi">
+                <Text className="font-bold" style={{ color: colors.accent }}>
                   Refazer só o que errei
                 </Text>
                 {!isPro ? (
-                  <View className="shrink-0 rounded-full bg-warn/15 px-3 py-1 dark:bg-warn-dark/15">
-                    <Text className="text-xs font-bold text-warn dark:text-warn-dark">
+                  <View
+                    className="shrink-0 rounded-full px-3 py-1"
+                    style={{ backgroundColor: `${colors.warn}26` }}
+                  >
+                    <Text
+                      className="text-xs font-bold"
+                      style={{ color: colors.warn }}
+                    >
                       COMPLETO
                     </Text>
                   </View>
                 ) : (
                   <Ionicons
                     name="chevron-forward"
-                    color={tema === 'dark' ? '#94A3B8' : '#475569'}
+                    color={colors.textSecondary}
                     size={22}
                   />
                 )}
               </View>
             </Pressable>
           ) : (
-            <View className="flex-row items-center gap-3 rounded-2xl border border-cardBorder bg-card p-5 dark:border-cardBorder-dark dark:bg-card-dark">
-              <Ionicons name="checkmark-circle" color="#16A34A" size={24} />
-              <Text className="flex-1 text-base font-semibold text-ink dark:text-ink-darkmode">
+            <View
+              className="flex-row items-center gap-3 rounded-2xl border p-5"
+              style={{
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              }}
+            >
+              <Ionicons
+                name="checkmark-circle"
+                color={colors.success}
+                size={24}
+              />
+              <Text
+                className="flex-1 text-base font-semibold"
+                style={{ color: colors.text }}
+              >
                 Nenhum erro pendente. Faça um simulado para treinar mais.
               </Text>
             </View>
@@ -372,8 +414,8 @@ export default function InicioScreen() {
           {/* Módulos da prova: 4 ModuloCards. */}
           <View className="gap-3">
             <Text
-              style={{ fontFamily: FONTE_SUBTITULO }}
-              className="text-xl text-ink dark:text-ink-darkmode"
+              style={{ fontFamily: FONTE_SUBTITULO, color: colors.text }}
+              className="text-xl"
             >
               Módulos da prova
             </Text>
@@ -408,13 +450,20 @@ export default function InicioScreen() {
               accessibilityRole="button"
               accessibilityLabel="Sinalização"
               onPress={() => router.push('/placas')}
-              className="min-h-[56px] flex-1 gap-1 rounded-2xl border border-cardBorder bg-card p-4 active:opacity-80 dark:border-cardBorder-dark dark:bg-card-dark"
+              className="min-h-[56px] flex-1 gap-1 rounded-2xl border p-4 active:opacity-80"
+              style={{
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              }}
             >
-              <Ionicons name="warning" color="#EA580C" size={24} />
-              <Text className="text-base font-bold text-ink dark:text-ink-darkmode">
+              <Ionicons name="warning" color={colors.accent} size={24} />
+              <Text
+                className="text-base font-bold"
+                style={{ color: colors.text }}
+              >
                 Sinalização
               </Text>
-              <Text className="text-sm text-inkMuted dark:text-inkMuted-dark">
+              <Text className="text-sm" style={{ color: colors.textSecondary }}>
                 {dados.placasMemorizadas}/{dados.totalPlacas} dominados
               </Text>
             </Pressable>
@@ -422,13 +471,20 @@ export default function InicioScreen() {
               accessibilityRole="button"
               accessibilityLabel="Guia Rápido"
               onPress={() => router.push('/guia')}
-              className="min-h-[56px] flex-1 gap-1 rounded-2xl border border-cardBorder bg-card p-4 active:opacity-80 dark:border-cardBorder-dark dark:bg-card-dark"
+              className="min-h-[56px] flex-1 gap-1 rounded-2xl border p-4 active:opacity-80"
+              style={{
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              }}
             >
-              <Ionicons name="book" color="#EA580C" size={24} />
-              <Text className="text-base font-bold text-ink dark:text-ink-darkmode">
+              <Ionicons name="book" color={colors.accent} size={24} />
+              <Text
+                className="text-base font-bold"
+                style={{ color: colors.text }}
+              >
                 Guia Rápido
               </Text>
-              <Text className="text-sm text-inkMuted dark:text-inkMuted-dark">
+              <Text className="text-sm" style={{ color: colors.textSecondary }}>
                 {dados.guiasLidos}/{TOTAL_GUIAS} lidos
               </Text>
             </Pressable>
@@ -440,16 +496,23 @@ export default function InicioScreen() {
               accessibilityRole="button"
               accessibilityLabel="Liberar acesso completo"
               onPress={() => abrirPaywall('default')}
-              className="flex-row items-center gap-3 rounded-2xl border border-cardBorder bg-card p-4 active:opacity-80 dark:border-cardBorder-dark dark:bg-card-dark"
+              className="flex-row items-center gap-3 rounded-2xl border p-4 active:opacity-80"
+              style={{
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              }}
             >
-              <Ionicons name="lock-open" color="#EA580C" size={22} />
-              <Text className="flex-1 text-sm font-semibold text-ink dark:text-ink-darkmode">
+              <Ionicons name="lock-open" color={colors.accent} size={22} />
+              <Text
+                className="flex-1 text-sm font-semibold"
+                style={{ color: colors.text }}
+              >
                 Não vá para a prova no escuro — Acesso Completo por R$ 19,90
                 (pagamento único · aceita PIX)
               </Text>
               <Ionicons
                 name="chevron-forward"
-                color={tema === 'dark' ? '#94A3B8' : '#475569'}
+                color={colors.textSecondary}
                 size={20}
               />
             </Pressable>

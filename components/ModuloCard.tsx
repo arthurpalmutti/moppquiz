@@ -16,6 +16,7 @@ import { Ionicons } from '@expo/vector-icons';
 import type { ComponentProps } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
+import { useTheme } from '@/lib/theme';
 import type { Materia } from '@/types';
 
 // Ícone Ionicons + cor de fundo do quadrado por matéria (sem lucide).
@@ -58,16 +59,21 @@ export function ModuloCard({
   tag,
   onPress,
 }: ModuloCardProps) {
+  const { colors, isDark } = useTheme();
   const visual = VISUAL_MATERIA[materia];
   const pct = Math.max(0, Math.min(100, Math.round(percentual)));
   const rotuloPct = respondidas > 0 ? `${pct}%` : '—';
+
+  // Fundo suave da tag (antes `bg-safe/10`): verde do tema a ~12% de opacidade.
+  const tagFundo = isDark ? 'rgba(34,197,94,0.12)' : 'rgba(22,163,74,0.1)';
 
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={titulo}
       onPress={onPress}
-      className="gap-3 rounded-2xl border border-cardBorder bg-card p-4 active:opacity-80 dark:border-cardBorder-dark dark:bg-card-dark"
+      className="gap-3 rounded-2xl border p-4 active:opacity-80"
+      style={{ backgroundColor: colors.surface, borderColor: colors.border }}
     >
       {/* TOPO: quadrado 44x44 + bloco de texto flex-1 min-w-0. */}
       <View className="flex-row items-center gap-3">
@@ -80,13 +86,15 @@ export function ModuloCard({
         <View className="min-w-0 flex-1">
           <Text
             numberOfLines={2}
-            className="text-base font-bold text-ink dark:text-ink-darkmode"
+            className="text-base font-bold"
+            style={{ color: colors.text }}
           >
             {titulo}
           </Text>
           <Text
             numberOfLines={1}
-            className="text-sm text-inkMuted dark:text-inkMuted-dark"
+            className="text-sm"
+            style={{ color: colors.textSecondary }}
           >
             {subtitulo}
           </Text>
@@ -94,10 +102,13 @@ export function ModuloCard({
       </View>
 
       {/* MEIO: barra de progresso 100% largura. */}
-      <View className="h-2 w-full overflow-hidden rounded-full bg-cardBorder dark:bg-cardBorder-dark">
+      <View
+        className="h-2 w-full overflow-hidden rounded-full"
+        style={{ backgroundColor: colors.border }}
+      >
         <View
-          className="h-full rounded-full bg-mopp dark:bg-mopp-hi"
-          style={{ width: `${Math.max(pct, 2)}%` }}
+          className="h-full rounded-full"
+          style={{ width: `${Math.max(pct, 2)}%`, backgroundColor: colors.accent }}
         />
       </View>
 
@@ -105,13 +116,20 @@ export function ModuloCard({
       <View className="flex-row items-center justify-between gap-2">
         <Text
           numberOfLines={1}
-          className="flex-1 text-sm text-inkMuted dark:text-inkMuted-dark"
+          className="flex-1 text-sm"
+          style={{ color: colors.textSecondary }}
         >
           {rotuloPct} · {total} perguntas
         </Text>
         {tag ? (
-          <View className="shrink-0 rounded-full bg-safe/10 px-3 py-1 dark:bg-safe-dark/10">
-            <Text className="text-xs font-bold text-safe dark:text-safe-dark">
+          <View
+            className="shrink-0 rounded-full px-3 py-1"
+            style={{ backgroundColor: tagFundo }}
+          >
+            <Text
+              className="text-xs font-bold"
+              style={{ color: colors.success }}
+            >
               {tag}
             </Text>
           </View>

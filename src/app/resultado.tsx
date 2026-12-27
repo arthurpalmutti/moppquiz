@@ -18,6 +18,7 @@ import { usePaywall } from '@/components/PaywallProvider';
 import { aprovadoNoSimulado, loadQuestoes } from '@/lib/quiz';
 import { useCompartilharImagem } from '@/lib/share';
 import { getHistorico } from '@/lib/storage';
+import { useTheme } from '@/lib/theme';
 import type {
   Materia,
   ModoSimulado,
@@ -61,6 +62,7 @@ export default function ResultadoScreen() {
     amostraMateria?: string;
   }>();
   const { abrirPaywall, isPro } = usePaywall();
+  const { colors } = useTheme();
   const [carregando, setCarregando] = useState(true);
   const [resultado, setResultado] = useState<ResultadoSimulado | null>(null);
   // Lista de questões erradas começa recolhida para não empurrar as ações.
@@ -105,9 +107,10 @@ export default function ResultadoScreen() {
     return (
       <SafeAreaView
         edges={['bottom']}
-        className="flex-1 items-center justify-center bg-canvas dark:bg-canvas-dark"
+        className="flex-1 items-center justify-center"
+        style={{ backgroundColor: colors.bg }}
       >
-        <ActivityIndicator size="large" color="#EA580C" />
+        <ActivityIndicator size="large" color={colors.accent} />
       </SafeAreaView>
     );
   }
@@ -116,9 +119,13 @@ export default function ResultadoScreen() {
     return (
       <SafeAreaView
         edges={['bottom']}
-        className="flex-1 items-center justify-center bg-canvas px-6 dark:bg-canvas-dark"
+        className="flex-1 items-center justify-center px-6"
+        style={{ backgroundColor: colors.bg }}
       >
-        <Text className="text-center text-lg text-inkMuted dark:text-inkMuted-dark">
+        <Text
+          className="text-center text-lg"
+          style={{ color: colors.textSecondary }}
+        >
           Não foi possível carregar o resultado.
         </Text>
         <View className="mt-6 w-full">
@@ -151,16 +158,21 @@ export default function ResultadoScreen() {
     : 0;
 
   return (
-    <SafeAreaView edges={['bottom']} className="flex-1 bg-canvas dark:bg-canvas-dark">
+    <SafeAreaView
+      edges={['bottom']}
+      className="flex-1"
+      style={{ backgroundColor: colors.bg }}
+    >
       <ScrollView
         contentContainerClassName="gap-5 px-5 py-6"
         contentContainerStyle={{ paddingTop: 16, paddingBottom: 24 }}
       >
         {/* Placar + badge do critério oficial (20 de 30 ~67%). */}
         <View
-          className={`items-center gap-2 rounded-2xl p-6 ${
-            aprovado ? 'bg-safe dark:bg-safe-dark' : 'bg-risk dark:bg-risk-dark'
-          }`}
+          className="items-center gap-2 rounded-2xl p-6"
+          style={{
+            backgroundColor: aprovado ? colors.success : colors.danger,
+          }}
         >
           <Text className="text-5xl font-bold text-white">{percentual}%</Text>
           <Text className="text-base text-white">
@@ -182,8 +194,17 @@ export default function ResultadoScreen() {
         </View>
 
         {/* Dica do critério oficial de aprovação. */}
-        <View className="rounded-2xl border border-cardBorder bg-card px-4 py-3 dark:border-cardBorder-dark dark:bg-card-dark">
-          <Text className="text-sm leading-5 text-inkMuted dark:text-inkMuted-dark">
+        <View
+          className="rounded-2xl border px-4 py-3"
+          style={{
+            backgroundColor: colors.surface,
+            borderColor: colors.border,
+          }}
+        >
+          <Text
+            className="text-sm leading-5"
+            style={{ color: colors.textSecondary }}
+          >
             {DICA_APROVACAO}
           </Text>
         </View>
@@ -209,8 +230,17 @@ export default function ResultadoScreen() {
         {/* Cartão contextual da amostra grátis de matéria: tem prioridade sobre
             o cartão genérico (não empilha dois cartões de conversão). */}
         {materiaAmostra ? (
-          <View className="gap-3 rounded-2xl border-2 border-mopp bg-card p-5 dark:border-mopp-hi dark:bg-card-dark">
-            <Text className="text-base leading-6 text-ink dark:text-ink-darkmode">
+          <View
+            className="gap-3 rounded-2xl border-2 p-5"
+            style={{
+              backgroundColor: colors.surface,
+              borderColor: colors.accent,
+            }}
+          >
+            <Text
+              className="text-base leading-6"
+              style={{ color: colors.text }}
+            >
               Você testou só 3 de {totalDaMateria} perguntas deste módulo. A
               prova cobra o conteúdo inteiro — libere o Acesso Completo para não
               arriscar reprovar.
@@ -229,8 +259,17 @@ export default function ResultadoScreen() {
         ) : !isPro ? (
           /* Cartão de conversão genérico: só para quem não é Pro, abaixo do
              placar e sem bloquear a visualização do resultado. */
-          <View className="gap-3 rounded-2xl border-2 border-mopp bg-card p-5 dark:border-mopp-hi dark:bg-card-dark">
-            <Text className="text-base leading-6 text-ink dark:text-ink-darkmode">
+          <View
+            className="gap-3 rounded-2xl border-2 p-5"
+            style={{
+              backgroundColor: colors.surface,
+              borderColor: colors.accent,
+            }}
+          >
+            <Text
+              className="text-base leading-6"
+              style={{ color: colors.text }}
+            >
               {aprovado
                 ? 'Ótimo começo! Agora teste no banco completo com todas as 4 matérias e placas ONU para garantir sua aprovação.'
                 : `Você errou ${qtdErros} ${
@@ -251,7 +290,7 @@ export default function ResultadoScreen() {
               qtdErros === 1 ? 'questão que errei' : 'questões que errei'
             }`}
             variante="secundario"
-            icone={<Ionicons name="refresh" color="#EA580C" size={22} />}
+            icone={<Ionicons name="refresh" color={colors.accent} size={22} />}
             onPress={() => {
               if (!isPro) {
                 abrirPaywall('revisao_erros');
@@ -269,14 +308,21 @@ export default function ResultadoScreen() {
               accessibilityRole="button"
               accessibilityLabel="Ver questões que errei"
               onPress={() => setListaAberta((v) => !v)}
-              className="min-h-[52px] flex-row items-center justify-between rounded-2xl border-2 border-cardBorder bg-card px-5 py-4 active:opacity-90 dark:border-cardBorder-dark dark:bg-card-dark"
+              className="min-h-[52px] flex-row items-center justify-between rounded-2xl border-2 px-5 py-4 active:opacity-90"
+              style={{
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              }}
             >
-              <Text className="text-base font-bold text-ink dark:text-ink-darkmode">
+              <Text
+                className="text-base font-bold"
+                style={{ color: colors.text }}
+              >
                 Questões que errei ({qtdErros})
               </Text>
               <Ionicons
                 name={listaAberta ? 'chevron-up' : 'chevron-down'}
-                color="#94A3B8"
+                color={colors.textSecondary}
                 size={22}
               />
             </Pressable>
@@ -294,29 +340,45 @@ export default function ResultadoScreen() {
                   return (
                     <View
                       key={resposta.questaoId}
-                      className="gap-3 rounded-2xl border-2 border-cardBorder bg-card p-4 dark:border-cardBorder-dark dark:bg-card-dark"
+                      className="gap-3 rounded-2xl border-2 p-4"
+                      style={{
+                        backgroundColor: colors.surface,
+                        borderColor: colors.border,
+                      }}
                     >
                       {questao.visual ? (
                         <QuestaoVisualCard visual={questao.visual} compacto />
                       ) : null}
 
                       <View className="flex-row items-start gap-2">
-                        <Text className="text-sm font-bold text-inkMuted dark:text-inkMuted-dark">
+                        <Text
+                          className="text-sm font-bold"
+                          style={{ color: colors.textSecondary }}
+                        >
                           {idx + 1}.
                         </Text>
-                        <Text className="flex-1 text-base font-semibold text-ink dark:text-ink-darkmode">
+                        <Text
+                          className="flex-1 text-base font-semibold"
+                          style={{ color: colors.text }}
+                        >
                           {questao.enunciado}
                         </Text>
                       </View>
 
-                      <View className="rounded-xl bg-risk px-3 py-2 dark:bg-risk-dark">
+                      <View
+                        className="rounded-xl px-3 py-2"
+                        style={{ backgroundColor: colors.danger }}
+                      >
                         <Text className="text-sm font-semibold text-white">
                           Sua resposta: {LETRAS[resposta.escolhaIndex] ?? '?'}
                           {escolhaTexto ? ` — ${escolhaTexto}` : ''}
                         </Text>
                       </View>
 
-                      <View className="rounded-xl bg-safe px-3 py-2 dark:bg-safe-dark">
+                      <View
+                        className="rounded-xl px-3 py-2"
+                        style={{ backgroundColor: colors.success }}
+                      >
                         <Text className="text-sm font-semibold text-white">
                           Gabarito: {LETRAS[questao.corretaIndex] ?? '?'}
                           {gabaritoTexto ? ` — ${gabaritoTexto}` : ''}
@@ -324,10 +386,16 @@ export default function ResultadoScreen() {
                       </View>
 
                       <View className="gap-1">
-                        <Text className="text-sm font-bold text-ink dark:text-ink-darkmode">
+                        <Text
+                          className="text-sm font-bold"
+                          style={{ color: colors.text }}
+                        >
                           Explicação
                         </Text>
-                        <Text className="text-sm leading-5 text-inkMuted dark:text-inkMuted-dark">
+                        <Text
+                          className="text-sm leading-5"
+                          style={{ color: colors.textSecondary }}
+                        >
                           {questao.explicacao}
                         </Text>
                       </View>

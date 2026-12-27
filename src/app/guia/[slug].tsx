@@ -9,6 +9,7 @@ import { usePaywall } from '@/components/PaywallProvider';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { loadGuia } from '@/lib/quiz';
 import { marcarGuiaLido } from '@/lib/storage';
+import { useTheme } from '@/lib/theme';
 import type { Materia } from '@/types';
 
 // Cor oficial da caixa "Macete de Prova" pedida pela spec (amarelo suave).
@@ -32,22 +33,34 @@ function materiaBloqueada(materia: Materia | undefined): boolean {
 
 // Estado de "slug desconhecido": mensagem amigável + voltar.
 function EstadoVazio() {
+  const { colors } = useTheme();
   return (
-    <SafeAreaView edges={['bottom']} className="flex-1 bg-canvas dark:bg-canvas-dark">
+    <SafeAreaView
+      edges={['bottom']}
+      className="flex-1"
+      style={{ backgroundColor: colors.bg }}
+    >
       <Stack.Screen options={{ title: 'Guia' }} />
       <View className="flex-1 items-center justify-center gap-4 px-6">
-        <Ionicons name="book-outline" color="#475569" size={48} />
-        <Text className="text-center text-xl font-bold text-ink dark:text-ink-darkmode">
+        <Ionicons name="book-outline" color={colors.textSecondary} size={48} />
+        <Text
+          className="text-center text-xl font-bold"
+          style={{ color: colors.text }}
+        >
           Guia não encontrado
         </Text>
-        <Text className="text-center text-base text-inkMuted dark:text-inkMuted-dark">
+        <Text
+          className="text-center text-base"
+          style={{ color: colors.textSecondary }}
+        >
           Este módulo do Guia Rápido não existe ou foi movido.
         </Text>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Voltar para o Guia"
           onPress={() => router.back()}
-          className="min-h-[52px] items-center justify-center rounded-2xl bg-mopp px-6 dark:bg-mopp-hi"
+          className="min-h-[52px] items-center justify-center rounded-2xl px-6"
+          style={{ backgroundColor: colors.accent }}
         >
           <Text className="text-base font-bold text-white">Voltar</Text>
         </Pressable>
@@ -59,6 +72,7 @@ function EstadoVazio() {
 export default function GuiaLeitorScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const { isPro, abrirPaywall } = usePaywall();
+  const { colors } = useTheme();
 
   const modulo = useMemo(
     () => loadGuia().find((m) => m.slug === slug),
@@ -100,19 +114,24 @@ export default function GuiaLeitorScreen() {
   };
 
   return (
-    <SafeAreaView edges={['bottom']} className="flex-1 bg-canvas dark:bg-canvas-dark">
+    <SafeAreaView
+      edges={['bottom']}
+      className="flex-1"
+      style={{ backgroundColor: colors.bg }}
+    >
       {/* Título do header = título do módulo. */}
       <Stack.Screen options={{ title: modulo.titulo }} />
       <ScrollView
-        className="flex-1 bg-canvas dark:bg-canvas-dark"
+        className="flex-1"
+        style={{ backgroundColor: colors.bg }}
         contentContainerClassName="gap-6 px-5"
         contentContainerStyle={{ paddingTop: 16, paddingBottom: 28 }}
       >
         <View className="gap-1">
-          <Text className="text-2xl font-bold text-ink dark:text-ink-darkmode">
+          <Text className="text-2xl font-bold" style={{ color: colors.text }}>
             {modulo.titulo}
           </Text>
-          <Text className="text-base text-inkMuted dark:text-inkMuted-dark">
+          <Text className="text-base" style={{ color: colors.textSecondary }}>
             {modulo.descricao}
           </Text>
         </View>
@@ -124,17 +143,32 @@ export default function GuiaLeitorScreen() {
           return (
             <View
               key={`${modulo.slug}-${idx}`}
-              className="gap-3 rounded-2xl border-2 border-cardBorder bg-card p-5 dark:border-cardBorder-dark dark:bg-card-dark"
+              className="gap-3 rounded-2xl border-2 p-5"
+              style={{
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              }}
             >
-              <Text className="text-lg font-bold text-ink dark:text-ink-darkmode">
+              <Text
+                className="text-lg font-bold"
+                style={{ color: colors.text }}
+              >
                 {card.titulo}
               </Text>
 
               <View className="gap-2">
                 {card.bullets.map((bullet, bIdx) => (
                   <View key={bIdx} className="flex-row gap-2">
-                    <Text className="text-base text-mopp dark:text-mopp-hi">•</Text>
-                    <Text className="flex-1 text-base leading-6 text-ink dark:text-ink-darkmode">
+                    <Text
+                      className="text-base"
+                      style={{ color: colors.accent }}
+                    >
+                      •
+                    </Text>
+                    <Text
+                      className="flex-1 text-base leading-6"
+                      style={{ color: colors.text }}
+                    >
                       {bullet}
                     </Text>
                   </View>
@@ -185,14 +219,26 @@ export default function GuiaLeitorScreen() {
 
         {/* Convite suave de conversão: aparece após o Card 1 na degustação. */}
         {degustacao && cardsRestantes > 0 ? (
-          <View className="gap-3 rounded-2xl border-2 border-mopp bg-card p-5 dark:border-mopp-hi dark:bg-card-dark">
+          <View
+            className="gap-3 rounded-2xl border-2 p-5"
+            style={{
+              backgroundColor: colors.surface,
+              borderColor: colors.accent,
+            }}
+          >
             <View className="flex-row items-center gap-3">
-              <Ionicons name="bulb" color="#EA580C" size={24} />
-              <Text className="flex-1 text-base font-bold text-ink dark:text-ink-darkmode">
+              <Ionicons name="bulb" color={colors.accent} size={24} />
+              <Text
+                className="flex-1 text-base font-bold"
+                style={{ color: colors.text }}
+              >
                 Mais {cardsRestantes} cards de macetes neste guia
               </Text>
             </View>
-            <Text className="text-sm leading-5 text-inkMuted dark:text-inkMuted-dark">
+            <Text
+              className="text-sm leading-5"
+              style={{ color: colors.textSecondary }}
+            >
               Libere o Guia Rápido completo e estude todos os macetes de prova
               deste módulo.
             </Text>
@@ -211,21 +257,25 @@ export default function GuiaLeitorScreen() {
             accessibilityLabel="Marcar guia como lido"
             onPress={marcarComoLido}
             disabled={lido}
-            className={`min-h-[52px] flex-row items-center justify-center gap-2 rounded-2xl px-6 ${
+            className="min-h-[52px] flex-row items-center justify-center gap-2 rounded-2xl px-6"
+            style={
               lido
-                ? 'bg-safe dark:bg-safe-dark'
-                : 'border-2 border-safe bg-card dark:border-safe-dark dark:bg-card-dark'
-            }`}
+                ? { backgroundColor: colors.success }
+                : {
+                    borderWidth: 2,
+                    borderColor: colors.success,
+                    backgroundColor: colors.surface,
+                  }
+            }
           >
             <Ionicons
               name={lido ? 'checkmark-circle' : 'checkmark'}
-              color={lido ? '#FFFFFF' : '#16A34A'}
+              color={lido ? '#FFFFFF' : colors.success}
               size={22}
             />
             <Text
-              className={`text-base font-bold ${
-                lido ? 'text-white' : 'text-safe dark:text-safe-dark'
-              }`}
+              className="text-base font-bold"
+              style={{ color: lido ? '#FFFFFF' : colors.success }}
             >
               {lido ? 'Guia marcado como lido' : 'Marcar guia como lido ✓'}
             </Text>
@@ -236,7 +286,8 @@ export default function GuiaLeitorScreen() {
               accessibilityRole="button"
               accessibilityLabel="Treinar questões dessa matéria"
               onPress={treinarMateria}
-              className="min-h-[52px] flex-row items-center justify-center gap-2 rounded-2xl bg-mopp px-6 active:opacity-90 dark:bg-mopp-hi"
+              className="min-h-[52px] flex-row items-center justify-center gap-2 rounded-2xl px-6 active:opacity-90"
+              style={{ backgroundColor: colors.accent }}
             >
               <Ionicons name="barbell" color="#FFFFFF" size={22} />
               <Text className="text-base font-bold text-white">

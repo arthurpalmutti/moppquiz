@@ -1,5 +1,7 @@
 import { Pressable, Text, View } from 'react-native';
 
+import { useTheme } from '@/lib/theme';
+
 type OptionButtonProps = {
   /** Texto da alternativa. */
   texto: string;
@@ -19,6 +21,7 @@ type OptionButtonProps = {
  * Alternativa grande e tappável de uma questão.
  * Após responder, mostra feedback de cor: verde para a correta e vermelho
  * para a escolha errada do usuário. Alto contraste, texto em pt-BR.
+ * Cores vêm de useTheme() (re-renderiza ao alternar o tema).
  */
 export function OptionButton({
   texto,
@@ -28,28 +31,32 @@ export function OptionButton({
   correta,
   escolhida,
 }: OptionButtonProps) {
-  // Define as classes de cor conforme o estado pós-resposta.
-  let containerCor =
-    'bg-card border-cardBorder dark:bg-card-dark dark:border-cardBorder-dark';
-  let letraFundo = 'bg-canvas dark:bg-canvas-dark';
-  let letraTexto = 'text-ink dark:text-ink-darkmode';
-  let textoCor = 'text-ink dark:text-ink-darkmode';
+  const { colors } = useTheme();
+
+  // Define as cores conforme o estado pós-resposta.
+  let containerBg = colors.surface;
+  let containerBorder = colors.border;
+  let letraFundo = colors.bg;
+  let letraTexto = colors.text;
+  let textoCor = colors.text;
 
   if (respondida) {
     if (correta) {
-      containerCor = 'bg-safe border-safe dark:bg-safe-dark dark:border-safe-dark';
-      letraFundo = 'bg-white/25';
-      letraTexto = 'text-white';
-      textoCor = 'text-white';
+      containerBg = colors.success;
+      containerBorder = colors.success;
+      letraFundo = 'rgba(255,255,255,0.25)';
+      letraTexto = '#FFFFFF';
+      textoCor = '#FFFFFF';
     } else if (escolhida) {
-      containerCor = 'bg-risk border-risk dark:bg-risk-dark dark:border-risk-dark';
-      letraFundo = 'bg-white/25';
-      letraTexto = 'text-white';
-      textoCor = 'text-white';
+      containerBg = colors.danger;
+      containerBorder = colors.danger;
+      letraFundo = 'rgba(255,255,255,0.25)';
+      letraTexto = '#FFFFFF';
+      textoCor = '#FFFFFF';
     } else {
-      containerCor =
-        'bg-card border-cardBorder dark:bg-card-dark dark:border-cardBorder-dark';
-      textoCor = 'text-inkMuted dark:text-inkMuted-dark';
+      containerBg = colors.surface;
+      containerBorder = colors.border;
+      textoCor = colors.textSecondary;
     }
   }
 
@@ -60,14 +67,23 @@ export function OptionButton({
       accessibilityState={{ disabled: respondida, selected: escolhida }}
       disabled={respondida}
       onPress={onPress}
-      className={`min-h-[56px] flex-row items-center gap-3 rounded-2xl border-2 px-4 py-3 ${containerCor}`}
+      className="min-h-[56px] flex-row items-center gap-3 rounded-2xl border-2 px-4 py-3"
+      style={{ backgroundColor: containerBg, borderColor: containerBorder }}
     >
       <View
-        className={`h-9 w-9 items-center justify-center rounded-full ${letraFundo}`}
+        className="h-9 w-9 items-center justify-center rounded-full"
+        style={{ backgroundColor: letraFundo }}
       >
-        <Text className={`text-base font-bold ${letraTexto}`}>{letra}</Text>
+        <Text className="text-base font-bold" style={{ color: letraTexto }}>
+          {letra}
+        </Text>
       </View>
-      <Text className={`flex-1 text-base font-medium ${textoCor}`}>{texto}</Text>
+      <Text
+        className="flex-1 text-base font-medium"
+        style={{ color: textoCor }}
+      >
+        {texto}
+      </Text>
     </Pressable>
   );
 }

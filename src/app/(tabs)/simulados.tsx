@@ -57,10 +57,15 @@ type CartaoModo = {
 
 // Selo discreto 'COMPLETO' (nunca 'PRO') exibido no cartão Prova Completa
 // para o usuário gratuito. A varredura completa PRO->COMPLETO é a FEAT-003.
+// Lê o tema diretamente para acompanhar o toggle (sempre sob ThemeProvider).
 function SeloCompleto() {
+  const { colors } = useTheme();
   return (
-    <View className="rounded-full bg-warn/15 px-3 py-1 dark:bg-warn-dark/15">
-      <Text className="text-xs font-bold text-warn dark:text-warn-dark">
+    <View
+      className="rounded-full px-3 py-1"
+      style={{ backgroundColor: `${colors.warn}26` }}
+    >
+      <Text className="text-xs font-bold" style={{ color: colors.warn }}>
         COMPLETO
       </Text>
     </View>
@@ -69,8 +74,8 @@ function SeloCompleto() {
 
 export default function SimuladosScreen() {
   const { abrirPaywall, isPro } = usePaywall();
-  const { tema } = useTheme();
-  const corChevron = tema === 'dark' ? '#94A3B8' : '#475569';
+  const { colors } = useTheme();
+  const corChevron = colors.textSecondary;
 
   // Quantidade real do Rápido para este usuário (acervo gratuito quando !isPro).
   const qtdRapido = contarQuestoesRapido(loadQuestoes(), isPro);
@@ -150,25 +155,42 @@ export default function SimuladosScreen() {
   };
 
   return (
-    <SafeAreaView edges={['top']} className="flex-1 bg-canvas dark:bg-canvas-dark">
+    <SafeAreaView
+      edges={['top']}
+      className="flex-1"
+      style={{ backgroundColor: colors.bg }}
+    >
       <ScrollView
-        className="flex-1 bg-canvas dark:bg-canvas-dark"
+        className="flex-1"
+        style={{ backgroundColor: colors.bg }}
         contentContainerClassName="gap-6 px-5 py-6"
         contentContainerStyle={{ paddingBottom: 28 }}
       >
         <View className="gap-1">
-          <Text className="text-2xl font-bold text-ink dark:text-ink-darkmode">
+          <Text
+            className="text-2xl font-bold"
+            style={{ color: colors.text }}
+          >
             Simulados
           </Text>
-          <Text className="text-base text-inkMuted dark:text-inkMuted-dark">
+          <Text className="text-base" style={{ color: colors.textSecondary }}>
             Escolha um modo para começar a treinar.
           </Text>
         </View>
 
         {!isPro ? (
-          <View className="flex-row items-center gap-3 rounded-2xl border border-cardBorder bg-card p-4 dark:border-cardBorder-dark dark:bg-card-dark">
-            <Ionicons name="star-outline" color="#EA580C" size={22} />
-            <Text className="flex-1 text-sm text-inkMuted dark:text-inkMuted-dark">
+          <View
+            className="flex-row items-center gap-3 rounded-2xl border p-4"
+            style={{
+              backgroundColor: colors.surface,
+              borderColor: colors.border,
+            }}
+          >
+            <Ionicons name="star-outline" color={colors.accent} size={22} />
+            <Text
+              className="flex-1 text-sm"
+              style={{ color: colors.textSecondary }}
+            >
               Experimente uma amostra grátis de cada matéria. Libere o acesso
               completo para treinar todas as questões comentadas.
             </Text>
@@ -180,16 +202,26 @@ export default function SimuladosScreen() {
             accessibilityRole="button"
             accessibilityLabel={rapido.titulo}
             onPress={abrirRapido}
-            className="min-h-[56px] flex-row items-center gap-4 rounded-2xl border border-cardBorder bg-card p-5 active:opacity-80 dark:border-cardBorder-dark dark:bg-card-dark"
+            className="min-h-[56px] flex-row items-center gap-4 rounded-2xl border p-5 active:opacity-80"
+            style={{
+              backgroundColor: colors.surface,
+              borderColor: colors.border,
+            }}
           >
-            <View className="h-12 w-12 items-center justify-center rounded-full bg-mopp dark:bg-mopp-hi">
+            <View
+              className="h-12 w-12 items-center justify-center rounded-full"
+              style={{ backgroundColor: colors.accent }}
+            >
               <Ionicons name={rapido.icone} color="#FFFFFF" size={24} />
             </View>
             <View className="flex-1 gap-1">
-              <Text className="text-lg font-bold text-ink dark:text-ink-darkmode">
+              <Text
+                className="text-lg font-bold"
+                style={{ color: colors.text }}
+              >
                 {rapido.titulo}
               </Text>
-              <Text className="text-sm text-inkMuted dark:text-inkMuted-dark">
+              <Text className="text-sm" style={{ color: colors.textSecondary }}>
                 {rapido.descricao}
               </Text>
             </View>
@@ -202,19 +234,29 @@ export default function SimuladosScreen() {
             onPress={() => {
               void abrirCompleto();
             }}
-            className="min-h-[56px] flex-row items-center gap-4 rounded-2xl border border-cardBorder bg-card p-5 active:opacity-80 dark:border-cardBorder-dark dark:bg-card-dark"
+            className="min-h-[56px] flex-row items-center gap-4 rounded-2xl border p-5 active:opacity-80"
+            style={{
+              backgroundColor: colors.surface,
+              borderColor: colors.border,
+            }}
           >
-            <View className="h-12 w-12 items-center justify-center rounded-full bg-mopp dark:bg-mopp-hi">
+            <View
+              className="h-12 w-12 items-center justify-center rounded-full"
+              style={{ backgroundColor: colors.accent }}
+            >
               <Ionicons name={completo.icone} color="#FFFFFF" size={24} />
             </View>
             <View className="flex-1 gap-1">
               <View className="flex-row items-center gap-2">
-                <Text className="text-lg font-bold text-ink dark:text-ink-darkmode">
+                <Text
+                  className="text-lg font-bold"
+                  style={{ color: colors.text }}
+                >
                   {completo.titulo}
                 </Text>
                 {!isPro ? <SeloCompleto /> : null}
               </View>
-              <Text className="text-sm text-inkMuted dark:text-inkMuted-dark">
+              <Text className="text-sm" style={{ color: colors.textSecondary }}>
                 {completo.descricao}
               </Text>
             </View>
@@ -223,7 +265,7 @@ export default function SimuladosScreen() {
         </View>
 
         <View className="gap-3">
-          <Text className="text-xl font-bold text-ink dark:text-ink-darkmode">
+          <Text className="text-xl font-bold" style={{ color: colors.text }}>
             Por Matéria
           </Text>
           {MATERIAS.map((materia) => {

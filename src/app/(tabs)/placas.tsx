@@ -10,6 +10,7 @@ import { usePaywall } from '@/components/PaywallProvider';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { loadPlacas } from '@/lib/quiz';
 import { getPlacasMemorizadas } from '@/lib/storage';
+import { useTheme } from '@/lib/theme';
 
 type Filtro = 'todas' | 'rotulo' | 'painel';
 
@@ -23,6 +24,7 @@ const PILLS: { chave: Filtro; rotulo: string }[] = [
 
 export default function PlacasScreen() {
   const { isPro, abrirPaywall } = usePaywall();
+  const { colors } = useTheme();
   const placas = loadPlacas();
 
   const [filtro, setFiltro] = useState<Filtro>('todas');
@@ -71,30 +73,41 @@ export default function PlacasScreen() {
   const percentual = total > 0 ? Math.round((decoradas / total) * 100) : 0;
 
   return (
-    <SafeAreaView edges={['top']} className="flex-1 bg-canvas dark:bg-canvas-dark">
+    <SafeAreaView
+      edges={['top']}
+      className="flex-1"
+      style={{ backgroundColor: colors.bg }}
+    >
       <ScrollView
-        className="flex-1 bg-canvas dark:bg-canvas-dark"
+        className="flex-1"
+        style={{ backgroundColor: colors.bg }}
         contentContainerClassName="gap-5 px-5 py-6"
         contentContainerStyle={{ paddingBottom: 28 }}
       >
         <View className="gap-1">
-          <Text className="text-2xl font-bold text-ink dark:text-ink-darkmode">
+          <Text className="text-2xl font-bold" style={{ color: colors.text }}>
             Sinalização de Perigo
           </Text>
-          <Text className="text-base text-inkMuted dark:text-inkMuted-dark">
+          <Text className="text-base" style={{ color: colors.textSecondary }}>
             Toque num cartão para ver o significado e marque os que já domina.
           </Text>
         </View>
 
         {/* Barra de progresso discreta. */}
         <View className="gap-1">
-          <Text className="text-sm font-semibold text-inkMuted dark:text-inkMuted-dark">
+          <Text
+            className="text-sm font-semibold"
+            style={{ color: colors.textSecondary }}
+          >
             {decoradas} de {total} placas dominadas
           </Text>
-          <View className="h-2 w-full overflow-hidden rounded-full bg-cardBorder dark:bg-cardBorder-dark">
+          <View
+            className="h-2 w-full overflow-hidden rounded-full"
+            style={{ backgroundColor: colors.border }}
+          >
             <View
-              className="h-2 rounded-full bg-safe dark:bg-safe-dark"
-              style={{ width: `${percentual}%` }}
+              className="h-2 rounded-full"
+              style={{ width: `${percentual}%`, backgroundColor: colors.success }}
             />
           </View>
         </View>
@@ -110,16 +123,22 @@ export default function PlacasScreen() {
                 accessibilityState={{ selected: ativo }}
                 accessibilityLabel={`Filtrar: ${pill.rotulo}`}
                 onPress={() => setFiltro(pill.chave)}
-                className={`min-h-[40px] justify-center rounded-full px-4 py-2 ${
+                className="min-h-[40px] justify-center rounded-full border px-4 py-2"
+                style={
                   ativo
-                    ? 'bg-mopp dark:bg-mopp-hi'
-                    : 'border border-cardBorder bg-card dark:border-cardBorder-dark dark:bg-card-dark'
-                }`}
+                    ? {
+                        backgroundColor: colors.accent,
+                        borderColor: colors.accent,
+                      }
+                    : {
+                        backgroundColor: colors.surface,
+                        borderColor: colors.border,
+                      }
+                }
               >
                 <Text
-                  className={`text-sm font-bold ${
-                    ativo ? 'text-white' : 'text-ink dark:text-ink-darkmode'
-                  }`}
+                  className="text-sm font-bold"
+                  style={{ color: ativo ? '#FFFFFF' : colors.text }}
                 >
                   {pill.rotulo}
                 </Text>
@@ -143,14 +162,26 @@ export default function PlacasScreen() {
 
           {/* Bloco único de convite que substitui os cartões bloqueados. */}
           {qtdBloqueadas > 0 ? (
-            <View className="gap-3 rounded-2xl border-2 border-mopp bg-card p-5 dark:border-mopp-hi dark:bg-card-dark">
+            <View
+              className="gap-3 rounded-2xl border-2 p-5"
+              style={{
+                backgroundColor: colors.surface,
+                borderColor: colors.accent,
+              }}
+            >
               <View className="flex-row items-center gap-3">
-                <Ionicons name="lock-closed" color="#EA580C" size={24} />
-                <Text className="flex-1 text-base font-bold text-ink dark:text-ink-darkmode">
+                <Ionicons name="lock-closed" color={colors.accent} size={24} />
+                <Text
+                  className="flex-1 text-base font-bold"
+                  style={{ color: colors.text }}
+                >
                   {tituloBloqueio}
                 </Text>
               </View>
-              <Text className="text-sm leading-5 text-inkMuted dark:text-inkMuted-dark">
+              <Text
+                className="text-sm leading-5"
+                style={{ color: colors.textSecondary }}
+              >
                 Decore todas as classes de risco e as placas ONU em cartões
                 visuais.
               </Text>

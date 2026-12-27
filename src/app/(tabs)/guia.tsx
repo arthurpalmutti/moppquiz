@@ -7,19 +7,28 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { usePaywall } from '@/components/PaywallProvider';
 import { loadGuia } from '@/lib/quiz';
 import { getGuiasLidos } from '@/lib/storage';
+import { useTheme } from '@/lib/theme';
 
 // Tag discreta "1º card grátis" nos módulos Pro para o usuário gratuito:
 // sinaliza a degustação (Card 1 liberado) sem bloquear a abertura do módulo.
+// Lê o tema diretamente para acompanhar o toggle.
 function TagPrimeiroCard() {
+  const { colors } = useTheme();
   return (
-    <View className="rounded-full bg-success/10 px-3 py-1">
-      <Text className="text-xs font-bold text-success">1º card grátis</Text>
+    <View
+      className="rounded-full px-3 py-1"
+      style={{ backgroundColor: `${colors.success}1A` }}
+    >
+      <Text className="text-xs font-bold" style={{ color: colors.success }}>
+        1º card grátis
+      </Text>
     </View>
   );
 }
 
 export default function GuiaScreen() {
   const { isPro } = usePaywall();
+  const { colors } = useTheme();
   const modulos = loadGuia();
 
   const [lidos, setLidos] = useState<string[]>([]);
@@ -35,26 +44,37 @@ export default function GuiaScreen() {
   const totalLidos = lidos.length;
 
   return (
-    <SafeAreaView edges={['top']} className="flex-1 bg-canvas dark:bg-canvas-dark">
+    <SafeAreaView
+      edges={['top']}
+      className="flex-1"
+      style={{ backgroundColor: colors.bg }}
+    >
       <ScrollView
-        className="flex-1 bg-canvas dark:bg-canvas-dark"
+        className="flex-1"
+        style={{ backgroundColor: colors.bg }}
         contentContainerClassName="gap-5 px-5 py-6"
         contentContainerStyle={{ paddingBottom: 28 }}
       >
         <View className="gap-1">
-          <Text className="text-2xl font-bold text-ink dark:text-ink-darkmode">
+          <Text className="text-2xl font-bold" style={{ color: colors.text }}>
             Guia Rápido
           </Text>
-          <Text className="text-base text-inkMuted dark:text-inkMuted-dark">
+          <Text className="text-base" style={{ color: colors.textSecondary }}>
             A Cola do Aprovado: os pontos que mais caem na prova, direto ao
             ponto.
           </Text>
         </View>
 
         {/* Resumo discreto de progresso. */}
-        <View className="flex-row items-center gap-2 self-start rounded-full bg-card px-4 py-2 dark:bg-card-dark">
-          <Ionicons name="checkmark-done" color="#16A34A" size={18} />
-          <Text className="text-sm font-semibold text-inkMuted dark:text-inkMuted-dark">
+        <View
+          className="flex-row items-center gap-2 self-start rounded-full px-4 py-2"
+          style={{ backgroundColor: colors.surface }}
+        >
+          <Ionicons name="checkmark-done" color={colors.success} size={18} />
+          <Text
+            className="text-sm font-semibold"
+            style={{ color: colors.textSecondary }}
+          >
             {totalLidos}/{modulos.length} lidos
           </Text>
         </View>
@@ -77,38 +97,64 @@ export default function GuiaScreen() {
                 accessibilityRole="button"
                 accessibilityLabel={modulo.titulo}
                 onPress={aoTocar}
-                className="min-h-[56px] flex-row items-center gap-4 rounded-2xl border-2 border-cardBorder bg-card p-5 active:opacity-90 dark:border-cardBorder-dark dark:bg-card-dark"
+                className="min-h-[56px] flex-row items-center gap-4 rounded-2xl border-2 p-5 active:opacity-90"
+                style={{
+                  backgroundColor: colors.surface,
+                  borderColor: colors.border,
+                }}
               >
-                <View className="h-12 w-12 items-center justify-center rounded-full bg-mopp dark:bg-mopp-hi">
+                <View
+                  className="h-12 w-12 items-center justify-center rounded-full"
+                  style={{ backgroundColor: colors.accent }}
+                >
                   <Ionicons name="book" color="#FFFFFF" size={24} />
                 </View>
                 <View className="flex-1 gap-1">
                   <View className="flex-row flex-wrap items-center gap-2">
-                    <Text className="text-lg font-bold text-ink dark:text-ink-darkmode">
+                    <Text
+                      className="text-lg font-bold"
+                      style={{ color: colors.text }}
+                    >
                       {modulo.titulo}
                     </Text>
                     {mostraAmostra ? <TagPrimeiroCard /> : null}
                     {lido ? (
-                      <View className="flex-row items-center gap-1 rounded-full bg-success/10 px-2 py-0.5">
+                      <View
+                        className="flex-row items-center gap-1 rounded-full px-2 py-0.5"
+                        style={{ backgroundColor: `${colors.success}1A` }}
+                      >
                         <Ionicons
                           name="checkmark-circle"
-                          color="#16A34A"
+                          color={colors.success}
                           size={14}
                         />
-                        <Text className="text-xs font-bold text-success">
+                        <Text
+                          className="text-xs font-bold"
+                          style={{ color: colors.success }}
+                        >
                           Lido
                         </Text>
                       </View>
                     ) : null}
                   </View>
-                  <Text className="text-sm text-inkMuted dark:text-inkMuted-dark">
+                  <Text
+                    className="text-sm"
+                    style={{ color: colors.textSecondary }}
+                  >
                     {modulo.descricao}
                   </Text>
-                  <Text className="text-xs font-semibold text-inkMuted dark:text-inkMuted-dark">
+                  <Text
+                    className="text-xs font-semibold"
+                    style={{ color: colors.textSecondary }}
+                  >
                     {modulo.cards.length} tópicos
                   </Text>
                 </View>
-                <Ionicons name="chevron-forward" color="#94A3B8" size={22} />
+                <Ionicons
+                  name="chevron-forward"
+                  color={colors.textSecondary}
+                  size={22}
+                />
               </Pressable>
             );
           })}

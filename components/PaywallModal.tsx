@@ -79,8 +79,7 @@ export function PaywallModal({
   restaurar,
 }: PaywallModalProps) {
   const [processando, setProcessando] = useState(false);
-  const { tema } = useTheme();
-  const escuro = tema === 'dark';
+  const { colors } = useTheme();
 
   const liberarAcesso = async () => {
     if (processando) {
@@ -134,13 +133,14 @@ export function PaywallModal({
       <View className="flex-1 justify-end bg-black/50">
         <SafeAreaView
           edges={['bottom']}
-          className="gap-5 rounded-t-3xl bg-card px-5 pb-8 pt-5 dark:bg-card-dark"
+          className="gap-5 rounded-t-3xl px-5 pb-8 pt-5"
+          style={{ backgroundColor: colors.surface }}
         >
           {/* (1) X sempre visível no topo direito. */}
           <View className="flex-row items-start justify-between">
             <Text
-              className="flex-1 pr-3 text-2xl leading-7 text-ink dark:text-ink-darkmode"
-              style={{ fontFamily: FONTE_TITULO }}
+              className="flex-1 pr-3 text-2xl leading-7"
+              style={{ fontFamily: FONTE_TITULO, color: colors.text }}
             >
               {TITULOS[contexto]}
             </Text>
@@ -148,18 +148,18 @@ export function PaywallModal({
               accessibilityRole="button"
               accessibilityLabel="Fechar"
               onPress={aoFechar}
-              className="h-11 w-11 items-center justify-center rounded-full bg-canvas active:opacity-70 dark:bg-canvas-dark"
+              className="h-11 w-11 items-center justify-center rounded-full active:opacity-70"
+              style={{ backgroundColor: colors.bg }}
             >
-              <Ionicons
-                name="close"
-                color={escuro ? '#F8FAFC' : '#0F172A'}
-                size={24}
-              />
+              <Ionicons name="close" color={colors.text} size={24} />
             </Pressable>
           </View>
 
           {/* (2) Subtítulo. */}
-          <Text className="-mt-2 text-base text-inkMuted dark:text-inkMuted-dark">
+          <Text
+            className="-mt-2 text-base"
+            style={{ color: colors.textSecondary }}
+          >
             A prova exige preparo real nos 4 módulos e na sinalização ONU.
             Estude o banco completo, offline e sem anúncios.
           </Text>
@@ -173,10 +173,13 @@ export function PaywallModal({
               >
                 <Ionicons
                   name={beneficio.icone}
-                  color={escuro ? '#22C55E' : '#16A34A'}
+                  color={colors.success}
                   size={24}
                 />
-                <Text className="flex-1 text-base font-bold text-ink dark:text-ink-darkmode">
+                <Text
+                  className="flex-1 text-base font-bold"
+                  style={{ color: colors.text }}
+                >
                   {beneficio.texto}
                 </Text>
               </View>
@@ -185,20 +188,35 @@ export function PaywallModal({
 
           {/* (4) Bloco de preço: selo PIX de alto contraste ACIMA do preço,
               pagamento único definitivo. */}
-          <View className="items-center gap-2 rounded-2xl bg-canvas p-5 dark:bg-canvas-dark">
+          <View
+            className="items-center gap-2 rounded-2xl p-5"
+            style={{ backgroundColor: colors.bg }}
+          >
             {/* Selo PIX de alto contraste acima do preço/botão. */}
-            <View className="rounded-full bg-safe px-4 py-1.5 dark:bg-safe-dark">
+            <View
+              className="rounded-full px-4 py-1.5"
+              style={{ backgroundColor: colors.success }}
+            >
               <Text className="text-xs font-bold tracking-wide text-white">
                 ACEITA PIX NA HORA · {PRODUTO_SELO}
               </Text>
             </View>
-            <Text className="text-4xl font-bold text-mopp dark:text-mopp-hi">
+            <Text
+              className="text-4xl font-bold"
+              style={{ color: colors.accent }}
+            >
               {PRODUTO_PRECO}
             </Text>
-            <Text className="text-center text-sm font-semibold text-ink dark:text-ink-darkmode">
+            <Text
+              className="text-center text-sm font-semibold"
+              style={{ color: colors.text }}
+            >
               {PRODUTO_DESCRICAO}
             </Text>
-            <Text className="mt-1 text-center text-sm text-inkMuted dark:text-inkMuted-dark">
+            <Text
+              className="mt-1 text-center text-sm"
+              style={{ color: colors.textSecondary }}
+            >
               Mais barato que um PF na estrada — e muito menos que o prejuízo de
               reprovar.
             </Text>
@@ -227,11 +245,17 @@ export function PaywallModal({
 
           {/* (6) Microtexto de compra segura abaixo da CTA. */}
           <View className="-mt-2 gap-1">
-            <Text className="text-center text-sm text-inkMuted dark:text-inkMuted-dark">
+            <Text
+              className="text-center text-sm"
+              style={{ color: colors.textSecondary }}
+            >
               Pague no PIX (copia e cola) ou cartão pela loja do seu celular.
               Compra segura e liberada na hora.
             </Text>
-            <Text className="text-center text-sm font-semibold text-ink dark:text-ink-darkmode">
+            <Text
+              className="text-center text-sm font-semibold"
+              style={{ color: colors.text }}
+            >
               Paga 1 vez só — é seu. Sem mensalidade e sem cobrança automática.
             </Text>
           </View>
@@ -247,7 +271,10 @@ export function PaywallModal({
               disabled={processando}
               className="min-h-[44px] items-center justify-center px-4 py-2 active:opacity-60"
             >
-              <Text className="text-base font-bold text-mopp dark:text-mopp-hi">
+              <Text
+                className="text-base font-bold"
+                style={{ color: colors.accent }}
+              >
                 Restaurar compra
               </Text>
             </Pressable>

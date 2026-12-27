@@ -12,6 +12,7 @@ import {
 } from '@/components/share/DesafioShareCard';
 import { useCompartilharImagem } from '@/lib/share';
 import { isPlacaMemorizada, togglePlacaMemorizada } from '@/lib/storage';
+import { useTheme } from '@/lib/theme';
 import type { Placa } from '@/types';
 
 // Fundo claro forçado do contêiner da placa (ver nota de contraste acima).
@@ -57,6 +58,7 @@ export function Flashcard({
   onBloqueada,
   onMemorizadaChange,
 }: FlashcardProps) {
+  const { colors, isDark } = useTheme();
   const [virada, setVirada] = useState(false);
   const [memorizada, setMemorizada] = useState(false);
   const [opacidade] = useState(() => new Animated.Value(1));
@@ -151,8 +153,12 @@ export function Flashcard({
             : `${placa.nome}. Toque para ver o significado.`
       }
       onPress={aoTocar}
-      style={{ minHeight: 260 }}
-      className="rounded-2xl border-2 border-cardBorder bg-card active:opacity-90 dark:border-cardBorder-dark dark:bg-card-dark"
+      style={{
+        minHeight: 260,
+        backgroundColor: colors.surface,
+        borderColor: colors.border,
+      }}
+      className="rounded-2xl border-2 active:opacity-90"
     >
       <Animated.View style={{ flex: 1, opacity: opacidade }}>
         {bloqueada ? (
@@ -164,52 +170,80 @@ export function Flashcard({
                 <Ionicons name="lock-closed" color="#475569" size={34} />
               </View>
             </View>
-            <View className="rounded-full bg-warn/15 px-3 py-1 dark:bg-warn-dark/15">
-              <Text className="text-xs font-bold text-warn dark:text-warn-dark">
+            <View
+              className="rounded-full px-3 py-1"
+              style={{
+                backgroundColor: isDark
+                  ? 'rgba(245,158,11,0.15)'
+                  : 'rgba(217,119,6,0.15)',
+              }}
+            >
+              <Text
+                className="text-xs font-bold"
+                style={{ color: colors.warn }}
+              >
                 COMPLETO
               </Text>
             </View>
-            <Text className="text-center text-sm text-inkMuted dark:text-inkMuted-dark">
+            <Text
+              className="text-center text-sm"
+              style={{ color: colors.textSecondary }}
+            >
               Libere o acesso completo para ver esta placa
             </Text>
           </View>
         ) : virada ? (
           <View className="gap-2 px-4 py-5">
-            <Text className="text-lg font-bold text-ink dark:text-ink-darkmode">
+            <Text
+              className="text-lg font-bold"
+              style={{ color: colors.text }}
+            >
               {placa.nome}
             </Text>
 
             {placa.tipo === 'rotulo' ? (
               <>
-                <Text className="text-sm font-semibold text-inkMuted dark:text-inkMuted-dark">
+                <Text
+                  className="text-sm font-semibold"
+                  style={{ color: colors.textSecondary }}
+                >
                   Classe {placa.classe}
                 </Text>
-                <Text className="text-sm text-ink dark:text-ink-darkmode">
+                <Text className="text-sm" style={{ color: colors.text }}>
                   {placa.risco}
                 </Text>
                 <View className="mt-1 gap-1">
-                  <Text className="text-xs font-bold uppercase text-inkMuted dark:text-inkMuted-dark">
+                  <Text
+                    className="text-xs font-bold uppercase"
+                    style={{ color: colors.textSecondary }}
+                  >
                     Exemplos de carga
                   </Text>
-                  <Text className="text-sm text-ink dark:text-ink-darkmode">
+                  <Text className="text-sm" style={{ color: colors.text }}>
                     {placa.exemplos}
                   </Text>
                 </View>
                 <View className="mt-1 gap-1">
-                  <Text className="text-xs font-bold uppercase text-inkMuted dark:text-inkMuted-dark">
+                  <Text
+                    className="text-xs font-bold uppercase"
+                    style={{ color: colors.textSecondary }}
+                  >
                     O que fazer
                   </Text>
-                  <Text className="text-sm text-ink dark:text-ink-darkmode">
+                  <Text className="text-sm" style={{ color: colors.text }}>
                     {placa.emergencia}
                   </Text>
                 </View>
               </>
             ) : (
               <>
-                <Text className="text-sm font-semibold text-inkMuted dark:text-inkMuted-dark">
+                <Text
+                  className="text-sm font-semibold"
+                  style={{ color: colors.textSecondary }}
+                >
                   Risco {placa.numeroRisco} · ONU {placa.numeroOnu}
                 </Text>
-                <Text className="text-sm text-ink dark:text-ink-darkmode">
+                <Text className="text-sm" style={{ color: colors.text }}>
                   {placa.risco}
                 </Text>
               </>
@@ -223,21 +257,25 @@ export function Flashcard({
                   : 'Marcar placa como dominada.'
               }
               onPress={aoDecorar}
-              className={`mt-2 min-h-[48px] flex-row items-center justify-center gap-2 rounded-xl px-4 py-3 ${
+              className="mt-2 min-h-[48px] flex-row items-center justify-center gap-2 rounded-xl px-4 py-3"
+              style={
                 memorizada
-                  ? 'bg-safe dark:bg-safe-dark'
-                  : 'border-2 border-safe bg-card dark:border-safe-dark dark:bg-card-dark'
-              }`}
+                  ? { backgroundColor: colors.success }
+                  : {
+                      borderWidth: 2,
+                      borderColor: colors.success,
+                      backgroundColor: colors.surface,
+                    }
+              }
             >
               <Ionicons
                 name={memorizada ? 'checkmark-circle' : 'ellipse-outline'}
-                color={memorizada ? '#FFFFFF' : '#16A34A'}
+                color={memorizada ? '#FFFFFF' : colors.success}
                 size={20}
               />
               <Text
-                className={`text-base font-bold ${
-                  memorizada ? 'text-white' : 'text-safe dark:text-safe-dark'
-                }`}
+                className="text-base font-bold"
+                style={{ color: memorizada ? '#FFFFFF' : colors.success }}
               >
                 {memorizada ? 'Você domina ✓' : 'Já domino esse ✓'}
               </Text>
@@ -254,14 +292,21 @@ export function Flashcard({
                   dialogTitle: 'Desafiar no WhatsApp',
                 })
               }
-              className="mt-1 min-h-[44px] flex-row items-center justify-center gap-2 rounded-xl border border-cardBorder bg-card px-4 py-2 active:opacity-90 dark:border-cardBorder-dark dark:bg-card-dark"
+              className="mt-1 min-h-[44px] flex-row items-center justify-center gap-2 rounded-xl border px-4 py-2 active:opacity-90"
+              style={{
+                borderColor: colors.border,
+                backgroundColor: colors.surface,
+              }}
             >
               {compartilhando ? (
-                <ActivityIndicator size="small" color="#EA580C" />
+                <ActivityIndicator size="small" color={colors.accent} />
               ) : (
                 <Ionicons name="logo-whatsapp" color="#16A34A" size={18} />
               )}
-              <Text className="text-sm font-bold text-ink dark:text-ink-darkmode">
+              <Text
+                className="text-sm font-bold"
+                style={{ color: colors.text }}
+              >
                 {compartilhando ? 'Gerando imagem…' : 'Desafiar no WhatsApp'}
               </Text>
             </Pressable>
@@ -270,15 +315,25 @@ export function Flashcard({
           <View className="flex-1 items-center justify-center gap-3 px-4 py-6">
             {svg}
             <View className="mt-1 flex-row items-center gap-1">
-              <Ionicons name="sync" color="#475569" size={14} />
-              <Text className="text-xs text-inkMuted dark:text-inkMuted-dark">
+              <Ionicons name="sync" color={colors.textSecondary} size={14} />
+              <Text
+                className="text-xs"
+                style={{ color: colors.textSecondary }}
+              >
                 Toque no cartão para ver o significado
               </Text>
             </View>
             {memorizada ? (
               <View className="flex-row items-center gap-1">
-                <Ionicons name="checkmark-circle" color="#16A34A" size={14} />
-                <Text className="text-xs font-semibold text-safe dark:text-safe-dark">
+                <Ionicons
+                  name="checkmark-circle"
+                  color={colors.success}
+                  size={14}
+                />
+                <Text
+                  className="text-xs font-semibold"
+                  style={{ color: colors.success }}
+                >
                   Você domina
                 </Text>
               </View>

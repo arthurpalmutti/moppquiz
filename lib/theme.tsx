@@ -1,14 +1,20 @@
 // Modo Noite (Modo Cabine): provedor de tema persistido do app.
 //
 // Mantém um único estado 'light' | 'dark' (padrão 'light'), persistido em
-// AsyncStorage na chave '@mopp/theme'. Ao montar, lê o valor salvo e aplica em
-// nativewind via `colorScheme.set(...)`, de modo que as classes `dark:` e o
-// hook `useColorScheme()` do nativewind concordem com o estado daqui.
+// AsyncStorage na chave '@mopp/theme'.
 //
 // Esta é a fonte única de verdade de cor do app. `useTheme()` expõe um objeto
 // `colors: Colors` tipado (um token ausente é erro de compilação) além dos
-// campos legados `tema`/`alternar`/`definir` — mantidos para que as telas que
-// ainda usam a API antiga continuem compilando até a migração do dark: sweep.
+// campos legados `tema`/`alternar`/`definir`, mantidos por compatibilidade.
+//
+// A UI do app NÃO depende mais do colorScheme do nativewind: após o FEAT-002
+// não há mais classes `dark:` nas telas/componentes; todas as cores que mudam
+// com o tema vêm de `colors`/`isDark` deste contexto, de modo que alternar o
+// tema é uma re-renderização de contexto do React que atinge instantaneamente
+// a tela atual, a tabBar e as abas-irmãs já montadas. Ainda chamamos
+// `colorScheme.set(...)` em um guard try/catch porque é inofensivo e mantém o
+// hook `useColorScheme()` do nativewind coerente caso algum módulo de terceiros
+// o leia; nenhuma cor da UI própria depende disso.
 //
 // O chrome nativo (header do Stack, tabBar das Tabs, StatusBar) não usa
 // className — usa objetos de estilo em JS. Para isso, `coresTema(tema)`

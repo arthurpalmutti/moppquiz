@@ -22,34 +22,43 @@ function LinhaAjuste({
   onPress: () => void;
   perigo?: boolean;
 }) {
+  const { colors } = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={titulo}
       onPress={onPress}
-      className="min-h-[56px] flex-row items-center gap-4 rounded-2xl border-2 border-cardBorder bg-card px-5 py-4 active:opacity-90 dark:border-cardBorder-dark dark:bg-card-dark"
+      className="min-h-[56px] flex-row items-center gap-4 rounded-2xl border-2 px-5 py-4 active:opacity-90"
+      style={{ backgroundColor: colors.surface, borderColor: colors.border }}
     >
-      <Ionicons name={icone} color={perigo ? '#DC2626' : '#EA580C'} size={24} />
+      <Ionicons
+        name={icone}
+        color={perigo ? colors.danger : colors.accent}
+        size={24}
+      />
       <View className="flex-1 gap-0.5">
         <Text
-          className={`text-base font-bold ${
-            perigo ? 'text-risk dark:text-risk-dark' : 'text-ink dark:text-ink-darkmode'
-          }`}
+          className="text-base font-bold"
+          style={{ color: perigo ? colors.danger : colors.text }}
         >
           {titulo}
         </Text>
-        <Text className="text-sm text-inkMuted dark:text-inkMuted-dark">
+        <Text className="text-sm" style={{ color: colors.textSecondary }}>
           {descricao}
         </Text>
       </View>
-      <Ionicons name="chevron-forward" color="#94A3B8" size={22} />
+      <Ionicons
+        name="chevron-forward"
+        color={colors.textSecondary}
+        size={22}
+      />
     </Pressable>
   );
 }
 
 export default function AjustesScreen() {
   const { abrirPaywall, isPro: ehPro, restaurar, definirProDev } = usePaywall();
-  const { tema, alternar } = useTheme();
+  const { colors, isDark, toggleTheme } = useTheme();
   const [restaurando, setRestaurando] = useState(false);
 
   const confirmarLimpeza = useCallback(() => {
@@ -115,47 +124,49 @@ export default function AjustesScreen() {
   const versao = Constants.expoConfig?.version ?? '1.0.0';
 
   return (
-    <SafeAreaView edges={['top']} className="flex-1 bg-canvas dark:bg-canvas-dark">
+    <SafeAreaView
+      edges={['top']}
+      className="flex-1"
+      style={{ backgroundColor: colors.bg }}
+    >
       <ScrollView
-        className="flex-1 bg-canvas dark:bg-canvas-dark"
+        className="flex-1"
+        style={{ backgroundColor: colors.bg }}
         contentContainerClassName="gap-6 px-5 py-6"
         contentContainerStyle={{ paddingBottom: 28 }}
       >
         <View className="gap-1">
-          <Text className="text-2xl font-bold text-ink dark:text-ink-darkmode">
+          <Text className="text-2xl font-bold" style={{ color: colors.text }}>
             Ajustes
           </Text>
-          <Text className="text-base text-inkMuted dark:text-inkMuted-dark">
+          <Text className="text-base" style={{ color: colors.textSecondary }}>
             Gerencie seu acesso e preferências.
           </Text>
         </View>
 
         {/* Status da conta. */}
         <View
-          className={`gap-4 rounded-2xl p-5 ${
-            ehPro
-              ? 'bg-safe dark:bg-safe-dark'
-              : 'bg-card dark:bg-card-dark'
-          }`}
+          className="gap-4 rounded-2xl p-5"
+          style={{
+            backgroundColor: ehPro ? colors.success : colors.surface,
+          }}
         >
           <View className="flex-row items-center gap-4">
             <Ionicons
               name={ehPro ? 'checkmark-circle' : 'star-outline'}
-              color={ehPro ? '#FFFFFF' : '#EA580C'}
+              color={ehPro ? '#FFFFFF' : colors.accent}
               size={28}
             />
             <View className="flex-1 gap-0.5">
               <Text
-                className={`text-lg font-bold ${
-                  ehPro ? 'text-white' : 'text-ink dark:text-ink-darkmode'
-                }`}
+                className="text-lg font-bold"
+                style={{ color: ehPro ? '#FFFFFF' : colors.text }}
               >
                 {ehPro ? 'Acesso Completo Ativo ✓' : 'Plano Gratuito'}
               </Text>
               <Text
-                className={`text-sm ${
-                  ehPro ? 'text-white' : 'text-inkMuted dark:text-inkMuted-dark'
-                }`}
+                className="text-sm"
+                style={{ color: ehPro ? '#FFFFFF' : colors.textSecondary }}
               >
                 {ehPro
                   ? 'Você tem acesso a todas as matérias, placas e modos.'
@@ -173,25 +184,34 @@ export default function AjustesScreen() {
 
         {/* Preferências. */}
         <View className="gap-3">
-          <View className="min-h-[56px] flex-row items-center gap-4 rounded-2xl border-2 border-cardBorder bg-card px-5 py-4 dark:border-cardBorder-dark dark:bg-card-dark">
+          <View
+            className="min-h-[56px] flex-row items-center gap-4 rounded-2xl border-2 px-5 py-4"
+            style={{
+              backgroundColor: colors.surface,
+              borderColor: colors.border,
+            }}
+          >
             <Ionicons
-              name={tema === 'dark' ? 'moon' : 'moon-outline'}
-              color="#EA580C"
+              name={isDark ? 'moon' : 'moon-outline'}
+              color={colors.accent}
               size={24}
             />
             <View className="flex-1 gap-0.5">
-              <Text className="text-base font-bold text-ink dark:text-ink-darkmode">
+              <Text
+                className="text-base font-bold"
+                style={{ color: colors.text }}
+              >
                 Modo Noite (Cabine)
               </Text>
-              <Text className="text-sm text-inkMuted dark:text-inkMuted-dark">
+              <Text className="text-sm" style={{ color: colors.textSecondary }}>
                 Tema escuro para estudar com pouca luz, dentro da cabine.
               </Text>
             </View>
             <Switch
               accessibilityRole="switch"
               accessibilityLabel="Modo Noite (Cabine)"
-              value={tema === 'dark'}
-              onValueChange={() => alternar()}
+              value={isDark}
+              onValueChange={() => toggleTheme()}
               thumbColor="#FFFFFF"
               trackColor={{ false: '#CBD5E1', true: '#EA580C' }}
               style={{ minWidth: 44, minHeight: 44 }}
@@ -223,8 +243,14 @@ export default function AjustesScreen() {
 
         {/* Controles de teste, apenas em desenvolvimento. */}
         {__DEV__ ? (
-          <View className="gap-3 rounded-2xl border-2 border-dashed border-cardBorder p-4 dark:border-cardBorder-dark">
-            <Text className="text-sm font-bold text-inkMuted dark:text-inkMuted-dark">
+          <View
+            className="gap-3 rounded-2xl border-2 border-dashed p-4"
+            style={{ borderColor: colors.border }}
+          >
+            <Text
+              className="text-sm font-bold"
+              style={{ color: colors.textSecondary }}
+            >
               Controles de Teste (DEV)
             </Text>
             <LinhaAjuste
@@ -251,14 +277,17 @@ export default function AjustesScreen() {
         {/* Rodapé: identidade do app + aviso de independência (Google Play). */}
         <View className="items-center gap-3 pt-4">
           <View className="items-center">
-            <Text className="text-sm text-inkMuted dark:text-inkMuted-dark">
+            <Text className="text-sm" style={{ color: colors.textSecondary }}>
               Simulado MOPP
             </Text>
-            <Text className="text-sm text-inkMuted dark:text-inkMuted-dark">
+            <Text className="text-sm" style={{ color: colors.textSecondary }}>
               Versão {versao}
             </Text>
           </View>
-          <Text className="text-center text-xs leading-5 text-inkMuted dark:text-inkMuted-dark">
+          <Text
+            className="text-center text-xs leading-5"
+            style={{ color: colors.textSecondary }}
+          >
             Aplicativo independente de estudos para o curso MOPP. Não possui
             vínculo com DETRAN, SENATRAN, CONTRAN ou órgãos governamentais.
           </Text>
