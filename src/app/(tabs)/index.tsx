@@ -8,7 +8,8 @@ import { ModuloCard } from '@/components/ModuloCard';
 import { usePaywall } from '@/components/PaywallProvider';
 import { FONTE_SUBTITULO, FONTE_TITULO } from '@/src/app/_layout';
 import { loadPlacas, loadQuestoes } from '@/lib/quiz';
-import { calcularProntidao } from '@/lib/readiness';
+import { calcularProntidao, coberturaPorMateria } from '@/lib/readiness';
+import type { CoberturaModulo } from '@/lib/readiness';
 import { useTheme, type Colors } from '@/lib/theme';
 import {
   getErros,
@@ -52,18 +53,17 @@ type DadosHome = {
   totalPlacas: number;
   // Guias lidos / total.
   guiasLidos: number;
-  // Acerto por matéria em [0,1] e contagem de questões respondidas por matéria.
-  porMateria: Record<Materia, { acerto: number; respondidas: number; total: number }>;
+  // Cobertura real por matéria: questões únicas dominadas (último resultado =
+  // acerto) sobre o total da matéria no banco completo.
+  porMateria: Record<Materia, CoberturaModulo>;
 };
+
+const MATERIAS_SLUGS = MATERIAS.map((m) => m.valor);
 
 function estadoInicial(): DadosHome {
   const questoes = loadQuestoes();
   const placas = loadPlacas();
-  const porMateria = {} as DadosHome['porMateria'];
-  for (const m of MATERIAS) {
-    const total = questoes.filter((q) => q.materia === m.valor).length;
-    porMateria[m.valor] = { acerto: 0, respondidas: 0, total };
-  }
+  const porMateria = coberturaPorMateria([], questoes, MATERIAS_SLUGS);
   return {
     prontidao: calcularProntidao({
       historico: [],
@@ -143,49 +143,28 @@ export default function InicioScreen() {
 
         const questoes = loadQuestoes();
         const placas = loadPlacas();
-        const porMateriaId = new Map(questoes.map((q) => [q.id, q.materia]));
 
-        // Ids distintos acertados em algum momento + acerto por matéria.
+        // Ids distintos acertados em ALGUM momento (cobertura usada só pela
+        // prontidão geral — ver lib/readiness.ts).
         const corretasUnicas = new Set<string>();
-        const statMateria = {} as DadosHome['porMateria'];
-        for (const m of MATERIAS) {
-          const total = questoes.filter((q) => q.materia === m.valor).length;
-          statMateria[m.valor] = { acerto: 0, respondidas: 0, total };
-        }
-        const acc = {} as Record<Materia, { acertos: number; total: number }>;
-        for (const m of MATERIAS) {
-          acc[m.valor] = { acertos: 0, total: 0 };
-        }
         for (const resultado of historico) {
           for (const r of resultado.respostas) {
-            // Tolerância a histórico anterior ao remodelo v4: a matéria é
-            // SEMPRE resolvida pelo banco atual (porMateriaId), nunca pela
-            // matéria gravada no ResultadoSimulado — que pode carregar um slug
-            // antigo ('meio_ambiente'/'primeiros_socorros'). Ids migrados
-            // apontam para o novo slug automaticamente; ids que não existem
-            // mais no banco retornam undefined e são ignorados. O
-            // `acc[materia]` extra garante que nenhum slug fora das MATERIAS
-            // atuais indexe o acumulador Record<Materia,...>.
-            const materia = porMateriaId.get(r.questaoId);
-            if (materia && acc[materia]) {
-              acc[materia].total += 1;
-              if (r.correta) {
-                acc[materia].acertos += 1;
-              }
-            }
             if (r.correta) {
               corretasUnicas.add(r.questaoId);
             }
           }
         }
-        for (const m of MATERIAS) {
-          const a = acc[m.valor];
-          statMateria[m.valor] = {
-            acerto: a.total > 0 ? a.acertos / a.total : 0,
-            respondidas: a.total,
-            total: statMateria[m.valor].total,
-          };
-        }
+
+        // Cobertura real por matéria para os ModuloCards: questões ÚNICAS cujo
+        // ÚLTIMO resultado foi acerto / total da matéria no banco COMPLETO
+        // (loadQuestoes() nunca filtra por isFree/isPro, então o denominador é
+        // sempre o total real do módulo). A matéria é resolvida pelo banco
+        // atual, tolerando históricos anteriores a remodelos de matéria.
+        const statMateria = coberturaPorMateria(
+          historico,
+          questoes,
+          MATERIAS_SLUGS,
+        );
 
         const prontidao = calcularProntidao({
           historico,
@@ -434,8 +413,7 @@ export default function InicioScreen() {
                   materia={m.valor}
                   titulo={m.rotulo}
                   subtitulo="Toque para treinar"
-                  percentual={stat.acerto * 100}
-                  respondidas={stat.respondidas}
+                  dominadas={stat.dominadas}
                   total={stat.total}
                   tag={tag}
                   onPress={() => abrirMateria(m)}

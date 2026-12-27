@@ -9,8 +9,14 @@
 //           + subtítulo curto).
 //   MEIO  = barra de progresso ocupando 100% da largura.
 //   BASE  = `flex-row items-center justify-between gap-2` com percentual +
-//           contagem à esquerda ('25% · 57 perguntas') e a tag discreta à
+//           contagem à esquerda ('5% · 3 de 59 dominadas') e a tag discreta à
 //           direita ('3 grátis' / 'Grátis'), ou SEM tag quando isPro.
+//
+// PROGRESSO (regra obrigatória): a barra mede a COBERTURA real do módulo, não a
+// taxa de acerto. numerador = `dominadas` (questões únicas do módulo cujo
+// último resultado foi acerto); denominador = `total` (total de questões do
+// módulo no banco completo, sempre independente de isFree/isPro). O cartão
+// apenas exibe esses números já calculados; não deriva denominador algum.
 
 import { Ionicons } from '@expo/vector-icons';
 import type { ComponentProps } from 'react';
@@ -37,11 +43,10 @@ export type ModuloCardProps = {
   titulo: string;
   // Subtítulo curto de apoio (ex.: 'Toque para treinar').
   subtitulo: string;
-  // Percentual de acerto 0..100. Quando respondidas === 0, mostra '—'.
-  percentual: number;
-  // Quantidade de questões respondidas (para decidir entre '%' e '—').
-  respondidas: number;
-  // Total de questões no módulo (ex.: '57 perguntas').
+  // Questões ÚNICAS do módulo cujo último resultado foi acerto (numerador).
+  dominadas: number;
+  // Total de questões do módulo no banco completo (denominador). Sempre o
+  // total real da matéria, independente de isFree/isPro.
   total: number;
   // Tag discreta à direita da base ('3 grátis' / 'Grátis'). Ausente => sem tag.
   tag?: string;
@@ -53,16 +58,19 @@ export function ModuloCard({
   materia,
   titulo,
   subtitulo,
-  percentual,
-  respondidas,
+  dominadas,
   total,
   tag,
   onPress,
 }: ModuloCardProps) {
   const { colors, isDark } = useTheme();
   const visual = VISUAL_MATERIA[materia];
-  const pct = Math.max(0, Math.min(100, Math.round(percentual)));
-  const rotuloPct = respondidas > 0 ? `${pct}%` : '—';
+  // Cobertura = dominadas / total do módulo, arredondada e limitada a [0,100].
+  // Nunca usa acertos/respondidas nem apenas as questões grátis no denominador.
+  const pct =
+    total > 0
+      ? Math.max(0, Math.min(100, Math.round((dominadas / total) * 100)))
+      : 0;
 
   // Fundo suave da tag (antes `bg-safe/10`): verde do tema a ~12% de opacidade.
   const tagFundo = isDark ? 'rgba(34,197,94,0.12)' : 'rgba(22,163,74,0.1)';
@@ -119,7 +127,7 @@ export function ModuloCard({
           className="flex-1 text-sm"
           style={{ color: colors.textSecondary }}
         >
-          {rotuloPct} · {total} perguntas
+          {pct}% · {dominadas} de {total} dominadas
         </Text>
         {tag ? (
           <View

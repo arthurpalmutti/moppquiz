@@ -9,8 +9,10 @@ import { ModuloCard } from '@/components/ModuloCard';
 import { usePaywall } from '@/components/PaywallProvider';
 import type { PaywallContext } from '@/components/PaywallProvider';
 import { contarQuestoesRapido, loadQuestoes } from '@/lib/quiz';
+import { coberturaPorMateria } from '@/lib/readiness';
+import type { CoberturaModulo } from '@/lib/readiness';
 import { useTheme } from '@/lib/theme';
-import { getFullExamsUsed } from '@/lib/storage';
+import { getFullExamsUsed, getHistorico } from '@/lib/storage';
 import type { Materia } from '@/types';
 
 // Rótulos em pt-BR dos 4 módulos oficiais e o contexto de paywall de cada um.
@@ -49,6 +51,8 @@ const MATERIAS: {
   },
 ];
 
+const MATERIAS_SLUGS = MATERIAS.map((m) => m.valor);
+
 type CartaoModo = {
   titulo: string;
   descricao: string;
@@ -80,15 +84,12 @@ export default function SimuladosScreen() {
   // Quantidade real do Rápido para este usuário (acervo gratuito quando !isPro).
   const qtdRapido = contarQuestoesRapido(loadQuestoes(), isPro);
 
-  // Questões por matéria (total do banco) para popular os ModuloCards.
-  const totalPorMateria = (() => {
-    const questoes = loadQuestoes();
-    const mapa = {} as Record<Materia, number>;
-    for (const m of MATERIAS) {
-      mapa[m.valor] = questoes.filter((q) => q.materia === m.valor).length;
-    }
-    return mapa;
-  })();
+  // Cobertura real por matéria (dominadas / total do módulo no banco COMPLETO)
+  // para popular os ModuloCards. loadQuestoes() nunca filtra por isFree/isPro,
+  // então o denominador é sempre o total real do módulo, independente de isPro.
+  const [porMateria, setPorMateria] = useState<
+    Record<Materia, CoberturaModulo>
+  >(() => coberturaPorMateria([], loadQuestoes(), MATERIAS_SLUGS));
 
   // Se a prova completa gratuita já foi usada (usuário sem Pro). Relido a cada
   // foco para refletir o estado logo após finalizar uma prova completa.
@@ -99,6 +100,14 @@ export default function SimuladosScreen() {
       void getFullExamsUsed().then((usados) => {
         if (ativo) {
           setCompletoGratisUsado(usados >= 1);
+        }
+      });
+      // Recarrega a cobertura por matéria a cada foco (após um simulado).
+      void getHistorico().then((historico) => {
+        if (ativo) {
+          setPorMateria(
+            coberturaPorMateria(historico, loadQuestoes(), MATERIAS_SLUGS),
+          );
         }
       });
       return () => {
@@ -276,15 +285,15 @@ export default function SimuladosScreen() {
               : materia.pro
                 ? '3 grátis'
                 : 'Grátis';
+            const cobertura = porMateria[materia.valor];
             return (
               <ModuloCard
                 key={materia.valor}
                 materia={materia.valor}
                 titulo={materia.rotulo}
                 subtitulo="Toque para treinar"
-                percentual={0}
-                respondidas={0}
-                total={totalPorMateria[materia.valor]}
+                dominadas={cobertura.dominadas}
+                total={cobertura.total}
                 tag={tag}
                 onPress={() => abrirMateria(materia)}
               />
