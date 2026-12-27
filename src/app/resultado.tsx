@@ -15,7 +15,11 @@ import { QuestaoVisualCard } from '@/components/QuestaoVisualCard';
 import type { ShareCardRef } from '@/components/share/types';
 import { StatusAprovadoCard } from '@/components/share/StatusAprovadoCard';
 import { usePaywall } from '@/components/PaywallProvider';
-import { aprovadoNoSimulado, loadQuestoes } from '@/lib/quiz';
+import {
+  aprovadoNoSimulado,
+  loadQuestoes,
+  tamanhoAmostraMateria,
+} from '@/lib/quiz';
 import { useCompartilharImagem } from '@/lib/share';
 import { getHistorico } from '@/lib/storage';
 import { useTheme } from '@/lib/theme';
@@ -142,19 +146,25 @@ export default function ResultadoScreen() {
   const aprovado = aprovadoNoSimulado(resultado.acertos, resultado.total);
   const qtdErros = errosSessao.length;
 
-  // Amostra grátis de matéria: a sessão foi uma degustação de 3 de 12 questões
-  // de uma matéria Pro, para o usuário gratuito. Mostra um cartão contextual de
-  // conversão específico, em vez do cartão genérico.
+  // Amostra grátis de matéria: a sessão foi uma degustação parcial de uma
+  // matéria com conteúdo Pro, para o usuário gratuito. Mostra um cartão
+  // contextual de conversão específico, em vez do cartão genérico.
   const materiaAmostra =
     !isPro && amostraMateria && amostraMateria in ROTULO_MATERIA
       ? (amostraMateria as Materia)
       : null;
 
   // Total real de questões da matéria no banco, derivado dinamicamente para que
-  // a cópia "(3 de N)" acompanhe a expansão do banco sem edição manual. A
-  // amostra grátis é sempre de 3 questões (tamanho fixo); só o total é dinâmico.
+  // a cópia "(X de N)" acompanhe a expansão do banco sem edição manual.
   const totalDaMateria = materiaAmostra
     ? loadQuestoes().filter((q) => q.materia === materiaAmostra).length
+    : 0;
+
+  // Tamanho da amostra testada, por matéria: 3 para as 3 matérias Pro; a
+  // contagem de questões isFree (12) para direcao_defensiva. Dinâmico, para a
+  // cópia ficar correta mesmo se o banco mudar.
+  const tamanhoAmostra = materiaAmostra
+    ? tamanhoAmostraMateria(materiaAmostra, loadQuestoes())
     : 0;
 
   return (
@@ -241,9 +251,14 @@ export default function ResultadoScreen() {
               className="text-base leading-6"
               style={{ color: colors.text }}
             >
-              Você testou só 3 de {totalDaMateria} perguntas deste módulo. A
-              prova cobra o conteúdo inteiro — libere o Acesso Completo para não
-              arriscar reprovar.
+              {/* 3 matérias Pro: "Você testou só 3 de N..."; direcao_defensiva
+                  (12 grátis de 60): "Você testou 12 de 60..." (sem "só", pois
+                  12 já é uma amostra substancial). */}
+              {materiaAmostra === 'direcao_defensiva'
+                ? `Você testou ${tamanhoAmostra} de ${totalDaMateria}`
+                : `Você testou só ${tamanhoAmostra} de ${totalDaMateria}`}{' '}
+              perguntas deste módulo. A prova cobra o conteúdo inteiro — libere
+              o Acesso Completo para não arriscar reprovar.
             </Text>
             <PrimaryButton
               rotulo="Liberar Acesso Completo — R$ 19,90"

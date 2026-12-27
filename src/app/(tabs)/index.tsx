@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ModuloCard } from '@/components/ModuloCard';
 import { usePaywall } from '@/components/PaywallProvider';
 import { FONTE_SUBTITULO, FONTE_TITULO } from '@/src/app/_layout';
-import { loadPlacas, loadQuestoes } from '@/lib/quiz';
+import { loadPlacas, loadQuestoes, tamanhoAmostraMateria } from '@/lib/quiz';
 import { calcularProntidao, coberturaPorMateria } from '@/lib/readiness';
 import type { CoberturaModulo } from '@/lib/readiness';
 import { useTheme, type Colors } from '@/lib/theme';
@@ -400,13 +400,16 @@ export default function InicioScreen() {
             </Text>
             {MATERIAS.map((m) => {
               const stat = dados.porMateria[m.valor];
-              // Tag discreta: direcao_defensiva livre ('Grátis'); as 4 matérias
-              // Pro mostram 'amostra de 3' quando !isPro; sem tag quando isPro.
+              // Tag discreta por matéria quando !isPro (sem tag quando isPro):
+              //  - 3 matérias Pro: amostra fixa de 3 ('3 grátis');
+              //  - direcao_defensiva (v6: 12 grátis + 48 Pro): quantidade de
+              //    questões isFree da matéria, derivada do banco ('12 grátis'),
+              //    para nunca prometer mais do que a sessão gratuita entrega.
               const tag = isPro
                 ? undefined
                 : m.pro
                   ? '3 grátis'
-                  : 'Grátis';
+                  : `${tamanhoAmostraMateria(m.valor, loadQuestoes())} grátis`;
               return (
                 <ModuloCard
                   key={m.valor}
