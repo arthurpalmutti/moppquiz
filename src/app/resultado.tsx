@@ -15,7 +15,11 @@ import { QuestaoVisualCard } from '@/components/QuestaoVisualCard';
 import type { ShareCardRef } from '@/components/share/types';
 import { StatusAprovadoCard } from '@/components/share/StatusAprovadoCard';
 import { usePaywall } from '@/components/PaywallProvider';
-import { aprovadoNoSimulado, loadQuestoes } from '@/lib/quiz';
+import {
+  aprovadoNoSimulado,
+  loadQuestoes,
+  tamanhoAmostraMateria,
+} from '@/lib/quiz';
 import { useCompartilharImagem } from '@/lib/share';
 import { getHistorico } from '@/lib/storage';
 import { useTheme } from '@/lib/theme';
@@ -65,6 +69,9 @@ export default function ResultadoScreen() {
   const { colors } = useTheme();
   const [carregando, setCarregando] = useState(true);
   const [resultado, setResultado] = useState<ResultadoSimulado | null>(null);
+  // Quantidade total de simulados no histórico (inclui o recém-concluído, que
+  // já foi persistido antes da navegação). Alimenta a condição do nudge §3.3.
+  const [historicoTotal, setHistoricoTotal] = useState(0);
   // Lista de questões erradas começa recolhida para não empurrar as ações.
   const [listaAberta, setListaAberta] = useState(false);
 
@@ -88,6 +95,7 @@ export default function ResultadoScreen() {
       const encontrado = historico.find((r) => r.id === id) ?? null;
       if (ativo) {
         setResultado(encontrado);
+        setHistoricoTotal(historico.length);
         setCarregando(false);
       }
     })();
@@ -142,20 +150,39 @@ export default function ResultadoScreen() {
   const aprovado = aprovadoNoSimulado(resultado.acertos, resultado.total);
   const qtdErros = errosSessao.length;
 
-  // Amostra grátis de matéria: a sessão foi uma degustação de 3 de 12 questões
-  // de uma matéria Pro, para o usuário gratuito. Mostra um cartão contextual de
-  // conversão específico, em vez do cartão genérico.
+  // Amostra grátis de matéria: a sessão foi uma degustação parcial de uma
+  // matéria com conteúdo Pro, para o usuário gratuito. Mostra um cartão
+  // contextual de conversão específico, em vez do cartão genérico.
   const materiaAmostra =
     !isPro && amostraMateria && amostraMateria in ROTULO_MATERIA
       ? (amostraMateria as Materia)
       : null;
 
   // Total real de questões da matéria no banco, derivado dinamicamente para que
-  // a cópia "(3 de N)" acompanhe a expansão do banco sem edição manual. A
-  // amostra grátis é sempre de 3 questões (tamanho fixo); só o total é dinâmico.
+  // a cópia "(X de N)" acompanhe a expansão do banco sem edição manual.
   const totalDaMateria = materiaAmostra
     ? loadQuestoes().filter((q) => q.materia === materiaAmostra).length
     : 0;
+
+  // Tamanho da amostra testada, por matéria: 3 para as 3 matérias Pro; a
+  // contagem de questões isFree (12) para direcao_defensiva. Dinâmico, para a
+  // cópia ficar correta mesmo se o banco mudar.
+  const tamanhoAmostra = materiaAmostra
+    ? tamanhoAmostraMateria(materiaAmostra, loadQuestoes())
+    : 0;
+
+  // §3.3 — Nudge anti-repetição no Treino Rápido. Números derivados do banco:
+  // totalFree = questões isFree (28); totalPagas = restante (222). Dinâmicos
+  // para acompanhar a expansão do banco sem edição manual.
+  const totalQuestoes = loadQuestoes().length;
+  const totalFree = loadQuestoes().filter((q) => q.isFree).length;
+  const totalPagas = totalQuestoes - totalFree;
+
+  // Exibe o nudge slim só quando o usuário gratuito acabou um Treino Rápido e
+  // já tem pelo menos 2 simulados no histórico (contando o recém-concluído,
+  // que é persistido antes da navegação para cá).
+  const mostrarNudgeRapido =
+    !isPro && resultado.modo === 'rapido' && historicoTotal >= 2;
 
   return (
     <SafeAreaView
@@ -241,9 +268,14 @@ export default function ResultadoScreen() {
               className="text-base leading-6"
               style={{ color: colors.text }}
             >
-              Você testou só 3 de {totalDaMateria} perguntas deste módulo. A
-              prova cobra o conteúdo inteiro — libere o Acesso Completo para não
-              arriscar reprovar.
+              {/* 3 matérias Pro: "Você testou só 3 de N..."; direcao_defensiva
+                  (12 grátis de 60): "Você testou 12 de 60..." (sem "só", pois
+                  12 já é uma amostra substancial). */}
+              {materiaAmostra === 'direcao_defensiva'
+                ? `Você testou ${tamanhoAmostra} de ${totalDaMateria}`
+                : `Você testou só ${tamanhoAmostra} de ${totalDaMateria}`}{' '}
+              perguntas deste módulo. A prova cobra o conteúdo inteiro — libere
+              o Acesso Completo para não arriscar reprovar.
             </Text>
             <PrimaryButton
               rotulo="Liberar Acesso Completo — R$ 19,90"
@@ -256,9 +288,12 @@ export default function ResultadoScreen() {
               }
             />
           </View>
-        ) : !isPro ? (
+        ) : !isPro && !mostrarNudgeRapido ? (
           /* Cartão de conversão genérico: só para quem não é Pro, abaixo do
-             placar e sem bloquear a visualização do resultado. */
+             placar e sem bloquear a visualização do resultado. Suprimido quando
+             o nudge §3.3 do Treino Rápido aparece (mostrarNudgeRapido), para
+             não empilhar dois CTAs quase idênticos para o mesmo paywall; nesse
+             caso o nudge slim lá embaixo é o único CTA de conversão. */
           <View
             className="gap-3 rounded-2xl border-2 p-5"
             style={{
@@ -404,6 +439,39 @@ export default function ResultadoScreen() {
                 })
               : null}
           </View>
+        ) : null}
+
+        {/* §3.3 — Nudge anti-repetição: cartão slim e discreto (borda fina,
+            sem destaque de acento), não bloqueia o resultado. Fica logo acima
+            dos botões finais. O cartão inteiro é tocável -> paywall 'default'.
+            Quando este nudge aparece, o cartão de conversão genérico lá em cima
+            é suprimido (ver condição !mostrarNudgeRapido), então este é o único
+            CTA de conversão na tela — nunca em dose dupla. */}
+        {mostrarNudgeRapido ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Liberar Acesso Completo para parar de ver perguntas repetidas"
+            onPress={() => abrirPaywall('default')}
+            className="flex-row items-center gap-3 rounded-xl border px-4 py-3 active:opacity-90"
+            style={{
+              backgroundColor: colors.surface,
+              borderColor: colors.border,
+            }}
+          >
+            <Ionicons
+              name="sync-circle-outline"
+              color={colors.textSecondary}
+              size={22}
+            />
+            <Text
+              className="flex-1 text-sm leading-5"
+              style={{ color: colors.textSecondary }}
+            >
+              Você está treinando só nas {totalFree} perguntas grátis (faltam{' '}
+              {totalPagas} que podem cair na prova). Libere o Acesso Completo
+              para parar de ver perguntas repetidas.
+            </Text>
+          </Pressable>
         ) : null}
 
         <View className="gap-3 pt-2">

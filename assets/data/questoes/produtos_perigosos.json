@@ -292,5 +292,89 @@
     "corretaIndex": 0,
     "explicacao": "Quanto antes o vazamento é contido, menor a área contaminada e menores os danos ao ambiente e à saúde pública.",
     "isFree": false
+  },
+  {
+    "id": "pro-e01",
+    "materia": "produtos_perigosos",
+    "enunciado": "Na documentação de transporte, o Grupo de Embalagem indicado para um produto serve para informar que o grau de perigo da substância é:",
+    "alternativas": [
+      "O preço de referência da carga por quilo",
+      "A cor obrigatória da lona de cobertura",
+      "O Grupo I alto risco, o Grupo II médio risco e o Grupo III baixo risco",
+      "A quantidade de eixos permitida para o veículo"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O Grupo de Embalagem (grau de perigo da substância) aparece na documentação e classifica o risco em três níveis: Grupo I (alto risco), Grupo II (médio risco) e Grupo III (baixo risco). O condutor deve saber ler esse dado nos documentos para conferir o acondicionamento exigido.",
+    "isFree": false
+  },
+  {
+    "id": "pro-e02",
+    "materia": "produtos_perigosos",
+    "enunciado": "Por que alimentos e medicamentos não podem ser transportados no mesmo compartimento que produtos tóxicos?",
+    "alternativas": [
+      "Por incompatibilidade (produtos que não podem ir juntos): o produto tóxico pode contaminar os alimentos e medicamentos",
+      "Porque alimentos pesam mais que os produtos tóxicos",
+      "Porque alimentos ocupam espaço demais na carroceria",
+      "Porque medicamentos exigem nota fiscal separada"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Há incompatibilidade (produtos que não podem seguir juntos) entre tóxicos e itens de consumo: o produto tóxico pode contaminar alimentos e medicamentos. Do mesmo modo, explosivos não seguem com inflamáveis. Esses grupos devem ser segregados no carregamento misto.",
+    "isFree": false
+  },
+  {
+    "id": "pro-e03",
+    "materia": "produtos_perigosos",
+    "enunciado": "Em relação à quantidade limitada por unidade de transporte, é correto afirmar que, abaixo do limite previsto, a carga:",
+    "alternativas": [
+      "Deixa de ser considerada produto perigoso para sempre",
+      "Pode ser misturada livremente com qualquer outra carga",
+      "Dispensa totalmente qualquer tipo de documentação",
+      "Pode ter isenção parcial de exigências, mas a sinalização obrigatória permanece quando exigida"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "A quantidade limitada por unidade de transporte pode dar isenção parcial de algumas exigências, conforme a Resolução ANTT nº 5.998/2022, mas não libera a sinalização obrigatória quando ela é exigida. A carga continua sendo produto perigoso e exige cuidado.",
+    "isFree": false
+  },
+  {
+    "id": "pro-e04",
+    "materia": "produtos_perigosos",
+    "enunciado": "Durante a descarga de uma carga inflamável, é PROIBIDO ao condutor e aos ajudantes:",
+    "alternativas": [
+      "Posicionar calços nas rodas e cones ao redor do veículo",
+      "Fumar, usar chama aberta ou mexer no celular perto da carga",
+      "Usar os EPIs específicos indicados para o produto",
+      "Manter o veículo freado e desligado durante a operação"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "Perto de carga inflamável na descarga é proibido fumar, acender chama aberta ou usar o celular, pois qualquer faísca pode iniciar fogo. Deve-se usar calços, cones, EPIs específicos e manter o veículo seguro.",
+    "isFree": false
+  },
+  {
+    "id": "pro-e05",
+    "materia": "produtos_perigosos",
+    "enunciado": "Em uma parada de emergência por vazamento, qual sequência de atitudes é a mais adequada?",
+    "alternativas": [
+      "Desligar a chave geral quando for seguro, isolar a área e avisar as autoridades sem abandonar o veículo",
+      "Abandonar o veículo de imediato e ir embora sem avisar ninguém",
+      "Seguir viagem devagar até achar um posto mais à frente",
+      "Acender uma chama para enxergar melhor o vazamento à noite"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "Com vazamento, desliga-se a chave geral quando for seguro fazê-lo, isola-se a área e avisam-se as autoridades. Não se deve abandonar o veículo sem comunicar o ocorrido, para orientar quem chegar a socorrer.",
+    "isFree": false
+  },
+  {
+    "id": "pro-e06",
+    "materia": "produtos_perigosos",
+    "enunciado": "Sobre o acondicionamento, a estiva e a limpeza de embalagens, assinale a afirmação correta:",
+    "alternativas": [
+      "Embalagens vazias não limpas podem ser descartadas em qualquer lixo comum",
+      "A estiva pode ser frouxa, pois a carga se acomoda sozinha na viagem",
+      "A estiva (arrumação segura da carga) deve ser firme, e embalagens vazias não limpas seguem tratadas como produto perigoso até a descontaminação",
+      "O acondicionamento só importa quando a carga está totalmente cheia"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A estiva (arrumação segura da carga) deve manter os volumes firmes e sem deslocamento. Embalagens vazias não limpas ainda guardam resíduo do produto e continuam tratadas como produto perigoso até a limpeza e descontaminação adequadas.",
+    "isFree": false
   }
 ]

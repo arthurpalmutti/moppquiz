@@ -8,7 +8,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ModuloCard } from '@/components/ModuloCard';
 import { usePaywall } from '@/components/PaywallProvider';
 import type { PaywallContext } from '@/components/PaywallProvider';
-import { contarQuestoesRapido, loadQuestoes } from '@/lib/quiz';
+import {
+  contarQuestoesRapido,
+  loadQuestoes,
+  tamanhoAmostraMateria,
+} from '@/lib/quiz';
 import { coberturaPorMateria } from '@/lib/readiness';
 import type { CoberturaModulo } from '@/lib/readiness';
 import { useTheme } from '@/lib/theme';
@@ -278,13 +282,15 @@ export default function SimuladosScreen() {
             Por Matéria
           </Text>
           {MATERIAS.map((materia) => {
-            // Tag discreta: direcao_defensiva livre ('Grátis'); as 4 matérias
-            // Pro mostram a amostra de 3 quando !isPro; sem tag quando isPro.
+            // Tag discreta por matéria quando !isPro (sem tag quando isPro):
+            //  - 3 matérias Pro: amostra fixa de 3 ('3 grátis');
+            //  - direcao_defensiva (v6: 12 grátis + 48 Pro): quantidade de
+            //    questões isFree da matéria, derivada do banco ('12 grátis').
             const tag = isPro
               ? undefined
               : materia.pro
                 ? '3 grátis'
-                : 'Grátis';
+                : `${tamanhoAmostraMateria(materia.valor, loadQuestoes())} grátis`;
             const cobertura = porMateria[materia.valor];
             return (
               <ModuloCard

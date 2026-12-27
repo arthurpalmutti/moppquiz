@@ -46,8 +46,26 @@ const GUIA_CARDS_ESPERADOS = 31;
 // CONTRAN 789/2020 foi revogada pela Res. 1.020/2025 em 2025-12-09).
 const TEXTO_REVOGADO = ['789/2020', 'CONTRAN 789'];
 
-// Total de questões esperado no banco após a migração v4.
-const TOTAL_QUESTOES_ESPERADO = 150;
+// Total de questões esperado no banco após a migração v6 (150 -> 250).
+const TOTAL_QUESTOES_ESPERADO = 250;
+
+// Contagem esperada por matéria, computada a partir do conjunto unificado
+// QUESTOES (soma dos 5 arquivos, inclusive visuais.json — as questões visuais
+// carregam materia produtos_perigosos/prevencao_incendio e entram nesses
+// totais). Alvos do balanceamento v6.
+const POR_MATERIA_ESPERADO = {
+  legislacao: 65,
+  direcao_defensiva: 60,
+  produtos_perigosos: 65,
+  prevencao_incendio: 60,
+};
+
+// Total esperado de questões gratuitas (isFree:true). Teto travado em v6.
+const IS_FREE_ESPERADO = 28;
+
+// Total esperado de questões visuais (com campo `visual`), igual ao tamanho de
+// visuais.json.
+const VISUAIS_ESPERADO = 40;
 
 // Os 5 arquivos por matéria que compõem o banco (4 módulos oficiais da
 // Portaria SENATRAN 923/2025 + o arquivo de questões visuais).
@@ -536,14 +554,8 @@ function main() {
   verificarTextoRevogado(todas);
   const guiaCards = verificarGuia();
 
-  if (problemas.length > 0) {
-    console.error(`\n✗ Validação falhou com ${problemas.length} problema(s):\n`);
-    for (const p of problemas) console.error(`  - ${p}`);
-    console.error('');
-    process.exit(1);
-  }
-
-  // Resumo de sucesso.
+  // Contagens agregadas do banco unificado (todas usadas tanto nas asserções
+  // de contagem quanto no resumo de sucesso).
   const total = todas.length;
   const porMateria = Object.fromEntries(MATERIAS.map((m) => [m, 0]));
   let visualTotal = 0;
@@ -552,26 +564,54 @@ function main() {
   let isFreeTotal = 0;
 
   for (const { questao: q } of todas) {
-    if (porMateria[q.materia] !== undefined) porMateria[q.materia] += 1;
-    if (q.isFree === true) isFreeTotal += 1;
-    if (q.visual) {
-      visualTotal += 1;
-      if (q.visual.tipo === 'rotulo') rotuloTotal += 1;
-      else if (q.visual.tipo === 'painel') painelTotal += 1;
+    if (q && typeof q === 'object') {
+      if (porMateria[q.materia] !== undefined) porMateria[q.materia] += 1;
+      if (q.isFree === true) isFreeTotal += 1;
+      if (q.visual) {
+        visualTotal += 1;
+        if (q.visual.tipo === 'rotulo') rotuloTotal += 1;
+        else if (q.visual.tipo === 'painel') painelTotal += 1;
+      }
     }
   }
 
-  // Asserções finais de contagem (coletadas como falhas se divergirem).
+  // Asserções de contagem — coletadas em `problemas` para que TODAS as
+  // divergências apareçam de uma vez, não só a primeira.
   if (total !== TOTAL_QUESTOES_ESPERADO) {
-    console.error(
-      `\n✗ Total de questões deve ser ${TOTAL_QUESTOES_ESPERADO} (tem ${total}).\n`
-    );
-    process.exit(1);
+    falha(`Total de questões deve ser ${TOTAL_QUESTOES_ESPERADO} (tem ${total}).`);
   }
-  if (guiaCards !== GUIA_CARDS_ESPERADOS) {
-    console.error(
-      `\n✗ Total de cards do guia deve ser ${GUIA_CARDS_ESPERADOS} (tem ${guiaCards}).\n`
+
+  for (const m of MATERIAS) {
+    const esperado = POR_MATERIA_ESPERADO[m];
+    if (esperado !== undefined && porMateria[m] !== esperado) {
+      falha(
+        `Matéria "${m}": deve ter ${esperado} questões (tem ${porMateria[m]}).`
+      );
+    }
+  }
+
+  if (isFreeTotal !== IS_FREE_ESPERADO) {
+    falha(
+      `Total de questões gratuitas (isFree) deve ser ${IS_FREE_ESPERADO} (tem ${isFreeTotal}).`
     );
+  }
+
+  if (visualTotal !== VISUAIS_ESPERADO) {
+    falha(
+      `Total de questões visuais deve ser ${VISUAIS_ESPERADO} (tem ${visualTotal}).`
+    );
+  }
+
+  if (guiaCards !== GUIA_CARDS_ESPERADOS) {
+    falha(
+      `Total de cards do guia deve ser ${GUIA_CARDS_ESPERADOS} (tem ${guiaCards}).`
+    );
+  }
+
+  if (problemas.length > 0) {
+    console.error(`\n✗ Validação falhou com ${problemas.length} problema(s):\n`);
+    for (const p of problemas) console.error(`  - ${p}`);
+    console.error('');
     process.exit(1);
   }
 

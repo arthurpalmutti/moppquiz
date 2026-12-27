@@ -726,5 +726,89 @@
     "corretaIndex": 0,
     "explicacao": "Quanto mais cedo o combate, menor o fogo. Agir no princípio com o extintor adequado, carregado e válido aumenta muito a chance de controlar o incêndio com segurança.",
     "isFree": false
+  },
+  {
+    "id": "inc-e01",
+    "materia": "prevencao_incendio",
+    "enunciado": "Quando o fogo aquece um caminhão-tanque com gás liquefeito, o condutor deve temer o BLEVE e, por isso, deve:",
+    "alternativas": [
+      "Encostar no tanque para sentir se está esquentando",
+      "Afastar-se para uma distância segura de evacuação e acionar os Bombeiros",
+      "Jogar água no tanque e permanecer ao lado dele",
+      "Furar o tanque para aliviar a pressão"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "BLEVE é a explosão violenta de um tanque com gás liquefeito quando o fogo o aquece e a pressão interna rompe o recipiente. Diante desse risco o condutor deve afastar-se para uma distância segura de evacuação, isolar a área e chamar os Bombeiros (193), nunca permanecer perto.",
+    "isFree": false
+  },
+  {
+    "id": "inc-e02",
+    "materia": "prevencao_incendio",
+    "enunciado": "Após apagar um princípio de fogo em um pneu com o cubo de roda superaquecido, o condutor deve:",
+    "alternativas": [
+      "Ficar bem ao lado da roda para vigiar de perto",
+      "Esvaziar o pneu imediatamente com a mão",
+      "Considerar o problema encerrado, pois a chama acabou",
+      "Manter distância da lateral da roda, pois o calor residual pode reacender o fogo e o pneu pode explodir"
+    ],
+    "corretaIndex": 3,
+    "explicacao": "O calor residual (que fica guardado no material quente) pode reacender o fogo e aquecer o ar do pneu até a explosão. Por isso nunca se fica na lateral direta da roda; resfria-se de longe e aguarda-se o esfriamento antes de qualquer manuseio.",
+    "isFree": false
+  },
+  {
+    "id": "inc-e03",
+    "materia": "prevencao_incendio",
+    "enunciado": "Um incêndio ao lado de um caminhão-tanque esquenta a sua lataria mesmo sem a chama encostar nela. As três formas de o calor se propagar são:",
+    "alternativas": [
+      "Pressão, atrito e evaporação",
+      "Fumaça, fuligem e vapor",
+      "Condução (contato direto), convecção (pelo ar/gases quentes) e irradiação (ondas de calor à distância)",
+      "Umidade, orvalho e neblina"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "O calor se propaga por condução (de material para material em contato direto), convecção (pelo ar e gases quentes que sobem) e irradiação (ondas de calor que viajam à distância, sem contato). Perto de um tanque, a irradiação pode aquecê-lo mesmo sem a chama tocá-lo.",
+    "isFree": false
+  },
+  {
+    "id": "inc-e04",
+    "materia": "prevencao_incendio",
+    "enunciado": "Entre o pó químico seco BC e o ABC, e quanto ao uso de água, qual afirmação está correta?",
+    "alternativas": [
+      "O PQS BC atua em líquidos inflamáveis e elétricos, o ABC cobre também sólidos comuns, e nunca se usa água em óleo/diesel quente ou painel energizado",
+      "A água é a melhor escolha para óleo diesel quente",
+      "O PQS ABC só funciona em metais pirofóricos",
+      "A água pode ser jogada livremente em painel elétrico energizado"
+    ],
+    "corretaIndex": 0,
+    "explicacao": "O PQS BC (pó químico seco) age em líquidos inflamáveis (classe B) e equipamentos energizados (classe C); o PQS ABC amplia a ação também para sólidos comuns (classe A). Água jamais em óleo ou diesel quente, pois espalha o fogo, nem em painel energizado, pois conduz corrente e dá choque.",
+    "isFree": false
+  },
+  {
+    "id": "inc-e05",
+    "materia": "prevencao_incendio",
+    "enunciado": "Em uma inspeção rápida do extintor da cabine antes da viagem, o condutor deve confirmar:",
+    "alternativas": [
+      "Apenas a cor do cilindro do extintor",
+      "Manômetro no verde, pino e lacre intactos, validade em dia e suporte acessível na cabine ou chassi",
+      "Somente o peso aproximado do extintor",
+      "Apenas se o extintor combina com a pintura do caminhão"
+    ],
+    "corretaIndex": 1,
+    "explicacao": "A inspeção rápida confere o manômetro (medidor de pressão) na faixa verde, o pino e o lacre intactos, a validade e a recarga em dia e o extintor bem fixado e acessível no suporte, na cabine ou no chassi, pronto para uso imediato.",
+    "isFree": false
+  },
+  {
+    "id": "inc-e06",
+    "materia": "prevencao_incendio",
+    "enunciado": "Sobre autoproteção e sinalização de um sinistro na via, assinale a conduta correta:",
+    "alternativas": [
+      "Mover de imediato toda vítima presa, mesmo sem risco de fogo",
+      "Dispensar a sinalização quando há neblina, para não assustar",
+      "Posicionar o triângulo mais longe em pista molhada ou com neblina e aproximar-se com segurança, sem mover vítima presa a não ser que haja risco iminente de incêndio",
+      "Parar o carro no meio da pista sem sinalizar nada"
+    ],
+    "corretaIndex": 2,
+    "explicacao": "A sinalização do sinistro (acidente) deve ser antecipada: em pista seca o triângulo fica na distância normal, mas com chuva ou neblina deve ir mais longe, pois a frenagem é maior. A aproximação é segura e a vítima presa só é movida se houver risco iminente de incêndio.",
+    "isFree": false
   }
 ]

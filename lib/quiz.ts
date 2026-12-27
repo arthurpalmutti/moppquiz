@@ -78,10 +78,42 @@ const AMOSTRA_IDS_POR_MATERIA: Partial<Record<Materia, readonly string[]>> = {
   prevencao_incendio: ['inc-023', 'pri-001', 'pri-003'],
 };
 
-// Matérias que, para o usuário gratuito, abrem apenas a amostra de 3 questões.
-// direcao_defensiva fica de fora: é grátis e abre todas as 12.
+// Matérias que, para o usuário gratuito, abrem apenas uma amostra parcial em
+// vez do acervo inteiro da matéria. Isso cobre:
+//  - as 3 matérias Pro (amostra fixa de 3 ids via AMOSTRA_IDS_POR_MATERIA); e
+//  - direcao_defensiva, que a partir do v6 é 12 grátis + 48 Pro: o usuário
+//    gratuito recebe apenas as 12 questões isFree (amostra dinâmica, NÃO um
+//    conjunto fixo de 3 ids). direcao_defensiva de propósito fica FORA de
+//    AMOSTRA_IDS_POR_MATERIA / TERCEIRA_AMOSTRA_POR_MATERIA (o validador exige
+//    isso): o fluxo gratuito dela é tratado por ramificação em
+//    `selecionarQuestoes`, não pelo mapa de 3 ids.
 export function materiaTemAmostra(materia: Materia | undefined): boolean {
-  return materia !== undefined && materia in TERCEIRA_AMOSTRA_POR_MATERIA;
+  return (
+    materia !== undefined &&
+    (materia in TERCEIRA_AMOSTRA_POR_MATERIA ||
+      materia === 'direcao_defensiva')
+  );
+}
+
+/**
+ * Tamanho da amostra grátis de matéria para o usuário gratuito, por matéria:
+ *  - 3 para as 3 matérias Pro (amostra fixa de 3 ids);
+ *  - a contagem de questões `isFree` para direcao_defensiva (12 no v6),
+ *    derivada dinamicamente do acervo para acompanhar o banco sem edição.
+ * Retorna 0 para matérias sem amostra parcial. A UI do resultado usa esse
+ * número para montar a cópia "Você testou X de N perguntas deste módulo...".
+ */
+export function tamanhoAmostraMateria(
+  materia: Materia | undefined,
+  todas: Questao[],
+): number {
+  if (materia === undefined) {
+    return 0;
+  }
+  if (materia === 'direcao_defensiva') {
+    return todas.filter((q) => q.materia === materia && q.isFree).length;
+  }
+  return (AMOSTRA_IDS_POR_MATERIA[materia] ?? []).length;
 }
 
 // Retorna uma nova lista embaralhada (Fisher-Yates), sem mutar a original.
@@ -154,6 +186,17 @@ export function selecionarQuestoes(
     // questão de conteúdo rico no fim. Não embaralha, para que a degustação
     // seja previsível e termine sempre na questão comentada.
     if (opts?.amostraMateria && materia) {
+      // direcao_defensiva (v6: 12 grátis + 48 Pro) não usa o mapa fixo de 3
+      // ids: a amostra gratuita é TODAS as suas questões isFree, em ordem
+      // estável por id (dir-001..dir-012). Nenhuma questão Pro (dir-e01..e48)
+      // entra, pois filtramos por isFree. Mantém-se fora de
+      // AMOSTRA_IDS_POR_MATERIA para não quebrar o validador.
+      if (materia === 'direcao_defensiva') {
+        return todas
+          .filter((q) => q.materia === materia && q.isFree)
+          .sort((a, b) => a.id.localeCompare(b.id));
+      }
+
       // Amostra de exatamente 3 ids fixos por matéria (ver
       // AMOSTRA_IDS_POR_MATERIA). Resolve cada id na questão do acervo e
       // descarta ids ausentes, mantendo a amostra blindada contra o número de
